@@ -41,6 +41,25 @@ void unit_basic_reg_fib(int argc, char* argv[]) {
     }
 }
 
+void unit_nand2(int argc, char* argv[]) {
+    Reg<Word> a(1);
+    Reg<Word> b(1);
+    task(nand2, a, b, a);          // a = ~(a & b)  -- one task, one register
+}
+
+void unit_adder(int argc, char* argv[]) {
+    Reg<Word> a(1);
+    Reg<Word> b(3);
+    task(add32, a, b, a);          // a = a + b  -- one task, one register
+}
+
+void unit_butterfly(int argc, char* argv[]) {
+    Reg<Word> i0(1);
+    Reg<Word> i1(2);
+    Reg<Word> tw(3);               // constant twiddle, as in genNtt.cpp
+    task(butterfly, i0, i1, tw, i0, i1);   // one task, outputs feed back
+}
+
 void unit_basic_mem_fib(int argc, char* argv[]) {
 
     Reg<BasicMemFib> fibToCheck(BasicMemFib{});
@@ -261,6 +280,8 @@ int main(int argc, char* argv[]) {
     assert(argc >= 2);
     if (strcmp(argv[1], "basic_reg_fib") == 0) {
         unit_basic_reg_fib(argc, argv);
+    } else if (strcmp(argv[1], "nand2") == 0) {
+        unit_nand2(argc, argv);
     } else if (strcmp(argv[1], "basic_mem_fib") == 0) {
         unit_basic_mem_fib(argc, argv);
     } else if (strcmp(argv[1], "custom_type_0") == 0) {
@@ -293,6 +314,10 @@ int main(int argc, char* argv[]) {
         unit_pipeline_1(argc, argv);
     } else if (strcmp(argv[1], "pipeline_2") == 0) {
         unit_pipeline_2(argc, argv);
+    } else if (strcmp(argv[1], "butterfly") == 0) {
+        unit_butterfly(argc, argv);
+    } else if (strcmp(argv[1], "adder") == 0) {
+        unit_adder(argc, argv);
     } else {
         printf("Unit Test Case: %s", argv[1]);
         assert(false && "Unknown unit test case");

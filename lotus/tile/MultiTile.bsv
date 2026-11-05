@@ -339,6 +339,20 @@ module mkTilePair(Ifc_TilePair);
 endmodule
 `endif // TILE_PAIRS
 
+// NOTE(claude): Shape of the SIP mux tree in mkMultiTile; see the long comment
+// at its instantiation. Everything here is derived from NumTiles, which is a
+// compile-time literal, so these are all constants. TDiv rounds up, so
+// SIPNumTileGroups * SIPTilesPerGroup >= NumTiles always holds, and both
+// SIPNumTileGroups + 1 and SIPTilesPerGroup stay within mkSIPMux's 256-target
+// limit for up to 255*256 = 65280 tiles.
+typedef 256                                       SIPTilesPerGroup;
+typedef TDiv#(NumTiles, SIPTilesPerGroup)         SIPNumTileGroups;
+typedef TMul#(SIPNumTileGroups, SIPTilesPerGroup) SIPGroupPorts;
+typedef TSub#(SIPGroupPorts, NumTiles)            SIPGroupPadPorts;
+// == NumTiles+1 whenever the flat mux is used (NumTiles < 256); clamped so
+// that the flat arm of the static if still type-checks for larger NumTiles.
+typedef TMin#(TAdd#(NumTiles, 1), 256)            SIPFlatMuxDests;
+
 module mkMultiTile(MultiTile);
     TokenSwitch tokenSwitch <- mkTokenSwitch;
 `ifdef TILE_PAIRS
@@ -375,8 +389,6 @@ module mkMultiTile(MultiTile);
     Fmt name = $format("MultiTile");
     // NOTE(dsm): Used to be SIPAutoPipe, but autopipe doesn't work with fastflow / preimplemented modules
     SIPPipe#(10)                 sipPipe <- mkSIPPipe(name);
-    SIPMux#(TAdd#(NumTiles, 1)) sipMux <- mkSIPMux(name);
-    mkConnection(sipPipe.sipOut, sipMux.sipFromSource);
 
     // SIP Network
     module getTileSIP#(Ifc_Tile t)(SIP);
@@ -386,9 +398,59 @@ module mkMultiTile(MultiTile);
         mkConnection(pipe.sipOut, t.sip);
         return pipe.sipIn;
     endmodule
-    Vector#(NumTiles, SIP)           tileSIPVec   <- mapM(getTileSIP, tiles);
-    Vector#(TAdd#(NumTiles, 1), SIP) targetSIPVec  = cons(sipGlobal, tileSIPVec);
-    zipWithM_(mkConnection, sipMux.sipToTargets, targetSIPVec);
+
+    // NOTE(claude): A SIP mux peels a single 8-bit flit to pick its target, so
+    // it can address at most 256 targets (mkSIPMux's Add#(numDests, b__, 256)
+    // proviso). The flat [sipGlobal, tile0..tileN-1] mux below therefore stops
+    // fitting at 256 tiles. Past that we build a two-level tree: the top mux
+    // selects sipGlobal (target 0) or one of SIPNumTileGroups group muxes
+    // (targets 1..SIPNumTileGroups), and each group mux selects one of
+    // SIPTilesPerGroup tiles. Tile t is then addressed with two flits,
+    // {1 + t/SIPTilesPerGroup, t%SIPTilesPerGroup}, instead of one ({t+1}).
+    // createSIPTree() in host/host.cpp mirrors this.
+    //
+    // With <= 255 tiles we keep the flat mux, so the hardware and the SIP
+    // address map of all existing configs are bit-identical to before. Both
+    // arms must still *type*-check for any NumTiles (only the taken one is
+    // elaborated), hence the clamped widths below; NumTiles is a compile-time
+    // literal, so all of these fold to constants.
+    if (valueOf(NumTiles) < 256) begin
+        SIPMux#(SIPFlatMuxDests) sipMux <- mkSIPMux(name);
+        mkConnection(sipPipe.sipOut, sipMux.sipFromSource);
+        Vector#(NumTiles, SIP)        tileSIPVec   <- mapM(getTileSIP, tiles);
+        // take() is a no-op here (SIPFlatMuxDests == NumTiles+1); it only
+        // keeps the clamped type from tripping up the type checker.
+        Vector#(SIPFlatMuxDests, SIP) targetSIPVec  = take(cons(sipGlobal, tileSIPVec));
+        zipWithM_(mkConnection, sipMux.sipToTargets, targetSIPVec);
+    end else begin
+        SIPMux#(TAdd#(SIPNumTileGroups, 1)) sipMux <- mkSIPMux(name);
+        mkConnection(sipPipe.sipOut, sipMux.sipFromSource);
+        mkConnection(sipMux.sipToTargets[0], sipGlobal);
+
+        Vector#(NumTiles, SIP) tileSIPVec <- mapM(getTileSIP, tiles);
+
+        // Sink for the group-mux ports left over when NumTiles is not a
+        // multiple of SIPTilesPerGroup. It never replies; the host never
+        // addresses it (an out-of-range *flit* is still NACKed by the mux's
+        // address peeler, this only covers in-range but unpopulated ports).
+        SIP sipNull = (interface SIP;
+                           method Action req(SIPFlit f) = noAction;
+                           method SIPFlit resp = tagged Invalid;
+                       endinterface);
+        Vector#(SIPGroupPadPorts, SIP) padSIPVec = replicate(sipNull);
+        Vector#(SIPGroupPorts, SIP) groupedSIPVec = append(tileSIPVec, padSIPVec);
+
+        for (Integer g = 0; g < valueOf(SIPNumTileGroups); g = g + 1) begin
+            Fmt groupName = name + $format("-SipGroup%0d", g);
+            SIPPipe#(10)              groupPipe <- mkSIPPipe(groupName);
+            SIPMux#(SIPTilesPerGroup) groupMux  <- mkSIPMux(groupName);
+            mkConnection(sipMux.sipToTargets[g + 1], groupPipe.sipIn);
+            mkConnection(groupPipe.sipOut, groupMux.sipFromSource);
+            Vector#(SIPTilesPerGroup, SIP) groupSIPVec =
+                takeAt(g * valueOf(SIPTilesPerGroup), groupedSIPVec);
+            zipWithM_(mkConnection, groupMux.sipToTargets, groupSIPVec);
+        end
+    end
 
     // Task Network
     module getOutEnq#(Ifc_Tile t)(SendCredit#(TokenSwitchReq, MaxTileDecouplingStages));

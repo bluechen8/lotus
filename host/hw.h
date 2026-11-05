@@ -90,7 +90,11 @@ class Device {
 
     inline void sip_feeder(const std::vector<uint8_t>& bytes) {
       assert(bytes.size() > 0);
-      assert(bytes.size() <= 8);
+      // NOTE(claude): The bound is AxiLiteToSIP's SIP_MAX_REQ_BYTES (sip.sv),
+      // not 8: the deepest tile write is already 4 address + 4 data bytes, and
+      // with >255 tiles mkMultiTile's two-level SIP mux tree adds one more
+      // address flit (see createSIPTree() in host.cpp).
+      assert(bytes.size() <= 16);
 
       if (!feedSipToStream) {
         uint32_t currI = 0;

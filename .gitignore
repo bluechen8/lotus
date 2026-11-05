@@ -1,0 +1,50 @@
+# ---- build output ----
+build/
+*.o
+*.sconsign.dblite
+.sconsign.dblite
+.scons_untracked_lock
+__pycache__/
+*.pyc
+
+# ---- third-party toolchains (35 GB: verilator, clang/LLVM, riscv32, PaTOH, spike) ----
+# See README_SpMV_Sim_Lotus.md for how to provision these.
+ext/
+
+# ---- GENERATED benchmark emits ----
+# Each design dir holds machine-generated C++ produced from the DUT RTL by
+# rtl2lotus. They are 1-4 GB per design and individual gen*.cpp files reach
+# 2.1 GB, far over GitHub's 100 MB per-file hard limit. Regenerate with
+# rtl2lotus, or use the archived copies under Lotus_Paper_Result/main_res.
+benchmarks/*_sim.h
+benchmarks/**/*_sim.h
+benchmarks/boom/
+benchmarks/boom8/
+benchmarks/boomth*/
+benchmarks/ers/
+benchmarks/ers8/
+benchmarks/gm64_256/
+benchmarks/gm64_ms/
+benchmarks/gmesh/
+benchmarks/gmth*/
+benchmarks/lb1_256/
+benchmarks/lb8_256/
+benchmarks/mb1_256/
+benchmarks/megath*/
+benchmarks/radth/
+benchmarks/rkt16_256/
+benchmarks/rkt24_256/
+benchmarks/rkt256/
+benchmarks/rkt32_256/
+benchmarks/rkt8_256/
+benchmarks/rkt8_base/
+benchmarks/rkt_absorb/
+benchmarks/rkt_base/
+benchmarks/rkth*/
+benchmarks/rocket/
+
+# ---- logs / local config / papers ----
+*.log
+cfg_*.cfg
+.path_vars.py
+*.pdf

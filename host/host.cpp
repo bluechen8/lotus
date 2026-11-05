@@ -22,6 +22,8 @@
 #include <optional>
 #include <chrono>
 #include <signal.h>
+#include <functional>
+#include <atomic>
 
 #include <termios.h>
 #include <unistd.h>
@@ -195,7 +197,25 @@ size_t get_num_tasks(lotus::TileId_t globalDestTile) {
     return std::distance(lowerBound(globalDestTile), lowerBound(globalDestTile+1));
 }
 
+// NOTE(claude): perf counters are dumped only on the "Execution completed" path,
+// so a run that must be killed exits with none -- and rocket-1c never reaches its
+// stop condition (it keeps retiring self-barriers long after the heartbeat target
+// saturates), leaving its utilisation unmeasurable.
+//
+// The first SIGINT/SIGTERM therefore only REQUESTS a stop: the main loop polls
+// this flag, falls out, and takes the normal capture+dump+report path.  Dumping
+// from the handler itself does not work -- the dump reads counters over the SIP
+// interface, which needs the model to keep ticking, and the handler has
+// interrupted the very loop that ticks it (observed: a clean self-deadlock).
+// A second signal is the escape hatch and exits immediately, as before.
+static std::atomic<bool> g_stopRequested{false};
+
 void signalHandler(int sig) {
+    if (!g_stopRequested.exchange(true)) {
+        HOST_PRINT("Signal %d: finishing current heartbeat, then dumping perf counters"
+                   " (signal again to exit immediately)\n", sig);
+        return;
+    }
     HOST_PRINT("Exiting on signal %d\n", sig);
     hw::fini();
     exit(-1);
@@ -311,7 +331,9 @@ private:
 
     hw::Device* m_savedDevice;
     SIPNode_t* m_savedSipTree;
-    uint8_t m_savedTile;
+    // NOTE(claude): must be wider than uint8_t -- tile ids reach N_TILES-1,
+    // and N_TILES is 256 or more in large configs.
+    uint32_t m_savedTile;
 
     HeartbeatCapture_t captureHeartbeatState(std::vector<hw::Device*> devices, std::vector<SIPNode_t*> sipTrees, const uint32_t N_TILES, const uint32_t N_CORES) {
         // Get number of heartbeats
@@ -322,7 +344,9 @@ private:
             for (uint32_t dId = 0; dId < devices.size(); dId++) {
                 hw::Device* d = devices[dId];
                 SIPNode_t* sipTree = sipTrees[dId];
-                for (uint8_t tileId = 0; tileId < N_TILES; tileId++) {
+                // NOTE(claude): uint8_t here never terminates at N_TILES>=256:
+                // tileId wraps 255->0 and the compare is always true.
+                for (uint32_t tileId = 0; tileId < N_TILES; tileId++) {
                     auto tilePtr = sipTree->filterByName(SIPNode_t::createIdentifier("tile", tileId));
                     for (uint8_t coreId = 0; coreId < N_CORES; coreId++) {
                         uint64_t currHbs = tilePtr->filterByName(SIPNode_t::createIdentifier("core", coreId) + ".coreSimNumHbReg")->readNode<uint64_t>(d);
@@ -373,8 +397,17 @@ public:
             // 2 mins on FPGA with no heartbeats is sus
             return duration > 1;
 #else
-             // 20 mins on Verilator with no heartbeats is kinda sus (but might need to increase this value)
-            return duration > 3;
+             // NOTE(claude): was `duration > 3` while the comment said 20 minutes.
+             // This is a WALL-CLOCK timeout, not deadlock detection, and it fires
+             // before 3 heartbeats exist (so before the real 5x detector engages).
+             // Large designs legitimately need >3 min of Verilator wall time to
+             // stream task config to 68 tiles and finish design cycle 0 --
+             // megaboom-1c (722 tasks/tile), gemmini-64 (1647) and largeboom-1c
+             // on 32 tiles (938) were all falsely reported `deadlocked=1` by it.
+             // Now env-tunable; default raised to the 20 min the comment intended.
+            static const long initDeadlockMin = getenv("LOTUS_INIT_DEADLOCK_MIN")
+                    ? strtol(getenv("LOTUS_INIT_DEADLOCK_MIN"), nullptr, 10) : 20;
+            return duration > initDeadlockMin;
 #endif
         };
 
@@ -655,8 +688,33 @@ SIPNode_t* createSIPTree(hw::Device* lead) {
         exit(-1);
     }
 
-    for (uint16_t tileId = 0; tileId < N_TILES; tileId++) {
-        root->addChild(createSIPTile(tileId, N_CORES, N_ARGS, N_L2BANKS));
+    // NOTE(claude): This mirrors the SIP mux tree built by mkMultiTile (see
+    // lotus/tile/MultiTile.bsv). A SIP mux peels a single 8-bit flit to select
+    // a target, so with more than 255 tiles the tiles no longer fit in the
+    // root mux next to SIPGlobal; the HW then inserts a level of group muxes,
+    // and a tile is addressed with two flits instead of one. Reproducing the
+    // extra level here is all that's needed: getNodeAddr() walks the parent
+    // chain, so every address below a tile automatically gains the extra flit.
+    // Keep SIP_TILES_PER_GROUP in sync with SIPTilesPerGroup in MultiTile.bsv.
+    constexpr uint32_t SIP_MAX_MUX_TARGETS = 256;
+    constexpr uint32_t SIP_TILES_PER_GROUP = 256;
+    if (N_TILES < SIP_MAX_MUX_TARGETS) {
+        for (uint16_t tileId = 0; tileId < N_TILES; tileId++) {
+            root->addChild(createSIPTile(tileId, N_CORES, N_ARGS, N_L2BANKS));
+        }
+    } else {
+        const uint32_t nGroups = (N_TILES + SIP_TILES_PER_GROUP - 1) / SIP_TILES_PER_GROUP;
+        assert(nGroups + 1 <= SIP_MAX_MUX_TARGETS);
+        for (uint32_t g = 0; g < nGroups; g++) {
+            SIPNode_t* group = new SIPNode_t(SIPNode_t::createIdentifier("tileGroup", g),
+                                             SIPType_t::SIPMux, -1);
+            root->addChild(group);
+            for (uint32_t i = 0; i < SIP_TILES_PER_GROUP; i++) {
+                const uint32_t tileId = g * SIP_TILES_PER_GROUP + i;
+                if (tileId >= N_TILES) break;  // last group may be partially populated
+                group->addChild(createSIPTile(static_cast<uint16_t>(tileId), N_CORES, N_ARGS, N_L2BANKS));
+            }
+        }
     }
 
     return root;
@@ -718,7 +776,12 @@ int main(int argc, const char* argv[]) {
 
     // TODO: Make synchronization configurable at finer grain (from no to full
     // overlap, which is effectively disabling barriers)
-    bool selfBarriers = true;
+    // NOTE(claude): was hardcoded true.  Env-controlled so one binary can A/B it;
+    // selfBarriers gates design cycle i+1 until i drains, which on a
+    // dependency-starved design (largeboom-1c: cores idle 93%) is pure lost
+    // overlap.  Overlap is capped at NumSubCycles=2 by storage double-buffering.
+    const char* sbEnv = getenv("LOTUS_SELF_BARRIERS");
+    bool selfBarriers = sbEnv ? (strtoul(sbEnv, nullptr, 10) != 0) : true;
     bool selectiveExecution = false;
     for (int i = 1; i < argc; i++) if (strcmp(argv[i], "-s") == 0) selectiveExecution = true;
 
@@ -907,7 +970,9 @@ int main(int argc, const char* argv[]) {
     for (size_t d_id = 0; d_id < devices.size(); d_id++) {
         auto& d = devices[d_id];
         auto& dSip = sipTrees[d_id];
-        for (uint8_t tileId = 0; tileId < N_TILES; tileId++) {
+        // NOTE(claude): see captureHeartbeatState -- uint8_t spins forever at
+        // N_TILES>=256. Found by a 256-tile run hanging after task config.
+        for (uint32_t tileId = 0; tileId < N_TILES; tileId++) {
             for (uint8_t coreId = 0; coreId < N_CORES; coreId++) {
                 uint32_t useCoreId = coreId + (tileId*N_CORES);
                 uint32_t stackPtrBase = 0xFF000000 - (2*(useCoreId << 20));
@@ -968,7 +1033,7 @@ int main(int argc, const char* argv[]) {
         bool simTimeout = false;
         bool deadlocked = false;
         HeartbeatManager hbManager;
-        while(!simTimeout && !hbManager.capturedEnoughHeartbeats(MAX_HEARTBEATS)) {
+        while(!simTimeout && !g_stopRequested && !hbManager.capturedEnoughHeartbeats(MAX_HEARTBEATS)) {
             deadlocked = hbManager.handleHeartbeat(devices, sipTrees, N_TILES, N_CORES);
             if (deadlocked) break;
 

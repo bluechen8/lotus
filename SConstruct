@@ -184,6 +184,8 @@ def Flock(filename, timeout=60.0):
 # Configuration modifiers
 AddOption("--cfg", default="serial", help="baseline system configuration")
 AddOption("--devices", default=None, type=int, help="change config's default devices (FPGAs)")
+AddOption("--avgArgsPerTask", default=None, type=int,
+          help="override config's avgArgsPerTask (sets the per-tile register budget)")
 AddOption("--tiles", default=None, type=int, help="change config's default tiles")
 AddOption("--coresPerTile", default=None, type=int, help="change config's default cores per tile")
 AddOption("--tasksPerTile", default=None, type=int, help="change config's default tasks per tile")
@@ -207,6 +209,12 @@ AddOption("--nox", default=False, action="store_true", help="Avoid X values when
 AddOption("--debugBsv", default=False, action="store_true", help="Debug Configuration")
 AddOption("--trace", default=False, action="store_true", help="Enable VCD tracing")
 AddOption("--xunique", default=False, action="store_true", help="Initialize/assign x (undefined) values using unique values (Verilator only, requires runtime flags, see manual for usage)")
+AddOption("--vlJobs", default=0, type=int,
+          help="verilator codegen/build parallelism (its -j). 0 = `nproc`. Lower it for huge designs; 96 OOMs at 512 tiles.")
+AddOption("--vlThreads", default=0, type=int,
+          help="Verilator RUNTIME model threads (0/1 = single-threaded). NOTE(claude): this is\n               distinct from the `-j `nproc`` below, which is verilator's own codegen/build\n               parallelism and does NOT make the simulated model multi-threaded.")
+AddOption("--vlOptFast", default="-O3", type=str,
+          help="C++ -O level for the Verilated model. NOTE(claude): verilator 4.228 defaults\n               OPT_FAST to -Os (optimize for SIZE); see ext/verilator/include/verilated.mk.")
 AddOption("--shh", default=False, action="store_true", help="Reduce output of tool calls (combine with --quiet to mute scons as well)")
 
 # Benchmark options
@@ -317,7 +325,7 @@ if cfgName not in sysConfigs:
 cfg = sysConfigs[cfgName]
 isBaseline = cfgName == "baseline"
 
-for (name, suffix) in [("devices", "d"), ("tiles", "t"), ("coresPerTile", "c"), ("l2CacheSizeKb", "l2KB"), ("l2CacheBanks", "l2bn"),("tasksPerTile", "e"), ("tilesPerSwitchPort", "s"), ("tilesPerMemChannel", "m"), ("platform", ""), ("frequency", "MHz")]:
+for (name, suffix) in [("devices", "d"), ("tiles", "t"), ("coresPerTile", "c"), ("l2CacheSizeKb", "l2KB"), ("l2CacheBanks", "l2bn"),("tasksPerTile", "e"), ("tilesPerSwitchPort", "s"), ("tilesPerMemChannel", "m"), ("platform", ""), ("frequency", "MHz"), ("avgArgsPerTask", "aa")]:
     if GetOption(name):
         cfg[name] = GetOption(name)
         cfgName += "%s%s" % (str(cfg[name]), suffix)
@@ -388,10 +396,18 @@ def getNumMemChannels():
 def axiDefs():
     mdefs = getNumMemChannels()
     cdefs = 0 if cfg["devices"] == 1 else cfg["devices"]
+    # NOTE(claude): join with a backslash-newline continuation rather than a
+    # plain space.  These substitutions land inside a `define, and with 128
+    # memory channels (512 tiles at tilesPerMemChannel=4) the one-line form is
+    # 2352 chars that each expand to a full AXI port set -- verilator 4.228
+    # rejects it with "Too many preprocessor tokens on a line" at the point of
+    # use in xrt_top.v.  A continuation keeps it a single macro while giving
+    # the preprocessor one item per source line.
+    J = " \\\n        "
     return {
-        "@@memAxiDefs" : " ".join("`MEM_AXI_DEF(m%02d)" % i for i in range(mdefs)),
-        "@@memAxiConnects" : " ".join("`MEM_AXI_CONNECT(m%02d)" % i for i in range(mdefs)),
-        "@@memAxiToTileIfcs" : " ".join("`MEM_AXI_TO_TILE_IFC(%02d, ifcName)" % i for i in range(mdefs)),
+        "@@memAxiDefs" : J.join("`MEM_AXI_DEF(m%02d)" % i for i in range(mdefs)),
+        "@@memAxiConnects" : J.join("`MEM_AXI_CONNECT(m%02d)" % i for i in range(mdefs)),
+        "@@memAxiToTileIfcs" : J.join("`MEM_AXI_TO_TILE_IFC(%02d, ifcName)" % i for i in range(mdefs)),
         "@@crossDeviceAxisDefs" : " ".join("`CROSS_DEVICE_AXIS_DEF(%d)" % i for i in range(cdefs)),
         "@@crossDeviceAxisConnects" : " ".join("`CROSS_DEVICE_AXIS_CONNECT(%d)" % i for i in range(cdefs)),
         "@@crossDeviceAxisTiles" : " ".join("`CROSS_DEVICE_AXIS_TILE(%d)" % i for i in range(cdefs)),
@@ -522,6 +538,20 @@ def importBsvLibFile(fileName):
     return dstFile
 hdlFiles += map(importBsvLibFile, bsvLibFiles)
 
+# Independent ASIC preparation branch: consume raw BSC output, never the FPGA
+# reset-removing postprocess results. The standalone estimator blackboxes SRAMs
+# explicitly; this target supplies the functional reference RTL for simulation.
+asicPrepareScript = "scripts/asic/prepare.py"
+asicSupportFiles = Glob("scripts/asic/rtl/*.sv")
+asicManifest = os.path.join(buildDir, "asic-reference", "manifest.json")
+asicPrepare = env.Command(asicManifest,
+    bscVerilogFiles + [asicPrepareScript] + asicSupportFiles +
+    [os.path.join(bsvLibBase, "Verilog", f) for f in bsvLibFiles],
+    f"python3 {asicPrepareScript} --build-dir {buildDir} "
+    f"--out {os.path.join(buildDir, 'asic-reference')} --bsc-lib {bsvLibBase}")
+Alias("asic-tile", asicPrepare)
+AlwaysBuild(asicPrepare)  # inexpensive packaging; recreate any missing generated files
+
 
 # Finally, clean up old files in hdl/ folder. Since this dir is globbed by
 # downstream tools, old files (e.g., that were renamed or removed) need to be
@@ -572,7 +602,10 @@ verilatorDeps = sorted(env.Glob("$VERILATOR_ROOT/bin/verilator_bin") + env.Glob(
 hostVlDir = os.path.join(buildDir, "host_obj_dir")
 hostVlLib = os.path.join(hostVlDir, "Vxrt_top__ALL.a")
 hostVlHdr = os.path.join(hostVlDir, "Vxrt_top.h")
-vlFlags = "-O3 -j `nproc` --cc --timescale-override 1ps/1ps "
+# NOTE(claude): verilator's -j is how many g++ jobs it forks to compile the
+# GENERATED model.  At `nproc`=96 on a 512-tile design the peak RSS killed
+# the run (verilator "threw signal 9").  Tunable via --vlJobs.
+vlFlags = f'-O3 -j {GetOption("vlJobs") or "`nproc`"} --cc --timescale-override 1ps/1ps '
 vlFlags += " -Wall -Wno-fatal -Wno-EOFNEWLINE -Wno-DECLFILENAME -Wno-TIMESCALEMOD -Wno-IMPORTSTAR"
 vlFlags += " -I%s " % (os.path.join(buildDir, "hdl"))
 vlFlags += " --Mdir " + hostVlDir
@@ -582,6 +615,11 @@ if GetOption("shh"):
     # Disable innocuous warnings common in bsc-generated code
     vlFlags += " -Wno-PINCONNECTEMPTY -Wno-UNUSED -Wno-BLKSEQ -Wno-STMTDLY -Wno-INITIALDLY -Wno-SYMRSVDWORD"
 vlFlags += " --top-module xrt_top "
+vlThreads = GetOption("vlThreads") or 0
+if vlThreads > 1:
+    vlFlags += f" --threads {vlThreads}"
+# NOTE(claude): without this the model compiles at verilator 4.228's default OPT_FAST=-Os.
+vlFlags += f' -CFLAGS "{GetOption("vlOptFast")}"'
 if trace:
     vlFlags += "  --trace"
 

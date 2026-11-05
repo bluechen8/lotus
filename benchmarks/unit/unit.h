@@ -41,6 +41,68 @@ TASK basic_reg_fib_checker(ARG(IN , FULL, Word) iter_in,
     iter_out = iter_in + 1;
 }
 
+/////////////////////////////////////////////// unit_nand2
+// NOTE(claude): the smallest possible Lotus design -- ONE task per design
+// cycle, one 2-input NAND.  `a` is both read and written so the value toggles
+// (1 -> 0 -> 1 ...) and the design genuinely advances every cycle; `b` is a
+// constant-1 register.  Used to read the per-cycle cost of a single task with
+// no parallelism, no memory and no network traffic.
+TASK nand2(ARG(IN , FULL, Word) a,
+           ARG(IN , FULL, Word) b,
+           ARG(OUT, FULL, Word) y) {
+    y = (~(a & b)) & 1u;
+}
+
+/////////////////////////////////////////////// unit_adder
+// One 32-bit add, in isolation.  Same dataflow shape as unit_nand2 and
+// unit_butterfly (outputs feed back into Reg inputs, one task, no stimulus
+// generator), so the three designs differ ONLY in the arithmetic in the task
+// body.  This is the apples-to-apples counterpart to benchmarks/adder, whose
+// Verilog had dangling inputs and so needed a second LFSR task.
+TASK add32(ARG(IN , FULL, Word) a,
+           ARG(IN , FULL, Word) b,
+           ARG(OUT, FULL, Word) y) {
+    y = a + b;
+}
+
+/////////////////////////////////////////////// unit_butterfly
+// One NTT radix-2 butterfly, in isolation, to price a single task that does
+// real arithmetic.  Math copied verbatim from benchmarks/ntt/ntt.h (modAdd /
+// modSub / Montgomery modMult) so the task body is identical to the `ntt2`
+// Lotus runs inside the full NTT -- only the surrounding dataflow differs.
+// o0/o1 feed back into i0/i1, so the design advances every cycle with exactly
+// one task and no parallelism, like unit_nand2.
+static __INLINE_ATTR__ Word bf_modAdd(Word a, Word b, Word q) {
+    Word s = a + b;  return (s >= q) ? (s - q) : s;
+}
+static __INLINE_ATTR__ Word bf_modSub(Word a, Word b, Word q) {
+    Word s = a - b;  return (s >= q) ? (s - q) : s;
+}
+constexpr Word bf_computeInv(Word q) {
+    Word inv = 1;
+    for (int i = 0; i < 7; i++) inv *= 2 - q * inv;
+    return inv;
+}
+static __INLINE_ATTR__ DWord bf_intMult(Word a, Word b) { return ((DWord) a) * ((DWord) b); }
+static __INLINE_ATTR__ Word bf_modMultMontgomery(Word a, Word b, Word q, Word inv) {
+    DWord prod = bf_intMult(a, b);
+    Word u = ((Word) prod) * inv;
+    Word y = ((Word) (prod >> WORD_BITS)) - ((Word) (bf_intMult(u, q) >> WORD_BITS));
+    return (y >= q) ? (y - q) : y;
+}
+constexpr Word BF_Q     = 10223617;
+constexpr Word BF_Q_INV = bf_computeInv(BF_Q);
+
+TASK butterfly(ARG(IN , FULL, Word) i0,
+               ARG(IN , FULL, Word) i1,
+               ARG(IN , FULL, Word) twiddle,
+               ARG(OUT, FULL, Word) o0,
+               ARG(OUT, FULL, Word) o1) {
+    o0 = bf_modAdd(i0, i1, BF_Q);
+    Word diff = bf_modSub(i0, i1, BF_Q);
+    o1 = bf_modMultMontgomery(diff, twiddle, BF_Q, BF_Q_INV);
+}
+
 /////////////////////////////////////////////// unit_basic_mem_fib
 constexpr int MaxBasicMemFibIters = 128;
 using BasicMemFib = std::array<Word, MaxBasicMemFibIters>;

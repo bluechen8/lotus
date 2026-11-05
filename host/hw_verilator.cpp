@@ -553,7 +553,13 @@ VlDevice* curDevice = nullptr;  // for vl_printf
 
 #ifdef VERILATOR_HW_TRACE
 bool doTrace() {
-    return true;
+    // Window the VCD with LOTUS_TRACE_FROM / LOTUS_TRACE_TO (in g_cycle units).
+    // Unset => trace everything (original behaviour).
+    static const uint64_t trFrom = getenv("LOTUS_TRACE_FROM")
+            ? strtoull(getenv("LOTUS_TRACE_FROM"), nullptr, 10) : 0;
+    static const uint64_t trTo = getenv("LOTUS_TRACE_TO")
+            ? strtoull(getenv("LOTUS_TRACE_TO"), nullptr, 10) : ~0ull;
+    return (g_cycle >= trFrom) && (g_cycle < trTo);
     auto in_range = [](uint32_t ts,
             uint32_t target,
               uint32_t bwindow, uint32_t awindow) -> bool {

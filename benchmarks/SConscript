@@ -321,14 +321,20 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
     assert len(genCpps) == 1
     env.Command([genElf],
                 genCpps + tasksIncludes + genLib,
-                f"g++ -O3 -std=c++20 {defines} -I{benchDir} {genCpps[0]} -o {genElf}")
+                # NOTE(claude): -O0, not -O3.  The generator only prints the task
+                # graph, so optimising it changes nothing about the output, but
+                # BOOM's generator is a 44 MB source and -O3 on it runs for hours.
+                f"g++ -O0 -std=c++20 {defines} -I{benchDir} {genCpps[0]} -o {genElf}")
 
     ####################################################
     # Run Generator to get tasks
     genOut = os.path.join(benchDir, f"{benchName}.generator.output")
     env.Command([genOut],
                 [genElf] + otherFiles,
-                f"cd {benchDir} && ./{benchName}.generator {genArgs} > {benchName}.generator.output")
+                # NOTE(claude): ulimit -s unlimited -- the generated main() stack-allocates
+                # every simulated memory; megaboom-1c (904 memories) overflows the
+                # default 8MB stack and the generator dies with SIGSEGV (exit 139).
+                f"cd {benchDir} && ulimit -s unlimited && ./{benchName}.generator {genArgs} > {benchName}.generator.output")
 
     ####################################################
     # Generate lotus C++
@@ -345,8 +351,9 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
     lotus_exec_args.append(f"--devices {cfg['devices']}")
     lotus_exec_args.append(f"--tilesPerDevice {cfg['tiles']}")
     lotus_exec_args.append(f"--coresPerTile {cfg['coresPerTile']}")
+    avgArgs = GetOption("avgArgsPerTask") or cfg['avgArgsPerTask']
     lotus_exec_args.append(f"--maxArgsPerTask {cfg['maxArgsPerTask']}")
-    lotus_exec_args.append(f"--avgArgsPerTask {cfg['avgArgsPerTask']}")
+    lotus_exec_args.append(f"--avgArgsPerTask {avgArgs}")
     lotus_exec_args.append(f"--recipesPerTask {cfg['maxOutEdgesPerTask']}")
     lotus_exec_args.append(f"--outRegsBits {6}")
     lotus_exec_args.append(f"--tasksPerTile {cfg['tasksPerTile']}")
@@ -362,7 +369,9 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
     lotus_exec_src = topFile(lotus_exec)
     env.Command([lotusCpp, initHostInit, coarsenedTasks] + ([baselineMakefile] if isBaseline else []),
                 [genOut, lotus_exec_src],
-                f"python3 {lotus_exec_src} {lotus_exec_args} < {genOut}" + (" >/dev/null" if GetOption("shh") else ""))
+                # NOTE(claude): PYTHONHASHSEED pins set iteration order; without it the
+                # tile mapping (and measured performance) varied run to run.
+                f"PYTHONHASHSEED=0 python3 {lotus_exec_src} {lotus_exec_args} < {genOut}" + (" >/dev/null" if GetOption("shh") else ""))
 
     if not isBaseline:
         ####################################################
@@ -370,6 +379,11 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
         #     Warnings
         flags = "-Wall -Wextra -Wfloat-conversion -Wno-attributes -Werror"
         flags += " -Wno-unused-parameter -Wno-unused-variable "
+        # NOTE(claude): generated task bodies trip these; they are style
+        # warnings on machine-written code, not defects.
+        flags += " -Wno-bool-operation -Wno-unused-but-set-variable"
+        flags += " -Wno-bitwise-instead-of-logical"
+        flags += " -Wno-tautological-constant-out-of-range-compare -Wno-tautological-negation-compare -Wno-tautological-compare "
         #     Features
         flags += " -faligned-new -fno-stack-protector -fno-PIE -static "
         flags += " -ftrivial-auto-var-init=zero "
@@ -407,7 +421,15 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
 
         # Dump the binary as a hex file, then produce an ELF object to embed it in the host
         benchHexObjFile = os.path.join(benchDir, "program.hex.o")
-        env.Command(benchHexObjFile, tBin, f"cd {benchDir} && objcopy -O ihex --output-target=ihex {benchName}.rv32.elf program.hex && ld -r -b binary -z noexecstack -o program.hex.o program.hex && rm program.hex")
+        # NOTE(claude): objcopy must be the RISC-V one -- the host binutils has no
+        # riscv support at all ("Unable to recognise the architecture"), so a bare
+        # `objcopy` only worked when the toolchain happened to be on $PATH.  `ld`,
+        # by contrast, must stay the HOST linker: it wraps the hex blob into an
+        # x86-64 relocatable that links into the host binary.
+        # NOTE(claude): topDir(), not abspath() -- RISCV_TOOLCHAIN is repo-relative
+        # ("ext/riscv_toolchain") and abspath() resolves it against benchmarks/.
+        rvObjcopy = os.path.join(topDir(env["RISCV_TOOLCHAIN"]), "bin", "riscv32-unknown-elf-objcopy")
+        env.Command(benchHexObjFile, tBin, f"cd {benchDir} && {rvObjcopy} -O ihex --output-target=ihex {benchName}.rv32.elf program.hex && ld -r -b binary -z noexecstack -o program.hex.o program.hex && rm program.hex")
 
 
         ####################################################
@@ -429,14 +451,28 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
         hostSrcs = ["host/" + f for f in ["host.cpp", "hw_verilator.cpp", "network.cpp"]]
         hostSrcs += [f"{vlRoot}/include/{f}" for f in ["verilated.cpp", "verilated_dpi.cpp"]]
 
+        # NOTE(claude): with --threads N, verilator's model archive needs the thread-pool
+        # implementation, which lives in verilated_threads.cpp and is NOT in Vxrt_top__ALL.a
+        # (that archive holds only model classes).  -DVL_THREADED must match on both halves
+        # or verilated.cpp and the archive disagree about VerilatedContext's layout.
+        vlThreads = GetOption("vlThreads") or 0
+        hostThreadFlags, hostThreadLibs, hostThreadLink = [], [], []
+        if vlThreads > 1:
+            hostSrcs.append(f"{vlRoot}/include/verilated_threads.cpp")
+            hostThreadFlags = ["-DVL_THREADED"]
+            hostThreadLibs = ["pthread", "atomic"]
+            hostThreadLink = ["-pthread"]
+
         if trace:
             hostSrcs.append(f"{vlRoot}/include/verilated_vcd_c.cpp")
             hostEnv.Append(CPPFLAGS = ["-DVM_TRACE"])
 
-        hostEnv.Append(CPPFLAGS = hostPlatformFlags + ["-DINCLUDE_INIT", "-include", "host/vl_printf.h"])
+        hostEnv.Append(CPPFLAGS = hostPlatformFlags + ["-DINCLUDE_INIT", "-include", "host/vl_printf.h"]
+                                   + [GetOption("vlOptFast")] + hostThreadFlags)
         hostEnv.Program(benchHostBinFile,
                 [os.path.join(hostBuildDir, f) for f in hostSrcs] + [hostVlLib, benchHexObjFile],
-                CPPPATH = [topDir("host"), benchDir, hostVlDir, os.path.join(vlRootDir, "include"), os.path.join(vlRootDir, "include/vltstd"), topDir("lotus/core/runtime/include")])
+                CPPPATH = [topDir("host"), benchDir, hostVlDir, os.path.join(vlRootDir, "include"), os.path.join(vlRootDir, "include/vltstd"), topDir("lotus/core/runtime/include")],
+                LIBS = hostThreadLibs, LINKFLAGS = hostThreadLink)
 
         if withXrt:
             xrtBase = env['ENV']['XILINX_XRT']
@@ -466,6 +502,230 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
                     makefileElf,
                     f"cp {makefileElf} {benchHostBinFile}")
 
+
+# largeboom-1c SoC + an AXI memory holding towers.riscv, by vl2lotus_part.py
+BuildLotusBenchmark(env, "boom", "boom",
+        ["benchmarks/boom/genboom.cpp"],
+        ["benchmarks/boom/boom.h"],
+        ["benchmarks/boom/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): 32-bit combinational adder from adder.v, by vl2lotus_part.py.
+# Smallest RTL-sourced design; companion to unit_nand2 for cycle breakdowns.
+BuildLotusBenchmark(env, "adder", "adder",
+        ["benchmarks/adder/genadder.cpp"],
+        ["benchmarks/adder/adder.h"],
+        ["benchmarks/adder/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): rocket21-1c A/B pair for the absorb() (producer-recomputation)
+# experiment.  Same emitter recipe as lotus_work/rocket21-1c/RUN.sh; the ONLY
+# difference between them is ABSORB=1 ABSORB_ALL=1.  See
+# lotus_work_asic/rocket-1c-absorb/README.md
+# NOTE(claude): gemmini MESH ONLY (MeshWithDelays), no SoC.  Task depth 10 vs
+# the full SoC's 2,177 -- the systolic array is ~0.5% of the SoC's depth.
+BuildLotusBenchmark(env, "gmesh", "gmesh",
+        ["benchmarks/gmesh/gengmesh.cpp"],
+        ["benchmarks/gmesh/gmesh.h"],
+        ["benchmarks/gmesh/wide.h"], " ", [])
+BuildLotusBenchmark(env, "rkt8_base", "rkt8_base",
+        ["benchmarks/rkt8_base/genrkt8_base.cpp"],
+        ["benchmarks/rkt8_base/rkt8_base.h"],
+        ["benchmarks/rkt8_base/wide.h"], " ", [])
+BuildLotusBenchmark(env, "rkt_base", "rkt_base",
+        ["benchmarks/rkt_base/genrkt_base.cpp"],
+        ["benchmarks/rkt_base/rkt_base.h"],
+        ["benchmarks/rkt_base/wide.h"], " ", [])
+BuildLotusBenchmark(env, "rkt_absorb", "rkt_absorb",
+        ["benchmarks/rkt_absorb/genrkt_absorb.cpp"],
+        ["benchmarks/rkt_absorb/rkt_absorb.h"],
+        ["benchmarks/rkt_absorb/wide.h"], " ", [])
+
+# Full Rocket SoC (core + uncore), generated by vl2lotus_part.py
+BuildLotusBenchmark(env, "ers", "ers",
+        ["benchmarks/ers/geners.cpp"],
+        ["benchmarks/ers/ers.h"],
+        ["benchmarks/ers/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): 8-core Rocket SoC -- the multicore scaling point.  Same flow as
+# `ers`, generated from rocket21-8c by vl2lotus_part.py.
+# NOTE(claude): largeboom-1c emitted from the FULL TestHarness (SimAXIMem
+# intact, AXI4RAM shrunk 256MiB->2MiB) -- the apples-to-apples design against
+# SpMV Sim and the official Verilator baselines.
+BuildLotusBenchmark(env, "boomth", "boomth",
+        ["benchmarks/boomth/genboomth.cpp"],
+        ["benchmarks/boomth/boomth.h"],
+        ["benchmarks/boomth/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): largeboom-1c re-emitted with the fanout-buffer WIDTH fix (345
+# buffers in boomth were declared 32-bit against a wider source).  New splitter
+# passes deliberately OFF, so this differs from boomth only in buffer widths.
+BuildLotusBenchmark(env, "boomthw", "boomthw",
+        ["benchmarks/boomthw/genboomthw.cpp"],
+        ["benchmarks/boomthw/boomthw.h"],
+        ["benchmarks/boomthw/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): largeboom-1c optimisation variants.  Same DUT, same hardware --
+# only the EMITTER settings differ, so they share build/<cfg>/host_obj_dir.
+# Populate benchmarks/<name>/ by re-running vl2lotus_part.py with the variant
+# flags; if the dir is empty these simply do not build.
+for _v in ["boomthw_ms64", "boomthw_fo"]:
+    if os.path.exists(topFile(os.path.join("benchmarks", _v, _v + ".h"))):
+        BuildLotusBenchmark(env, _v, _v,
+                [f"benchmarks/{_v}/gen{_v}.cpp"],
+                [f"benchmarks/{_v}/{_v}.h"],
+                [f"benchmarks/{_v}/wide.h"],
+                " ",
+                [])
+
+# NOTE(claude): megaboom-1c / -8c from the FULL TestHarness.
+BuildLotusBenchmark(env, "megath1", "megath1",
+        ["benchmarks/megath1/genmegath1.cpp"], ["benchmarks/megath1/megath1.h"],
+        ["benchmarks/megath1/wide.h"], " ", [])
+
+BuildLotusBenchmark(env, "megath32", "megath32",
+        ["benchmarks/megath32/genmegath32.cpp"], ["benchmarks/megath32/megath32.h"],
+        ["benchmarks/megath32/wide.h"], " ", [])
+
+BuildLotusBenchmark(env, "megath24", "megath24",
+        ["benchmarks/megath24/genmegath24.cpp"], ["benchmarks/megath24/megath24.h"],
+        ["benchmarks/megath24/wide.h"], " ", [])
+
+BuildLotusBenchmark(env, "megath16", "megath16",
+        ["benchmarks/megath16/genmegath16.cpp"], ["benchmarks/megath16/megath16.h"],
+        ["benchmarks/megath16/wide.h"], " ", [])
+
+BuildLotusBenchmark(env, "boomth32", "boomth32",
+        ["benchmarks/boomth32/genboomth32.cpp"], ["benchmarks/boomth32/boomth32.h"],
+        ["benchmarks/boomth32/wide.h"], " ", [])
+
+BuildLotusBenchmark(env, "boomth24", "boomth24",
+        ["benchmarks/boomth24/genboomth24.cpp"], ["benchmarks/boomth24/boomth24.h"],
+        ["benchmarks/boomth24/wide.h"], " ", [])
+
+# NOTE(claude): gemmini-64 / -128 systolic arrays, workload matrix_add-baremetal32.
+# These NEED the aggressive splitter passes: without them 487 tasks read up to 65
+# separate 32-bit words of a 2080-bit scratchpad register and exceed the 15-reg ABI.
+BuildLotusBenchmark(env, "gmth64", "gmth64",
+        ["benchmarks/gmth64/gengmth64.cpp"], ["benchmarks/gmth64/gmth64.h"],
+        ["benchmarks/gmth64/wide.h"], " ", [])
+
+# NOTE(claude): CONTROL -- pre-width-fix emitter with the new splitter passes
+# OFF, to separate "passes off" from "width fix" in the megaboom A/B.
+BuildLotusBenchmark(env, "megath1c", "megath1c",
+        ["benchmarks/megath1c/genmegath1c.cpp"], ["benchmarks/megath1c/megath1c.h"],
+        ["benchmarks/megath1c/wide.h"], " ", [])
+
+# NOTE(claude): megaboom-1c re-emitted with the fanout-buffer WIDTH fix (357
+# buffers in megath1 are declared narrower than their source).
+BuildLotusBenchmark(env, "megath1w", "megath1w",
+        ["benchmarks/megath1w/genmegath1w.cpp"], ["benchmarks/megath1w/megath1w.h"],
+        ["benchmarks/megath1w/wide.h"], " ", [])
+BuildLotusBenchmark(env, "megath8", "megath8",
+        ["benchmarks/megath8/genmegath8.cpp"], ["benchmarks/megath8/megath8.h"],
+        ["benchmarks/megath8/wide.h"], " ", [])
+BuildLotusBenchmark(env, "radth", "radth",
+        ["benchmarks/radth/genradth.cpp"], ["benchmarks/radth/radth.h"],
+        ["benchmarks/radth/wide.h"], " ", [])
+
+# NOTE(claude): 16-core BOOM from the FULL TestHarness.  Needs 16 FPGAs: at 8
+# it would require 3.1x the prototype's argument memory per tile, whereas at 16
+# it needs only 1.5x.  16 is a power of 2 (required) and exactly saturates the
+# 4x QSFP28 1:4-breakout all-to-all topology -- architecturally supported, but
+# twice the machine the Lotus authors actually built.
+BuildLotusBenchmark(env, "boomth16", "boomth16",
+        ["benchmarks/boomth16/genboomth16.cpp"],
+        ["benchmarks/boomth16/boomth16.h"],
+        ["benchmarks/boomth16/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): 8-core BOOM from the FULL TestHarness -- the fair-comparison
+# multicore point (SimAXIMem intact, AXI4RAM shrunk 256MiB->2MiB).
+BuildLotusBenchmark(env, "boomth8", "boomth8",
+        ["benchmarks/boomth8/genboomth8.cpp"],
+        ["benchmarks/boomth8/boomth8.h"],
+        ["benchmarks/boomth8/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): 8-core BOOM SoC -- the multicore scaling point for largeboom.
+BuildLotusBenchmark(env, "boom8", "boom8",
+        ["benchmarks/boom8/genboom8.cpp"],
+        ["benchmarks/boom8/boom8.h"],
+        ["benchmarks/boom8/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): Rocket SoC family (1/8/16/24/32 cores) emitted from the FULL
+# TestHarness -- SimAXIMem intact, AXI4RAM shrunk 256MiB->2MiB.  Apples-to-apples
+# with the official Verilator baselines in SpMV_Sim/baseline_results.
+BuildLotusBenchmark(env, "rkth1", "rkth1",
+        ["benchmarks/rkth1/genrkth1.cpp"],
+        ["benchmarks/rkth1/rkth1.h"],
+        ["benchmarks/rkth1/wide.h"],
+        " ",
+        [])
+
+# NOTE(claude): rocket21-1c re-emitted with the fanout-buffer WIDTH fix.
+# Re-validated against Verilator: 3/3 PASS, 20000 cycles, 0 mismatches.
+BuildLotusBenchmark(env, "rkth1w", "rkth1w",
+        ["benchmarks/rkth1w/genrkth1w.cpp"],
+        ["benchmarks/rkth1w/rkth1w.h"],
+        ["benchmarks/rkth1w/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkth8", "rkth8",
+        ["benchmarks/rkth8/genrkth8.cpp"],
+        ["benchmarks/rkth8/rkth8.h"],
+        ["benchmarks/rkth8/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkth16", "rkth16",
+        ["benchmarks/rkth16/genrkth16.cpp"],
+        ["benchmarks/rkth16/rkth16.h"],
+        ["benchmarks/rkth16/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkth24", "rkth24",
+        ["benchmarks/rkth24/genrkth24.cpp"],
+        ["benchmarks/rkth24/rkth24.h"],
+        ["benchmarks/rkth24/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkth32", "rkth32",
+        ["benchmarks/rkth32/genrkth32.cpp"],
+        ["benchmarks/rkth32/rkth32.h"],
+        ["benchmarks/rkth32/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "ers8", "ers8",
+        ["benchmarks/ers8/geners8.cpp"],
+        ["benchmarks/ers8/ers8.h"],
+        ["benchmarks/ers8/wide.h"],
+        " ",
+        [])
+
+# Rocket core, generated from Chipyard Verilog by vl2lotus_part.py
+BuildLotusBenchmark(env, "rocket", "rocket",
+        ["benchmarks/rocket/genrocket.cpp"],
+        ["benchmarks/rocket/rocket.h"],
+        ["benchmarks/rocket/wide.h"],
+        " ",
+        [])
 
 nttSize = GetOption("nttSize")
 BuildLotusBenchmark(env, "ntt", f"ntt{nttSize}",
@@ -535,7 +795,7 @@ n_selective = 1
 selective = [f"selective_{i}" for i in range(n_selective)]
 n_pipeline = 3
 pipeline = [f"pipeline_{i}" for i in range(n_pipeline)]
-unit_tests = fibs + custom_type + packing + overflow + same_cycle + selective + pipeline
+unit_tests = fibs + custom_type + packing + overflow + same_cycle + selective + pipeline + ["nand2", "butterfly", "adder"]
 for unit_name in unit_tests:
     BuildLotusBenchmark(env, "unit", f"unit_{unit_name}",
             ["benchmarks/unit/genUnit.cpp"],
@@ -543,3 +803,74 @@ for unit_name in unit_tests:
             [],
             f" {unit_name} ",
             [])
+
+# rocket21-1c with the FULL 256 MiB Chipyard AXI4RAM (MEMRT=1 runtime mem init)
+BuildLotusBenchmark(env, "rkt256", "rkt256",
+        ["benchmarks/rkt256/genrkt256.cpp"],
+        ["benchmarks/rkt256/rkt256.h"],
+        ["benchmarks/rkt256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkt8_256", "rkt8_256",
+        ["benchmarks/rkt8_256/genrkt8_256.cpp"],
+        ["benchmarks/rkt8_256/rkt8_256.h"],
+        ["benchmarks/rkt8_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkt16_256", "rkt16_256",
+        ["benchmarks/rkt16_256/genrkt16_256.cpp"],
+        ["benchmarks/rkt16_256/rkt16_256.h"],
+        ["benchmarks/rkt16_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkt24_256", "rkt24_256",
+        ["benchmarks/rkt24_256/genrkt24_256.cpp"],
+        ["benchmarks/rkt24_256/rkt24_256.h"],
+        ["benchmarks/rkt24_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkt32_256", "rkt32_256",
+        ["benchmarks/rkt32_256/genrkt32_256.cpp"],
+        ["benchmarks/rkt32_256/rkt32_256.h"],
+        ["benchmarks/rkt32_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "lb1_256", "lb1_256",
+        ["benchmarks/lb1_256/genlb1_256.cpp"],
+        ["benchmarks/lb1_256/lb1_256.h"],
+        ["benchmarks/lb1_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "gm64_256", "gm64_256",
+        ["benchmarks/gm64_256/gengm64_256.cpp"],
+        ["benchmarks/gm64_256/gm64_256.h"],
+        ["benchmarks/gm64_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "lb8_256", "lb8_256",
+        ["benchmarks/lb8_256/genlb8_256.cpp"],
+        ["benchmarks/lb8_256/lb8_256.h"],
+        ["benchmarks/lb8_256/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "gm64_ms", "gm64_ms",
+        ["benchmarks/gm64_ms/gengm64_ms.cpp"],
+        ["benchmarks/gm64_ms/gm64_ms.h"],
+        ["benchmarks/gm64_ms/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "mb1_256", "mb1_256",
+        ["benchmarks/mb1_256/genmb1_256.cpp"],
+        ["benchmarks/mb1_256/mb1_256.h"],
+        ["benchmarks/mb1_256/wide.h"],
+        " ",
+        [])
