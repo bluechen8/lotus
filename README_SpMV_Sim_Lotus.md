@@ -6,6 +6,21 @@ changes used to produce the tile-scaling results in `Lotus_Paper_Result/main_res
 Base commit: `eae5c5a` ("Initial release"). Everything on top is in the
 `paper-results` branch.
 
+## Quick start
+
+```sh
+./setup.sh                  # system packages + bsc + ext/  (~35 GB, 1-2 h)
+cd benchmarks && for f in emit-archives/*.tar.xz; do tar -xf "$f"; done && cd ..
+PYTHONHASHSEED=0 PATOH_SEED=1 scons build/fast64t4096e/rkt256__1u_nc.vl \
+    --cfg=fast --tiles=64 --tasksPerTile=4096 --vlThreads=16 --vlJobs=16 -j$(nproc)
+LOTUS_SIM_HEARTBEATS=100000 build/fast64t4096e/rkt256__1u_nc.vl
+```
+
+**[BUILD_AND_RUN.md](BUILD_AND_RUN.md)** is the full guide: setup, building and
+running the paper designs, reading the numbers, bringing up **new RTL**
+end-to-end through `rtl2lotus`, the configuration reference, and
+troubleshooting.
+
 ## What was changed, and why it matters
 
 | area | change |
