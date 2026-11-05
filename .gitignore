@@ -43,6 +43,10 @@ benchmarks/rkt_base/
 benchmarks/rkth*/
 benchmarks/rocket/
 
+# ...but DO track the compressed emits (577 MB -> 12.5 MB, see its README)
+!benchmarks/emit-archives/
+!benchmarks/emit-archives/**
+
 # ---- logs / local config / papers ----
 *.log
 cfg_*.cfg
