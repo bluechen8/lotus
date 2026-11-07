@@ -1,4 +1,7 @@
-# Lotus: one tile, 4096 tasks per tile — logic and SRAM area
+# Lotus: one tile, 4096 tasks per tile — Genus logic and SRAM area
+
+The separate [Yosys 1.3 ns results](../lotus_1tile_4096tasks_yosys/README.md)
+archive the local flow that also supplies the SRAM evidence used here.
 
 The 2026-10-27 Genus run produced **28,362.9114 µm²** of standard-cell logic for one `mkTile`, with **197,099 cells**. Adding **294,944.9148 µm²** of separately modeled FN-CACTI SRAM gives a **combined area estimate of 323,307.8262 µm² (0.3233078262 mm²) per tile**. The SRAM model is uncalibrated; this sum is not a placed tile footprint. The synthesis target was **1 ns**.
 

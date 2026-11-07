@@ -1,0 +1,620 @@
+Excerpt from /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/synthesis-console.log
+SHA-256: e94f3a15e486b1a664f0b66c30a270a09337477bd6665d2ce9b10e85102fcdd4
+Original line numbers follow.
+
+22:  Yosys 0.62 (git sha1 7326bb7d6, g++ 15.2.0-16ubuntu1 -fPIC -O3)
+6328: 10.5. Executing CHECK pass (checking for obvious problems).
+6416: Found and reported 0 problems.
+30567: 10.26. Executing CHECK pass (checking for obvious problems).
+30655: Found and reported 0 problems.
+34838: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+34840: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+34842: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+34849: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+34856: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+34896: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+34924: ABC: WireLoad = "none"  Gates =     24 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        1.05 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+34952: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+34954: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+34956: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+34963: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+34970: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35010: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35038: ABC: WireLoad = "none"  Gates =    219 ( 37.4 %)   Cap =  0.5 ff (  0.0 %)   Area =       13.76 (100.0 %)   Delay =   152.38 ps  ( 20.1 %)
+35077: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35079: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35081: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35088: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35095: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35135: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35163: ABC: WireLoad = "none"  Gates =    803 ( 17.4 %)   Cap =  0.7 ff (  0.0 %)   Area =       53.25 (100.0 %)   Delay =   184.75 ps  ( 14.3 %)
+35205: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35207: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35209: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35216: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35223: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35263: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35291: ABC: WireLoad = "none"  Gates =     88 ( 13.6 %)   Cap =  0.9 ff (  0.1 %)   Area =        6.24 ( 97.7 %)   Delay =    89.40 ps  ( 22.7 %)
+35334: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35336: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35338: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35345: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35352: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35392: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35420: ABC: WireLoad = "none"  Gates =    227 ( 15.9 %)   Cap =  0.8 ff (  0.0 %)   Area =       15.19 (100.0 %)   Delay =   132.84 ps  ( 13.2 %)
+35462: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35464: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35466: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35473: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35480: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35520: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35548: ABC: WireLoad = "none"  Gates =     12 ( 33.3 %)   Cap =  0.6 ff (  0.0 %)   Area =        0.76 (100.0 %)   Delay =    60.17 ps  ( 58.3 %)
+35583: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35585: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35587: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35594: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35601: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35641: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35669: ABC: WireLoad = "none"  Gates =     87 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        3.81 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+35697: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35699: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35701: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35708: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35715: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35755: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35783: ABC: WireLoad = "none"  Gates =    174 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        7.61 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+35811: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35813: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35815: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35822: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35829: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35869: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35897: ABC: WireLoad = "none"  Gates =   4868 ( 18.5 %)   Cap =  0.7 ff (  0.0 %)   Area =      322.01 (100.0 %)   Delay =   212.11 ps  (  0.5 %)
+35943: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+35945: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+35947: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35954: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+35961: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36001: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36029: ABC: WireLoad = "none"  Gates =  12087 ( 10.7 %)   Cap =  1.1 ff (  0.1 %)   Area =      870.00 ( 98.9 %)   Delay =   247.97 ps  (  1.2 %)
+36099: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36101: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36103: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36110: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36117: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36157: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36185: ABC: WireLoad = "none"  Gates =      3 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.13 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+36213: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36215: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36217: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36224: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36231: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36271: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36299: ABC: WireLoad = "none"  Gates =    850 ( 17.4 %)   Cap =  0.8 ff (  0.2 %)   Area =       56.77 ( 99.5 %)   Delay =   193.30 ps  ( 11.5 %)
+36347: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36349: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36351: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36358: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36365: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36405: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36433: ABC: WireLoad = "none"  Gates =   1097 (  9.1 %)   Cap =  0.8 ff (  0.0 %)   Area =       71.27 ( 99.8 %)   Delay =   141.34 ps  (  2.1 %)
+36474: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36476: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36478: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36485: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36492: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36532: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36560: ABC: WireLoad = "none"  Gates =      1 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.04 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+36588: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36590: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36592: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36599: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36606: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36646: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36674: ABC: WireLoad = "none"  Gates =  12034 ( 10.7 %)   Cap =  1.2 ff (  0.2 %)   Area =      890.62 ( 97.7 %)   Delay =   240.33 ps  (  0.8 %)
+36749: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36751: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36753: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36760: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36767: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36807: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36835: ABC: WireLoad = "none"  Gates =    699 ( 17.7 %)   Cap =  0.7 ff (  0.1 %)   Area =       46.51 ( 99.7 %)   Delay =   175.37 ps  ( 12.4 %)
+36883: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36885: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+36887: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36894: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36901: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36941: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+36969: ABC: WireLoad = "none"  Gates =     75 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        3.28 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+36997: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+36999: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37001: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37008: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37015: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37055: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37083: ABC: WireLoad = "none"  Gates =     48 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        2.10 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+37111: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37113: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37115: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37122: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37129: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37169: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37197: ABC: WireLoad = "none"  Gates =     32 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        1.40 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+37225: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37227: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37229: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37236: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37243: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37283: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37311: ABC: WireLoad = "none"  Gates =   1689 ( 18.2 %)   Cap =  0.7 ff (  0.5 %)   Area =      113.13 ( 98.9 %)   Delay =   222.78 ps  ( 10.5 %)
+37360: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37362: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37364: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37371: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37378: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37418: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37446: ABC: WireLoad = "none"  Gates =    481 ( 15.8 %)   Cap =  0.8 ff (  0.0 %)   Area =       32.02 ( 99.8 %)   Delay =   158.73 ps  ( 11.6 %)
+37487: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37489: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37491: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37498: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37505: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37545: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37573: ABC: WireLoad = "none"  Gates =    654 ( 11.0 %)   Cap =  1.2 ff (  0.1 %)   Area =       49.31 ( 98.5 %)   Delay =   181.62 ps  (  8.6 %)
+37633: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37635: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37637: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37644: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37651: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37691: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37719: ABC: WireLoad = "none"  Gates =     28 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        1.22 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+37747: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37749: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37751: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37758: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37765: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37805: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37833: ABC: WireLoad = "none"  Gates =   4450 ( 18.4 %)   Cap =  0.7 ff (  0.0 %)   Area =      294.11 (100.0 %)   Delay =   205.91 ps  ( 17.3 %)
+37876: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37878: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37880: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37887: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37894: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37934: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+37962: ABC: WireLoad = "none"  Gates =     12 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.52 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+37990: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+37992: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+37994: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38001: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38008: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38048: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38076: ABC: WireLoad = "none"  Gates =     49 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        2.14 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+38104: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38106: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38108: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38115: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38122: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38162: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38190: ABC: WireLoad = "none"  Gates =      4 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.17 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+38218: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38220: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38222: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38229: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38236: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38276: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38304: ABC: WireLoad = "none"  Gates =   4530 ( 18.5 %)   Cap =  0.7 ff (  0.1 %)   Area =      301.57 ( 99.8 %)   Delay =   223.66 ps  ( 10.9 %)
+38353: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38355: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38357: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38364: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38371: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38411: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38439: ABC: WireLoad = "none"  Gates =      2 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.09 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+38467: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38469: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38471: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38478: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38485: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38525: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38553: ABC: WireLoad = "none"  Gates =    202 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        8.84 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+38581: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38583: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38585: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38592: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38599: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38639: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38667: ABC: WireLoad = "none"  Gates =    277 ( 15.9 %)   Cap =  0.8 ff (  0.0 %)   Area =       18.49 (100.0 %)   Delay =   133.17 ps  ( 12.3 %)
+38707: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38709: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38711: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38718: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38725: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38765: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38793: ABC: WireLoad = "none"  Gates =   5896 (  9.3 %)   Cap =  1.1 ff (  0.0 %)   Area =      427.47 ( 99.3 %)   Delay =   212.05 ps  (  0.2 %)
+38849: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+38851: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+38853: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38860: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38867: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38907: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+38935: ABC: WireLoad = "none"  Gates =   1880 (  8.9 %)   Cap =  1.1 ff (  0.4 %)   Area =      137.59 ( 97.2 %)   Delay =   217.75 ps  (  1.7 %)
+39010: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39012: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39014: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39021: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39028: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39068: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39096: ABC: WireLoad = "none"  Gates =      9 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.39 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+39124: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39126: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39128: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39135: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39142: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39182: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39210: ABC: WireLoad = "none"  Gates =   1893 ( 18.0 %)   Cap =  0.7 ff (  0.2 %)   Area =      126.57 ( 99.5 %)   Delay =   215.73 ps  (  0.8 %)
+39260: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39262: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39264: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39271: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39278: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39318: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39346: ABC: WireLoad = "none"  Gates =     61 ( 16.4 %)   Cap =  0.8 ff (  0.0 %)   Area =        4.10 (100.0 %)   Delay =   132.85 ps  ( 16.4 %)
+39387: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39389: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39391: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39398: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39405: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39445: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39473: ABC: WireLoad = "none"  Gates =   9625 ( 10.2 %)   Cap =  1.1 ff (  0.1 %)   Area =      697.01 ( 99.1 %)   Delay =   236.54 ps  (  1.8 %)
+39543: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39545: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39547: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39554: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39561: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39601: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39629: ABC: WireLoad = "none"  Gates =     94 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        4.11 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+39657: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39659: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39661: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39668: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39675: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39715: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39743: ABC: WireLoad = "none"  Gates =      2 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.09 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+39771: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39773: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39775: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39782: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39789: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39829: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39857: ABC: WireLoad = "none"  Gates =    186 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        8.14 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+39885: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+39887: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+39889: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39896: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39903: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39943: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+39971: ABC: WireLoad = "none"  Gates =  40370 ( 10.6 %)   Cap =  1.1 ff (  0.1 %)   Area =     2922.46 ( 98.0 %)   Delay =   270.26 ps  (  2.2 %)
+40052: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40054: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40056: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40063: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40070: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40110: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40138: ABC: WireLoad = "none"  Gates =    286 ( 37.4 %)   Cap =  0.5 ff (  0.0 %)   Area =       17.98 ( 99.7 %)   Delay =   152.67 ps  ( 21.0 %)
+40178: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40180: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40182: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40189: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40196: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40236: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40264: ABC: WireLoad = "none"  Gates =    654 ( 11.0 %)   Cap =  1.2 ff (  0.1 %)   Area =       49.31 ( 98.5 %)   Delay =   181.62 ps  (  8.6 %)
+40324: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40326: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40328: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40335: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40342: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40382: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40410: ABC: WireLoad = "none"  Gates =     10 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.44 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+40438: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40440: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40442: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40449: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40456: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40496: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40524: ABC: WireLoad = "none"  Gates =      5 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.22 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+40552: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40554: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40556: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40563: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40570: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40610: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40638: ABC: WireLoad = "none"  Gates =      6 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.26 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+40666: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40668: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40670: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40677: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40684: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40724: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40752: ABC: WireLoad = "none"  Gates =   4287 ( 10.4 %)   Cap =  1.1 ff (  0.3 %)   Area =      315.55 ( 97.5 %)   Delay =   225.42 ps  (  4.3 %)
+40827: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40829: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40831: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40838: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40845: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40885: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40913: ABC: WireLoad = "none"  Gates =     18 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        0.79 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+40941: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+40943: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+40945: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40952: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40959: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+40999: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41027: ABC: WireLoad = "none"  Gates =   1651 ( 18.2 %)   Cap =  0.7 ff (  0.0 %)   Area =      109.23 (100.0 %)   Delay =   170.26 ps  ( 15.7 %)
+41069: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41071: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41073: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41080: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41087: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41127: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41155: ABC: WireLoad = "none"  Gates =    188 (  7.4 %)   Cap =  1.2 ff (  0.5 %)   Area =       14.77 ( 93.1 %)   Delay =   127.26 ps  ( 11.7 %)
+41199: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41201: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41203: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41210: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41217: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41257: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41285: ABC: WireLoad = "none"  Gates =   1125 ( 18.1 %)   Cap =  0.7 ff (  0.0 %)   Area =       74.47 (100.0 %)   Delay =   163.46 ps  ( 16.9 %)
+41327: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41329: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41331: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41338: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41345: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41385: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41413: ABC: WireLoad = "none"  Gates =     44 (100.0 %)   Cap =  0.1 ff (  0.0 %)   Area =        1.92 (100.0 %)   Delay =     3.03 ps  (100.0 %)
+41441: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41443: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41445: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41452: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41459: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41499: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41527: ABC: WireLoad = "none"  Gates =   4857 (  7.4 %)   Cap =  1.1 ff (  0.2 %)   Area =      352.81 ( 97.0 %)   Delay =   206.47 ps  (  2.0 %)
+41576: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41578: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41580: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41587: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41594: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41634: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41662: ABC: WireLoad = "none"  Gates =     21 ( 14.3 %)   Cap =  0.7 ff (  1.6 %)   Area =        1.49 ( 95.2 %)   Delay =    61.91 ps  ( 23.8 %)
+41699: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41701: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41703: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41710: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41717: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41757: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41785: ABC: WireLoad = "none"  Gates =   1593 ( 18.3 %)   Cap =  0.7 ff (  0.0 %)   Area =      105.75 (100.0 %)   Delay =   174.77 ps  (  2.1 %)
+41830: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41832: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41834: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41841: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41848: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41888: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+41916: ABC: WireLoad = "none"  Gates =  12638 ( 10.8 %)   Cap =  1.2 ff (  0.2 %)   Area =      933.67 ( 98.1 %)   Delay =   231.92 ps  (  1.4 %)
+41993: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+41995: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+41997: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42004: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42011: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42051: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42079: ABC: WireLoad = "none"  Gates =   3356 ( 18.2 %)   Cap =  0.7 ff (  0.6 %)   Area =      224.68 ( 98.8 %)   Delay =   239.30 ps  (  8.4 %)
+42130: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42132: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42134: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42141: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42148: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42188: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42216: ABC: WireLoad = "none"  Gates =   1172 ( 18.1 %)   Cap =  0.7 ff (  0.2 %)   Area =       78.00 ( 99.7 %)   Delay =   187.70 ps  (  0.9 %)
+42264: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42266: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42268: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42275: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42282: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42322: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42350: ABC: WireLoad = "none"  Gates =      4 ( 50.0 %)   Cap =  0.3 ff (  0.0 %)   Area =        0.26 (100.0 %)   Delay =    40.92 ps  ( 50.0 %)
+42381: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42383: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42385: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42392: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42399: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42439: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42467: ABC: WireLoad = "none"  Gates =      4 ( 50.0 %)   Cap =  0.3 ff (  0.0 %)   Area =        0.26 (100.0 %)   Delay =    40.92 ps  ( 50.0 %)
+42498: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42500: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42502: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42509: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42516: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42556: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42584: ABC: WireLoad = "none"  Gates =     22 ( 36.4 %)   Cap =  0.4 ff (  0.0 %)   Area =        1.31 (100.0 %)   Delay =    40.92 ps  (  9.1 %)
+42617: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42619: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42621: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42628: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42635: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42675: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42703: ABC: WireLoad = "none"  Gates =     79 ( 34.2 %)   Cap =  0.4 ff (  0.0 %)   Area =        4.64 (100.0 %)   Delay =    40.92 ps  (  2.5 %)
+42736: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42738: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42740: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42747: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42754: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42794: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42822: ABC: WireLoad = "none"  Gates =     94 ( 34.0 %)   Cap =  0.4 ff (  0.0 %)   Area =        5.51 (100.0 %)   Delay =    40.92 ps  (  2.1 %)
+42855: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42857: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42859: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42866: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42873: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42913: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42941: ABC: WireLoad = "none"  Gates =    100 ( 34.0 %)   Cap =  0.4 ff (  0.0 %)   Area =        5.86 (100.0 %)   Delay =    40.92 ps  (  2.0 %)
+42974: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+42976: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+42978: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42985: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+42992: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43032: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43060: ABC: WireLoad = "none"  Gates =    103 ( 34.0 %)   Cap =  0.4 ff (  0.0 %)   Area =        6.04 (100.0 %)   Delay =    40.92 ps  (  1.9 %)
+43093: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43095: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43097: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43104: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43111: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43151: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43179: ABC: WireLoad = "none"  Gates =    196 ( 33.7 %)   Cap =  0.4 ff (  0.0 %)   Area =       11.46 (100.0 %)   Delay =    40.92 ps  (  1.0 %)
+43212: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43214: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43216: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43223: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43230: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43270: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43298: ABC: WireLoad = "none"  Gates =    202 ( 33.7 %)   Cap =  0.4 ff (  0.0 %)   Area =       11.81 (100.0 %)   Delay =    40.92 ps  (  1.0 %)
+43331: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43333: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43335: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43342: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43349: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43389: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43417: ABC: WireLoad = "none"  Gates =    208 ( 33.7 %)   Cap =  0.4 ff (  0.0 %)   Area =       12.16 (100.0 %)   Delay =    40.92 ps  (  1.0 %)
+43450: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43452: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43454: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43461: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43468: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43508: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43536: ABC: WireLoad = "none"  Gates =    226 ( 33.6 %)   Cap =  0.4 ff (  0.0 %)   Area =       13.21 (100.0 %)   Delay =    40.92 ps  (  0.9 %)
+43569: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43571: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43573: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43580: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43587: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43627: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43655: ABC: WireLoad = "none"  Gates =    262 ( 33.6 %)   Cap =  0.4 ff (  0.0 %)   Area =       15.31 (100.0 %)   Delay =    40.92 ps  (  0.8 %)
+43688: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43690: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43692: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43699: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43706: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43746: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43774: ABC: WireLoad = "none"  Gates =    325 ( 33.5 %)   Cap =  0.4 ff (  0.0 %)   Area =       18.98 (100.0 %)   Delay =    40.92 ps  (  0.6 %)
+43807: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43809: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43811: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43818: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43825: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43865: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43893: ABC: WireLoad = "none"  Gates =     98 ( 25.5 %)   Cap =  0.9 ff (  0.3 %)   Area =        7.20 ( 96.9 %)   Delay =   133.20 ps  ( 14.3 %)
+43936: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+43938: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+43940: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43947: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43954: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+43994: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44022: ABC: WireLoad = "none"  Gates =      8 ( 50.0 %)   Cap =  0.4 ff (  4.2 %)   Area =        0.48 ( 87.5 %)   Delay =    29.70 ps  ( 25.0 %)
+44055: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44057: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44059: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44066: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44073: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44113: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44141: ABC: WireLoad = "none"  Gates =    197 ( 34.0 %)   Cap =  0.4 ff (  0.2 %)   Area =       11.50 ( 99.5 %)   Delay =    29.70 ps  (  1.0 %)
+44174: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44176: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44178: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44185: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44192: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44232: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44260: ABC: WireLoad = "none"  Gates =      3 ( 33.3 %)   Cap =  0.4 ff (  0.0 %)   Area =        0.19 (100.0 %)   Delay =    23.97 ps  ( 66.7 %)
+44291: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44293: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44295: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44302: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44309: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44349: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44377: ABC: WireLoad = "none"  Gates =      4 ( 50.0 %)   Cap =  0.4 ff (  0.0 %)   Area =        0.23 (100.0 %)   Delay =    22.18 ps  ( 50.0 %)
+44408: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44410: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44412: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44419: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44426: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44466: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44493: ABC: WireLoad = "none"  Gates =  11349 (  9.9 %)   Cap =  1.3 ff (  8.9 %)   Area =      984.14 ( 73.9 %)   Delay =  1300.20 ps  (  2.8 %)
+44636: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44638: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44640: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44647: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44654: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44694: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44722: ABC: WireLoad = "none"  Gates =   1110 ( 29.2 %)   Cap =  1.1 ff (  6.5 %)   Area =       89.07 ( 86.6 %)   Delay =   379.18 ps  ( 19.2 %)
+44792: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44794: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44796: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44803: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44810: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44850: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44878: ABC: WireLoad = "none"  Gates =    392 ( 25.5 %)   Cap =  0.6 ff (  0.1 %)   Area =       24.22 ( 99.7 %)   Delay =   182.44 ps  ( 15.3 %)
+44923: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+44925: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+44927: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44934: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44941: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+44981: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45009: ABC: WireLoad = "none"  Gates =    392 ( 25.5 %)   Cap =  0.6 ff (  0.1 %)   Area =       24.22 ( 99.7 %)   Delay =   182.44 ps  ( 15.3 %)
+45054: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+45056: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+45058: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45065: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45072: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45112: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45140: ABC: WireLoad = "none"  Gates =   2226 ( 35.5 %)   Cap =  0.5 ff (  1.4 %)   Area =      143.29 ( 95.8 %)   Delay =   840.74 ps  (  2.8 %)
+45228: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+45230: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+45232: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45239: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45246: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45286: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45314: ABC: WireLoad = "none"  Gates =   1480 ( 30.1 %)   Cap =  0.8 ff (  2.2 %)   Area =      106.01 ( 92.5 %)   Delay =   420.73 ps  (  4.4 %)
+45395: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+45397: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+45399: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45406: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45413: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45453: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45481: ABC: WireLoad = "none"  Gates =    360 ( 11.4 %)   Cap =  0.9 ff (  3.2 %)   Area =       28.82 ( 91.4 %)   Delay =   373.77 ps  (  3.6 %)
+45554: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+45556: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+45558: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45565: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45572: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45612: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45640: ABC: WireLoad = "none"  Gates =   1017 ( 19.8 %)   Cap =  1.0 ff (  2.4 %)   Area =       76.97 ( 92.9 %)   Delay =   534.98 ps  (  6.7 %)
+45730: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+45732: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+45734: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45741: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45748: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45788: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45816: ABC: WireLoad = "none"  Gates =   3571 ( 15.3 %)   Cap =  0.8 ff (  2.7 %)   Area =      265.52 ( 92.3 %)   Delay =   946.35 ps  (  1.0 %)
+45911: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+45913: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+45915: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45922: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45929: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45969: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+45997: ABC: WireLoad = "none"  Gates =   3045 ( 21.1 %)   Cap =  0.8 ff (  2.7 %)   Area =      218.36 ( 92.3 %)   Delay =   922.20 ps  (  2.5 %)
+46092: ABC: Warnings: genlib library reader cannot detect the buffer gate.
+46094: ABC: Warnings: genlib library reader cannot detect the invertor gate.
+46096: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+46103: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+46110: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+46150: ABC: Warnings: genlib library reader cannot detect the AND2, NAND2, OR2, and NOR2 gate.
+46178: ABC: WireLoad = "none"  Gates =   2186 ( 18.3 %)   Cap =  0.8 ff (  3.7 %)   Area =      162.67 ( 89.2 %)   Delay =   831.25 ps  (  2.8 %)
+46354: 19. Executing CHECK pass (checking for obvious problems).
+46443: Found and reported 0 problems.

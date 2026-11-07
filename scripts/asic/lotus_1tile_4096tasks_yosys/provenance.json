@@ -1,0 +1,165 @@
+{
+  "source_run": "build/hammer-native-1.3ns",
+  "source_build": "/home/ubuntu/lotus_boru/build/fast64t4096e",
+  "archive_base_commit": "a0e2e5a411c924417566223c76ba3c25fb8ccb53",
+  "original_synthesis_lotus_commit": null,
+  "raw_rtl_sha256": {
+    "mkTile": "489e292eceb5029f12e78e12cbe494be360525ec8fff4b60a8e3387e58005f99",
+    "mkCoreBsv": "5f9800b17b019e6e02caf31d12ae6f1ee43b3c10b7dc6a0d24b2b536b7983022",
+    "mkL2Cache": "853737f8dd5b24e6611e63ccbc2fe39542df7679301557968056c6373cedb151",
+    "mkL2CacheBank": "f67113521594bb6f5ec3ccc95744b0dab1e4585afe20a44d2aa6f1b450e662d7",
+    "mkCoreReqSwitch": "0a74d9f3c71e58fda51ab751a31334a03ed1e7e19f1edee5db95be336cf6146c",
+    "mkCoreRespSwitchEven": "5c2e0138037d1baad0ea3b9324d98d6a61c12efb3ef7382177a873aa826e5a92",
+    "mkCoreRespSwitchOdd": "d46132c17eb1b579930768ab7403ec26c9ee73c67e9a8db27b1c48d49f12cf76",
+    "mkMemToSIP": "4b58f58a47ed65297a6df474b4331492dd2ffe166ab729264d4166de1d6bd969",
+    "mkTaskUnit": "9deab60c53732a18f7f165549ba63fa69c246406c23d28e37ee241650ef07738",
+    "mkTaskPrioQueue": "ca7b152315b5008449a6cf0c65cd138933d6ac6b5fe4b0418b4dab2a7a53ee22",
+    "mkTokenSender": "daafdfa17f87a5b79878113627b0c1dd218ec9ed8f4ec3b239e1c5e19fe98ea0"
+  },
+  "synthesis_inputs": {
+    "source_sha256": {
+      "mkTile": "489e292eceb5029f12e78e12cbe494be360525ec8fff4b60a8e3387e58005f99",
+      "mkCoreBsv": "5f9800b17b019e6e02caf31d12ae6f1ee43b3c10b7dc6a0d24b2b536b7983022",
+      "mkL2Cache": "853737f8dd5b24e6611e63ccbc2fe39542df7679301557968056c6373cedb151",
+      "mkL2CacheBank": "f67113521594bb6f5ec3ccc95744b0dab1e4585afe20a44d2aa6f1b450e662d7",
+      "mkCoreReqSwitch": "0a74d9f3c71e58fda51ab751a31334a03ed1e7e19f1edee5db95be336cf6146c",
+      "mkCoreRespSwitchEven": "5c2e0138037d1baad0ea3b9324d98d6a61c12efb3ef7382177a873aa826e5a92",
+      "mkCoreRespSwitchOdd": "d46132c17eb1b579930768ab7403ec26c9ee73c67e9a8db27b1c48d49f12cf76",
+      "mkMemToSIP": "4b58f58a47ed65297a6df474b4331492dd2ffe166ab729264d4166de1d6bd969",
+      "mkTaskUnit": "9deab60c53732a18f7f165549ba63fa69c246406c23d28e37ee241650ef07738",
+      "mkTaskPrioQueue": "ca7b152315b5008449a6cf0c65cd138933d6ac6b5fe4b0418b4dab2a7a53ee22",
+      "mkTokenSender": "daafdfa17f87a5b79878113627b0c1dd218ec9ed8f4ec3b239e1c5e19fe98ea0"
+    },
+    "files_sha256": {
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTile.v": "e58aee1999a75d14d98f1b761e84ff4dc94893415a8fa3a26ba1e633a08e64f8",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreBsv.v": "b3bc0ea68055496e34bd6262edc07158571c7a336b36a35d48951b815c88daa0",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkL2Cache.v": "193ba9b2c5efc8da06b33670d269203e1dc58c958b972d24bbb9e47993f9354f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkL2CacheBank.v": "df918840c300e483b5bf52c85b1120ab09f089d3fe5e1521efa238ffbcb2c1ba",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreReqSwitch.v": "71db712bb4cb2548651ca373577df3ab2c491965691c359e74fc8c03ed42293f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreRespSwitchEven.v": "3666302285cf78c80c8ddc693f89720cc31322b080b5bdd19bb866be78006891",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreRespSwitchOdd.v": "21b9cc18b6895e93591afce033cba71d93a85c8c14b63d7d399085a085a59ebe",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkMemToSIP.v": "018038533b9724ddbde1f8ca087af97e26bcebe4114d8198aeef4cc70d88e465",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTaskUnit.v": "1c6723512c24d8d2adcfe753bdafa98fd9e58b80f761bed0d57ea5b223cd7500",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTaskPrioQueue.v": "74f12bf1edfc7c51f66506bfdd44d9de194056e94fe186d041512a9fd92cbdaf",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTokenSender.v": "0145f1c8d628f1bafd616ef081f6638108e21798a082133215ddff021cc3f0f0",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFO1.v": "07b7cb750261e18da75f596b1aaad793d370ab14ce6c0ee817d602ac666b450f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFO10.v": "549a05e7f0db332b23c85c28a502ff8d56b414897b764abe3cb5383f1d11f39f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFO2.v": "303ef80bc55aa492d6a65e3afe89266354988f9b442056b6e62c997b4b1bbff6",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFOL1.v": "daa4f234897a17ebe0e3f2dfee186291ea8f0599c40155c93c9957752c8f6b7a",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/CreditFIFO.sv": "4b9f50601bf8640cd79e5b5337f3d2a01184ab325edf6f63df464a2b382223fc",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/NonBlockingPipe.sv": "f524f12ec3b63fbc9965769d2c0f2ee7ee6b059daeee974298c3942b4b0c64d7",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/RegWithReset.sv": "f57857263fd6d1d3fc2edf0748e939aaa0b086dea983882657ca6b27295ffddb",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/ShiftRegister.sv": "2705bc0d089f90ead1abfb425f12ab0f654581a437425bacc52936ac2d1f6280",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/XRegFile.sv": "a1a8223cc4423890eab33cadb80fa5e6cc88220adf5ad0217c161e7cb87f648f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/memory_blackboxes.sv": "85e1866373f13eb48d1f9d83923e57b515fa6cac765a036e554c99fcf96e5593",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/synthesis_input.v": "f0dbbef64c3561ac9552875d1c7868eb9e0e0c33e74e32f5a88ccafdaa881398",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/design.yml": "0d43436b958db920a96449fe56304fa96198513f84c4ae3b684f50f1c0d937f8",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+      "/home/ubuntu/tools/hammer/hammer/technology/asap7/latch_map.v": "0910f12ff5141bfe081643b80259f953bc675fcbe4d22ad50bc622bee3fe294c",
+      "/home/ubuntu/tools/hammer/hammer/synthesis/yosys/__init__.py": "f751adb685844c1970e4dbf9263db4bc5ecfd8fe4afab6b7ef5fc1a45e7892fa"
+    }
+  },
+  "pdk": {
+    "asap7sc7p5t_28": {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28",
+      "remote": "https://github.com/The-OpenROAD-Project/asap7sc7p5t_28",
+      "commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0"
+    }
+  },
+  "source_artifacts_sha256": {
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/hammer_summary.json": "956506edf053bd4b9853963b314fd4c9ec361af6797ce8c450bf1b271bc180e0",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/synthesis-console.log": "e94f3a15e486b1a664f0b66c30a270a09337477bd6665d2ce9b10e85102fcdd4",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/clock.sdc": "6eaa68be0eac628c7dd8fc95a9416cdc6836dc55c454c7c3e633368ee56da5e7",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/validate.ys": "c416a32ce337df6a01a07c34166b43aa4dfbae537242371d95821d1adb91e7c4",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/validate.log": "c43ec140d3ff7dadadca77812c948b9e0baf4156a8579233c8d91659ecc23784",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/design.yml": "0d43436b958db920a96449fe56304fa96198513f84c4ae3b684f50f1c0d937f8",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/manifest.json": "e40ce265c4a276ebe80ff808e524db6b444dc4c86cbb32d9ca17d2c2592bb8c9",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/pdk_provenance.json": "879024aaf9de614a124c1a27b20602d667aafefc82d61a812e553d270268efaf",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/mapped_stats.json": "d87deed42f737662b457bbc40bbf68ba6f58d0d2a9451c16815ffe496bf2f9f1",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/syn-output.json": "fbfbcd316727a74a4ee33cd1fb7c82a3df76b19dc9f0eb16066d149662a1bbf6",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/syn.tcl": "5319301c3cd4d9b732fb75c1c7958cb567b4a3bdcd8b96ccdcdfb3dbb7f45c4e",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.mapped.v": "ca30fa07f2b383a83edd5000e149085119184d69ce7c2b9e88d9228e296c68dd",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.synth_check.rpt": "1315157df114f5145ebca5e96251a29cf52a7e408262715e71f3c88e4bf06f9b",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.synth_stat.txt": "5bfacd519934190c37baa8a924a86fdf7e081853481c5b46a2e734bfa615b17c"
+  },
+  "copied_reports": [
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/hammer_summary.json",
+      "archive": "reports/hammer_summary.json",
+      "sha256": "956506edf053bd4b9853963b314fd4c9ec361af6797ce8c450bf1b271bc180e0"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/mapped_stats.json",
+      "archive": "reports/mapped_stats.json",
+      "sha256": "d87deed42f737662b457bbc40bbf68ba6f58d0d2a9451c16815ffe496bf2f9f1"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/pdk_provenance.json",
+      "archive": "reports/pdk_provenance.json",
+      "sha256": "879024aaf9de614a124c1a27b20602d667aafefc82d61a812e553d270268efaf"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/design.yml",
+      "archive": "reports/design.yml",
+      "sha256": "0d43436b958db920a96449fe56304fa96198513f84c4ae3b684f50f1c0d937f8"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/clock.sdc",
+      "archive": "reports/clock.sdc",
+      "sha256": "6eaa68be0eac628c7dd8fc95a9416cdc6836dc55c454c7c3e633368ee56da5e7"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/syn.tcl",
+      "archive": "reports/syn.tcl",
+      "sha256": "5319301c3cd4d9b732fb75c1c7958cb567b4a3bdcd8b96ccdcdfb3dbb7f45c4e"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.synth_stat.txt",
+      "archive": "reports/synthesis_statistics.txt",
+      "sha256": "5bfacd519934190c37baa8a924a86fdf7e081853481c5b46a2e734bfa615b17c"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.synth_check.rpt",
+      "archive": "reports/synthesis_check.rpt",
+      "sha256": "1315157df114f5145ebca5e96251a29cf52a7e408262715e71f3c88e4bf06f9b"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/validate.log",
+      "archive": "reports/original_validation.txt",
+      "sha256": "c43ec140d3ff7dadadca77812c948b9e0baf4156a8579233c8d91659ecc23784"
+    },
+    {
+      "source": "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/validate.ys",
+      "archive": "reports/original_validation.ys",
+      "sha256": "c416a32ce337df6a01a07c34166b43aa4dfbae537242371d95821d1adb91e7c4"
+    }
+  ],
+  "shared_sram_artifacts_sha256": {
+    "../lotus_1tile_4096tasks/sram_result.json": "32dd8ee3f179c1414f28337f4db15bfe4c18512e7dd107d7dffe18bdcd62b01c",
+    "../lotus_1tile_4096tasks/sram_macros.csv": "7379b25ab0f1b72ba239c18965f85dcde40f944e40a6c1eaa29e53c9a2bebd39",
+    "../lotus_1tile_4096tasks/reports/sram_source_build.txt": "f9f999a51224baab1d68437ee2d4a03b4bf559aea316385bd78a63eb3c523279"
+  },
+  "archive_artifacts_sha256": {
+    "cell_breakdown.csv": "c1b914709521ab6462605879a5305bf9c85d0dedfc5b2664e8baea2d86f1c866",
+    "config.json": "5e477cff1da6f461a6d17bf213ebc7f1201b54461d84721f992a8d7970772a6f",
+    "reports/clock.sdc": "6eaa68be0eac628c7dd8fc95a9416cdc6836dc55c454c7c3e633368ee56da5e7",
+    "reports/design.yml": "0d43436b958db920a96449fe56304fa96198513f84c4ae3b684f50f1c0d937f8",
+    "reports/hammer_summary.json": "956506edf053bd4b9853963b314fd4c9ec361af6797ce8c450bf1b271bc180e0",
+    "reports/mapped_stats.json": "d87deed42f737662b457bbc40bbf68ba6f58d0d2a9451c16815ffe496bf2f9f1",
+    "reports/original_validation.txt": "c43ec140d3ff7dadadca77812c948b9e0baf4156a8579233c8d91659ecc23784",
+    "reports/original_validation.ys": "c416a32ce337df6a01a07c34166b43aa4dfbae537242371d95821d1adb91e7c4",
+    "reports/pdk_provenance.json": "879024aaf9de614a124c1a27b20602d667aafefc82d61a812e553d270268efaf",
+    "reports/revalidated_stats.json": "d87deed42f737662b457bbc40bbf68ba6f58d0d2a9451c16815ffe496bf2f9f1",
+    "reports/revalidation.txt": "f8a172c10292068fc346a08ced7423a5384c7e34ec30135fa13cb616881015f5",
+    "reports/syn.tcl": "5319301c3cd4d9b732fb75c1c7958cb567b4a3bdcd8b96ccdcdfb3dbb7f45c4e",
+    "reports/synthesis_check.rpt": "1315157df114f5145ebca5e96251a29cf52a7e408262715e71f3c88e4bf06f9b",
+    "reports/synthesis_excerpt.txt": "7968c3ba0990f8259c35c342ca409606871bb2d3de0e884ac664fe153fa6fee4",
+    "reports/synthesis_statistics.txt": "5bfacd519934190c37baa8a924a86fdf7e081853481c5b46a2e734bfa615b17c",
+    "result.csv": "81398e0637ff25621c0d9d0f886c065786182cff4c6b421186f46badae191878",
+    "result.json": "3c764a41ef4e783b6857a18b5302c0584832b776b619293fd4a9a9f657c32ae4"
+  }
+}

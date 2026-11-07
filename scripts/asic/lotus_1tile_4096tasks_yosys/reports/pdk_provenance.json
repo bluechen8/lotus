@@ -1,0 +1,91 @@
+{
+  "repositories": {
+    "asap7sc7p5t_28": {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28",
+      "remote": "https://github.com/The-OpenROAD-Project/asap7sc7p5t_28",
+      "commit": "e5bd25da72cd297b8c0ec6f77600e0cbaa1124d0"
+    }
+  },
+  "archives": [
+    {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib.7z",
+      "sha256": "3803bb90380bc39445db17d2f60a2c53bd4baf63ddffbc742ab7ae651dc649e0"
+    },
+    {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.7z",
+      "sha256": "78c5e55ec239efe080458532f9f55dff5457c3ce4144d8c9f2bac1a484b634c4"
+    },
+    {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.7z",
+      "sha256": "d8ec2c98f0709817cf9bf08ac6bd3363ba086789bdbeb9d1036b3e5b2ea56041"
+    },
+    {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib.7z",
+      "sha256": "6a5204f97ffc242e999bafedf5de95dc06a49624928f98dbb7b415c9e492e689"
+    },
+    {
+      "path": "/home/ubuntu/asap7_pdk/asap7sc7p5t_28/LIB/NLDM/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib.7z",
+      "sha256": "e2895b3b0b32e4d0aa10e04c465b6297eec5a8eb3615058edc8595faeb094138"
+    }
+  ],
+  "libraries": [
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib",
+    "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib"
+  ],
+  "corner": "RVT TT",
+  "stdcell_area_units": "um^2 (native 1x library areas)",
+  "area_verification": {
+    "stdcell_areas_checked": 202,
+    "matches_1x_lef": true
+  },
+  "synthesis_inputs": {
+    "source_sha256": {
+      "mkTile": "489e292eceb5029f12e78e12cbe494be360525ec8fff4b60a8e3387e58005f99",
+      "mkCoreBsv": "5f9800b17b019e6e02caf31d12ae6f1ee43b3c10b7dc6a0d24b2b536b7983022",
+      "mkL2Cache": "853737f8dd5b24e6611e63ccbc2fe39542df7679301557968056c6373cedb151",
+      "mkL2CacheBank": "f67113521594bb6f5ec3ccc95744b0dab1e4585afe20a44d2aa6f1b450e662d7",
+      "mkCoreReqSwitch": "0a74d9f3c71e58fda51ab751a31334a03ed1e7e19f1edee5db95be336cf6146c",
+      "mkCoreRespSwitchEven": "5c2e0138037d1baad0ea3b9324d98d6a61c12efb3ef7382177a873aa826e5a92",
+      "mkCoreRespSwitchOdd": "d46132c17eb1b579930768ab7403ec26c9ee73c67e9a8db27b1c48d49f12cf76",
+      "mkMemToSIP": "4b58f58a47ed65297a6df474b4331492dd2ffe166ab729264d4166de1d6bd969",
+      "mkTaskUnit": "9deab60c53732a18f7f165549ba63fa69c246406c23d28e37ee241650ef07738",
+      "mkTaskPrioQueue": "ca7b152315b5008449a6cf0c65cd138933d6ac6b5fe4b0418b4dab2a7a53ee22",
+      "mkTokenSender": "daafdfa17f87a5b79878113627b0c1dd218ec9ed8f4ec3b239e1c5e19fe98ea0"
+    },
+    "files_sha256": {
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTile.v": "e58aee1999a75d14d98f1b761e84ff4dc94893415a8fa3a26ba1e633a08e64f8",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreBsv.v": "b3bc0ea68055496e34bd6262edc07158571c7a336b36a35d48951b815c88daa0",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkL2Cache.v": "193ba9b2c5efc8da06b33670d269203e1dc58c958b972d24bbb9e47993f9354f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkL2CacheBank.v": "df918840c300e483b5bf52c85b1120ab09f089d3fe5e1521efa238ffbcb2c1ba",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreReqSwitch.v": "71db712bb4cb2548651ca373577df3ab2c491965691c359e74fc8c03ed42293f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreRespSwitchEven.v": "3666302285cf78c80c8ddc693f89720cc31322b080b5bdd19bb866be78006891",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkCoreRespSwitchOdd.v": "21b9cc18b6895e93591afce033cba71d93a85c8c14b63d7d399085a085a59ebe",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkMemToSIP.v": "018038533b9724ddbde1f8ca087af97e26bcebe4114d8198aeef4cc70d88e465",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTaskUnit.v": "1c6723512c24d8d2adcfe753bdafa98fd9e58b80f761bed0d57ea5b223cd7500",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTaskPrioQueue.v": "74f12bf1edfc7c51f66506bfdd44d9de194056e94fe186d041512a9fd92cbdaf",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/mkTokenSender.v": "0145f1c8d628f1bafd616ef081f6638108e21798a082133215ddff021cc3f0f0",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFO1.v": "07b7cb750261e18da75f596b1aaad793d370ab14ce6c0ee817d602ac666b450f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFO10.v": "549a05e7f0db332b23c85c28a502ff8d56b414897b764abe3cb5383f1d11f39f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFO2.v": "303ef80bc55aa492d6a65e3afe89266354988f9b442056b6e62c997b4b1bbff6",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/FIFOL1.v": "daa4f234897a17ebe0e3f2dfee186291ea8f0599c40155c93c9957752c8f6b7a",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/CreditFIFO.sv": "4b9f50601bf8640cd79e5b5337f3d2a01184ab325edf6f63df464a2b382223fc",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/NonBlockingPipe.sv": "f524f12ec3b63fbc9965769d2c0f2ee7ee6b059daeee974298c3942b4b0c64d7",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/RegWithReset.sv": "f57857263fd6d1d3fc2edf0748e939aaa0b086dea983882657ca6b27295ffddb",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/ShiftRegister.sv": "2705bc0d089f90ead1abfb425f12ab0f654581a437425bacc52936ac2d1f6280",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/XRegFile.sv": "a1a8223cc4423890eab33cadb80fa5e6cc88220adf5ad0217c161e7cb87f648f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/memory_blackboxes.sv": "85e1866373f13eb48d1f9d83923e57b515fa6cac765a036e554c99fcf96e5593",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/synthesis_input.v": "f0dbbef64c3561ac9552875d1c7868eb9e0e0c33e74e32f5a88ccafdaa881398",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/design.yml": "0d43436b958db920a96449fe56304fa96198513f84c4ae3b684f50f1c0d937f8",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+      "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+      "/home/ubuntu/tools/hammer/hammer/technology/asap7/latch_map.v": "0910f12ff5141bfe081643b80259f953bc675fcbe4d22ad50bc622bee3fe294c",
+      "/home/ubuntu/tools/hammer/hammer/synthesis/yosys/__init__.py": "f751adb685844c1970e4dbf9263db4bc5ecfd8fe4afab6b7ef5fc1a45e7892fa"
+    }
+  }
+}

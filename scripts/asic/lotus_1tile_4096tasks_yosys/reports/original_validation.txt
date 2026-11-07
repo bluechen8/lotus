@@ -1,0 +1,606 @@
+
+-- Executing script file `/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/validate.ys' --
+
+1. Executing Verilog-2005 frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/memory_blackboxes.sv
+Parsing SystemVerilog input from `/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/memory_blackboxes.sv' to AST representation.
+Generating RTLIL representation for module `\XRAM1'.
+Generating RTLIL representation for module `\XRAM2'.
+Generating RTLIL representation for module `\XRAM2BE'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.mapped.v
+Parsing Verilog input from `/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.mapped.v' to AST representation.
+Generating RTLIL representation for module `\$paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO'.
+Generating RTLIL representation for module `\$paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile'.
+Generating RTLIL representation for module `\$paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO'.
+Generating RTLIL representation for module `\$paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile'.
+Generating RTLIL representation for module `\$paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile'.
+Generating RTLIL representation for module `\$paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile'.
+Generating RTLIL representation for module `\$paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile'.
+Generating RTLIL representation for module `\$paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$560249630434103344896571a04b158116f59e33\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile'.
+Generating RTLIL representation for module `\$paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile'.
+Generating RTLIL representation for module `\$paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile'.
+Generating RTLIL representation for module `\$paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile'.
+Generating RTLIL representation for module `\$paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO'.
+Generating RTLIL representation for module `\$paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile'.
+Generating RTLIL representation for module `\$paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile'.
+Generating RTLIL representation for module `\$paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile'.
+Generating RTLIL representation for module `\$paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe'.
+Generating RTLIL representation for module `\$paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile'.
+Generating RTLIL representation for module `\$paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile'.
+Generating RTLIL representation for module `\$paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister'.
+Generating RTLIL representation for module `\$paramod\FIFO10\guarded=1'0'.
+Generating RTLIL representation for module `\$paramod\FIFO10\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1'.
+Generating RTLIL representation for module `\$paramod\FIFOL1\width=32'00000000000000000000000000000001'.
+Generating RTLIL representation for module `\$paramod\FIFOL1\width=32'00000000000000000000000001000000'.
+Generating RTLIL representation for module `\$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0'.
+Generating RTLIL representation for module `\$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1'.
+Generating RTLIL representation for module `\mkCoreBsv'.
+Generating RTLIL representation for module `\mkCoreReqSwitch'.
+Generating RTLIL representation for module `\mkCoreRespSwitchEven'.
+Generating RTLIL representation for module `\mkCoreRespSwitchOdd'.
+Generating RTLIL representation for module `\mkL2Cache'.
+Generating RTLIL representation for module `\mkL2CacheBank'.
+Generating RTLIL representation for module `\mkMemToSIP'.
+Generating RTLIL representation for module `\mkTaskPrioQueue'.
+Generating RTLIL representation for module `\mkTaskUnit'.
+Generating RTLIL representation for module `\mkTile'.
+Generating RTLIL representation for module `\mkTokenSender'.
+Successfully finished Verilog frontend.
+
+3. Executing Liberty frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+Imported 37 cell types from liberty file.
+
+4. Executing Liberty frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+Imported 56 cell types from liberty file.
+
+5. Executing Liberty frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+Imported 42 cell types from liberty file.
+
+6. Executing Liberty frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+Imported 34 cell types from liberty file.
+
+7. Executing Liberty frontend: /home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+Imported 33 cell types from liberty file.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \mkTile
+Used module:     \mkTokenSender
+Used module:         \$paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe
+Used module:         \$paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe
+Used module:         \$paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister
+Used module:         \$paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+Used module:         \$paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe
+Used module:         \$paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1
+Used module:         \$paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1
+Used module:         \$paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister
+Used module:         \$paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister
+Used module:         \$paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile
+Used module:     \$paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1
+Used module:     \mkTaskUnit
+Used module:         \mkTaskPrioQueue
+Used module:         \$paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe
+Used module:         \$paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister
+Used module:         \$paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe
+Used module:         \$paramod$560249630434103344896571a04b158116f59e33\ShiftRegister
+Used module:         \$paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister
+Used module:         \$paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1
+Used module:         \$paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe
+Used module:         \$paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe
+Used module:         \$paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1
+Used module:         \$paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister
+Used module:         \$paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe
+Used module:         \$paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe
+Used module:         \$paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe
+Used module:         \$paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe
+Used module:         \$paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe
+Used module:         \$paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister
+Used module:         \$paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister
+Used module:         \$paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe
+Used module:         \$paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister
+Used module:         \$paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe
+Used module:         \$paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister
+Used module:     \$paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe
+Used module:     \$paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe
+Used module:     \mkL2Cache
+Used module:         \$paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe
+Used module:         \$paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO
+Used module:         \$paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO
+Used module:         \mkMemToSIP
+Used module:             \$paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister
+Used module:             \$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0
+Used module:             \$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1
+Used module:         \mkCoreRespSwitchOdd
+Used module:         \mkCoreRespSwitchEven
+Used module:         \mkCoreReqSwitch
+Used module:         \mkL2CacheBank
+Used module:             \$paramod\FIFO10\guarded=1'0
+Used module:             \$paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1
+Used module:             \$paramod\FIFOL1\width=32'00000000000000000000000000000001
+Used module:             \$paramod\FIFO10\guarded=1'1
+Used module:             \$paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1
+Used module:             \$paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe
+Used module:             \$paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister
+Used module:             \$paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister
+Used module:             \$paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe
+Used module:             \$paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister
+Used module:             \$paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile
+Used module:             \$paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile
+Used module:             \$paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile
+Used module:             \$paramod\FIFOL1\width=32'00000000000000000000000001000000
+Used module:             \$paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile
+Used module:     \$paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO
+Used module:     \mkCoreBsv
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1
+Used module:         \$paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile
+Used module:         \$paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1
+Used module:         \$paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile
+Used module:         \$paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile
+Used module:         \$paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister
+Used module:         \$paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile
+Used module:         \$paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile
+Used module:         \$paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile
+Used module:         \$paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1
+Used module:         \$paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister
+Used module:     \$paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe
+Used module:     \$paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe
+
+8.2. Analyzing design hierarchy..
+Top module:  \mkTile
+Used module:     \mkTokenSender
+Used module:         \$paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe
+Used module:         \$paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe
+Used module:         \$paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister
+Used module:         \$paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+Used module:         \$paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe
+Used module:         \$paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1
+Used module:         \$paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1
+Used module:         \$paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister
+Used module:         \$paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister
+Used module:         \$paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile
+Used module:     \$paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1
+Used module:     \mkTaskUnit
+Used module:         \mkTaskPrioQueue
+Used module:         \$paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe
+Used module:         \$paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister
+Used module:         \$paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe
+Used module:         \$paramod$560249630434103344896571a04b158116f59e33\ShiftRegister
+Used module:         \$paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister
+Used module:         \$paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1
+Used module:         \$paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe
+Used module:         \$paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe
+Used module:         \$paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1
+Used module:         \$paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister
+Used module:         \$paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe
+Used module:         \$paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe
+Used module:         \$paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe
+Used module:         \$paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe
+Used module:         \$paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe
+Used module:         \$paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister
+Used module:         \$paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister
+Used module:         \$paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe
+Used module:         \$paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister
+Used module:         \$paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe
+Used module:         \$paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister
+Used module:     \$paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe
+Used module:     \$paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe
+Used module:     \mkL2Cache
+Used module:         \$paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe
+Used module:         \$paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO
+Used module:         \$paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO
+Used module:         \mkMemToSIP
+Used module:             \$paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister
+Used module:             \$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0
+Used module:             \$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1
+Used module:         \mkCoreRespSwitchOdd
+Used module:         \mkCoreRespSwitchEven
+Used module:         \mkCoreReqSwitch
+Used module:         \mkL2CacheBank
+Used module:             \$paramod\FIFO10\guarded=1'0
+Used module:             \$paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1
+Used module:             \$paramod\FIFOL1\width=32'00000000000000000000000000000001
+Used module:             \$paramod\FIFO10\guarded=1'1
+Used module:             \$paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1
+Used module:             \$paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe
+Used module:             \$paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister
+Used module:             \$paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister
+Used module:             \$paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe
+Used module:             \$paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister
+Used module:             \$paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile
+Used module:             \$paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile
+Used module:             \$paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile
+Used module:             \$paramod\FIFOL1\width=32'00000000000000000000000001000000
+Used module:             \$paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile
+Used module:     \$paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO
+Used module:     \mkCoreBsv
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1
+Used module:         \$paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile
+Used module:         \$paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1
+Used module:         \$paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile
+Used module:         \$paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile
+Used module:         \$paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister
+Used module:         \$paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile
+Used module:         \$paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile
+Used module:         \$paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile
+Used module:         \$paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile
+Used module:         \$paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1
+Used module:         \$paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister
+Used module:     \$paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe
+Used module:     \$paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe
+Removed 0 unused modules.
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module mkTokenSender.
+Deleting now unused module mkTaskUnit.
+Deleting now unused module mkTaskPrioQueue.
+Deleting now unused module mkMemToSIP.
+Deleting now unused module mkL2CacheBank.
+Deleting now unused module mkL2Cache.
+Deleting now unused module mkCoreRespSwitchOdd.
+Deleting now unused module mkCoreRespSwitchEven.
+Deleting now unused module mkCoreReqSwitch.
+Deleting now unused module mkCoreBsv.
+Deleting now unused module \$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1.
+Deleting now unused module \$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0.
+Deleting now unused module \$paramod\FIFOL1\width=32'00000000000000000000000001000000.
+Deleting now unused module \$paramod\FIFOL1\width=32'00000000000000000000000000000001.
+Deleting now unused module \$paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1.
+Deleting now unused module \$paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1.
+Deleting now unused module \$paramod\FIFO10\guarded=1'1.
+Deleting now unused module \$paramod\FIFO10\guarded=1'0.
+Deleting now unused module \$paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister.
+Deleting now unused module \$paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister.
+Deleting now unused module \$paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile.
+Deleting now unused module \$paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister.
+Deleting now unused module \$paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister.
+Deleting now unused module \$paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile.
+Deleting now unused module \$paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe.
+Deleting now unused module \$paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister.
+Deleting now unused module \$paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile.
+Deleting now unused module \$paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister.
+Deleting now unused module \$paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe.
+Deleting now unused module \$paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile.
+Deleting now unused module \$paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe.
+Deleting now unused module \$paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe.
+Deleting now unused module \$paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe.
+Deleting now unused module \$paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile.
+Deleting now unused module \$paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO.
+Deleting now unused module \$paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile.
+Deleting now unused module \$paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe.
+Deleting now unused module \$paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe.
+Deleting now unused module \$paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe.
+Deleting now unused module \$paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile.
+Deleting now unused module \$paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister.
+Deleting now unused module \$paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister.
+Deleting now unused module \$paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe.
+Deleting now unused module \$paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile.
+Deleting now unused module \$paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile.
+Deleting now unused module \$paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister.
+Deleting now unused module \$paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe.
+Deleting now unused module \$paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe.
+Deleting now unused module \$paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister.
+Deleting now unused module \$paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe.
+Deleting now unused module \$paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe.
+Deleting now unused module \$paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe.
+Deleting now unused module \$paramod$560249630434103344896571a04b158116f59e33\ShiftRegister.
+Deleting now unused module \$paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe.
+Deleting now unused module \$paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile.
+Deleting now unused module \$paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister.
+Deleting now unused module \$paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister.
+Deleting now unused module \$paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe.
+Deleting now unused module \$paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe.
+Deleting now unused module \$paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe.
+Deleting now unused module \$paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister.
+Deleting now unused module \$paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile.
+Deleting now unused module \$paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe.
+Deleting now unused module \$paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile.
+Deleting now unused module \$paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister.
+Deleting now unused module \$paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe.
+Deleting now unused module \$paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile.
+Deleting now unused module \$paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister.
+Deleting now unused module \$paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe.
+Deleting now unused module \$paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe.
+Deleting now unused module \$paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO.
+Deleting now unused module \$paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister.
+Deleting now unused module \$paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile.
+Deleting now unused module \$paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister.
+Deleting now unused module \$paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO.
+Deleting now unused module \$paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe.
+<suppressed ~131 debug messages>
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module mkTile...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6, g++ 15.2.0-16ubuntu1 -fPIC -O3)",
+   "invocation": "stat -json -top mkTile -liberty \"/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib\" -liberty \"/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib\" -liberty \"/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib\" -liberty \"/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib\" -liberty \"/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib\" ",
+   "modules": {
+      "\\mkTile": {
+         "num_wires":         477063,
+         "num_wire_bits":     496862,
+         "num_pub_wires":     477063,
+         "num_pub_wire_bits": 496862,
+         "num_ports":         24,
+         "num_port_bits":     372,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         477897,
+         "num_submodules":       0,
+         "area":              47527.913160,
+         "sequential_area":    16668.730800,
+         "num_cells_by_type": {
+            "$scopeinfo": 209,
+            "A2O1A1Ixp33_ASAP7_75t_R": 20291,
+            "A2O1A1O1Ixp25_ASAP7_75t_R": 7118,
+            "AND2x2_ASAP7_75t_R": 1237,
+            "AND3x1_ASAP7_75t_R": 730,
+            "AND4x1_ASAP7_75t_R": 295,
+            "AND4x2_ASAP7_75t_R": 4,
+            "AND5x1_ASAP7_75t_R": 39,
+            "AO21x1_ASAP7_75t_R": 5612,
+            "AO221x1_ASAP7_75t_R": 116,
+            "AO222x2_ASAP7_75t_R": 6,
+            "AO22x1_ASAP7_75t_R": 260,
+            "AO31x2_ASAP7_75t_R": 41,
+            "AO32x1_ASAP7_75t_R": 284,
+            "AO33x2_ASAP7_75t_R": 1,
+            "AOI211xp5_ASAP7_75t_R": 4001,
+            "AOI21xp33_ASAP7_75t_R": 43384,
+            "AOI21xp5_ASAP7_75t_R": 108,
+            "AOI221x1_ASAP7_75t_R": 4,
+            "AOI221xp5_ASAP7_75t_R": 1630,
+            "AOI222xp33_ASAP7_75t_R": 70,
+            "AOI22xp33_ASAP7_75t_R": 1547,
+            "AOI22xp5_ASAP7_75t_R": 16,
+            "AOI311xp33_ASAP7_75t_R": 877,
+            "AOI31xp33_ASAP7_75t_R": 6074,
+            "AOI321xp33_ASAP7_75t_R": 879,
+            "AOI32xp33_ASAP7_75t_R": 321,
+            "AOI33xp33_ASAP7_75t_R": 11,
+            "BUFx2_ASAP7_75t_R": 4,
+            "DFFHQNx1_ASAP7_75t_R": 57163,
+            "HB1xp67_ASAP7_75t_R": 16537,
+            "INVx1_ASAP7_75t_R": 358,
+            "INVx4_ASAP7_75t_R": 8,
+            "INVx8_ASAP7_75t_R": 4,
+            "INVxp33_ASAP7_75t_R": 30883,
+            "INVxp67_ASAP7_75t_R": 4371,
+            "MAJIxp5_ASAP7_75t_R": 2503,
+            "MAJx2_ASAP7_75t_R": 680,
+            "NAND2xp33_ASAP7_75t_R": 75930,
+            "NAND2xp5_ASAP7_75t_R": 215,
+            "NAND3x1_ASAP7_75t_R": 4,
+            "NAND3xp33_ASAP7_75t_R": 6496,
+            "NAND4xp25_ASAP7_75t_R": 629,
+            "NAND5xp2_ASAP7_75t_R": 135,
+            "NOR2x1_ASAP7_75t_R": 88,
+            "NOR2x1p5_ASAP7_75t_R": 8,
+            "NOR2xp33_ASAP7_75t_R": 31623,
+            "NOR2xp67_ASAP7_75t_R": 16,
+            "NOR3x1_ASAP7_75t_R": 8,
+            "NOR3xp33_ASAP7_75t_R": 2073,
+            "NOR4xp25_ASAP7_75t_R": 1993,
+            "NOR4xp75_ASAP7_75t_R": 4,
+            "NOR5xp2_ASAP7_75t_R": 233,
+            "O2A1O1Ixp33_ASAP7_75t_R": 12586,
+            "O2A1O1Ixp5_ASAP7_75t_R": 16,
+            "OA211x2_ASAP7_75t_R": 440,
+            "OA21x2_ASAP7_75t_R": 1895,
+            "OA221x2_ASAP7_75t_R": 4,
+            "OA222x2_ASAP7_75t_R": 106,
+            "OA22x2_ASAP7_75t_R": 389,
+            "OA31x2_ASAP7_75t_R": 18,
+            "OA33x2_ASAP7_75t_R": 2,
+            "OAI211xp5_ASAP7_75t_R": 31912,
+            "OAI21x1_ASAP7_75t_R": 4,
+            "OAI21xp33_ASAP7_75t_R": 75270,
+            "OAI21xp5_ASAP7_75t_R": 68,
+            "OAI221xp5_ASAP7_75t_R": 2301,
+            "OAI222xp33_ASAP7_75t_R": 143,
+            "OAI22xp33_ASAP7_75t_R": 9427,
+            "OAI22xp5_ASAP7_75t_R": 28,
+            "OAI311xp33_ASAP7_75t_R": 991,
+            "OAI31xp33_ASAP7_75t_R": 1131,
+            "OAI31xp67_ASAP7_75t_R": 8,
+            "OAI321xp33_ASAP7_75t_R": 199,
+            "OAI32xp33_ASAP7_75t_R": 810,
+            "OAI33xp33_ASAP7_75t_R": 1,
+            "OR2x2_ASAP7_75t_R": 969,
+            "OR3x1_ASAP7_75t_R": 932,
+            "OR4x1_ASAP7_75t_R": 605,
+            "OR5x1_ASAP7_75t_R": 43,
+            "XNOR2x2_ASAP7_75t_R": 12,
+            "XNOR2xp5_ASAP7_75t_R": 6676,
+            "XOR2x1_ASAP7_75t_R": 8,
+            "XOR2x2_ASAP7_75t_R": 12,
+            "XOR2xp5_ASAP7_75t_R": 3735,
+            "XRAM1": 1,
+            "XRAM2": 16,
+            "XRAM2BE": 8
+         }
+      }
+   },
+      "design": {
+         "num_wires":         477063,
+         "num_wire_bits":     496862,
+         "num_pub_wires":     477063,
+         "num_pub_wire_bits": 496862,
+         "num_ports":         24,
+         "num_port_bits":     372,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         477897,
+         "num_submodules":       0,
+         "area":              47527.913160,
+         "sequential_area":    16668.730800,
+         "num_cells_by_type": {
+            "$scopeinfo": 209,
+            "A2O1A1Ixp33_ASAP7_75t_R": 20291,
+            "A2O1A1O1Ixp25_ASAP7_75t_R": 7118,
+            "AND2x2_ASAP7_75t_R": 1237,
+            "AND3x1_ASAP7_75t_R": 730,
+            "AND4x1_ASAP7_75t_R": 295,
+            "AND4x2_ASAP7_75t_R": 4,
+            "AND5x1_ASAP7_75t_R": 39,
+            "AO21x1_ASAP7_75t_R": 5612,
+            "AO221x1_ASAP7_75t_R": 116,
+            "AO222x2_ASAP7_75t_R": 6,
+            "AO22x1_ASAP7_75t_R": 260,
+            "AO31x2_ASAP7_75t_R": 41,
+            "AO32x1_ASAP7_75t_R": 284,
+            "AO33x2_ASAP7_75t_R": 1,
+            "AOI211xp5_ASAP7_75t_R": 4001,
+            "AOI21xp33_ASAP7_75t_R": 43384,
+            "AOI21xp5_ASAP7_75t_R": 108,
+            "AOI221x1_ASAP7_75t_R": 4,
+            "AOI221xp5_ASAP7_75t_R": 1630,
+            "AOI222xp33_ASAP7_75t_R": 70,
+            "AOI22xp33_ASAP7_75t_R": 1547,
+            "AOI22xp5_ASAP7_75t_R": 16,
+            "AOI311xp33_ASAP7_75t_R": 877,
+            "AOI31xp33_ASAP7_75t_R": 6074,
+            "AOI321xp33_ASAP7_75t_R": 879,
+            "AOI32xp33_ASAP7_75t_R": 321,
+            "AOI33xp33_ASAP7_75t_R": 11,
+            "BUFx2_ASAP7_75t_R": 4,
+            "DFFHQNx1_ASAP7_75t_R": 57163,
+            "HB1xp67_ASAP7_75t_R": 16537,
+            "INVx1_ASAP7_75t_R": 358,
+            "INVx4_ASAP7_75t_R": 8,
+            "INVx8_ASAP7_75t_R": 4,
+            "INVxp33_ASAP7_75t_R": 30883,
+            "INVxp67_ASAP7_75t_R": 4371,
+            "MAJIxp5_ASAP7_75t_R": 2503,
+            "MAJx2_ASAP7_75t_R": 680,
+            "NAND2xp33_ASAP7_75t_R": 75930,
+            "NAND2xp5_ASAP7_75t_R": 215,
+            "NAND3x1_ASAP7_75t_R": 4,
+            "NAND3xp33_ASAP7_75t_R": 6496,
+            "NAND4xp25_ASAP7_75t_R": 629,
+            "NAND5xp2_ASAP7_75t_R": 135,
+            "NOR2x1_ASAP7_75t_R": 88,
+            "NOR2x1p5_ASAP7_75t_R": 8,
+            "NOR2xp33_ASAP7_75t_R": 31623,
+            "NOR2xp67_ASAP7_75t_R": 16,
+            "NOR3x1_ASAP7_75t_R": 8,
+            "NOR3xp33_ASAP7_75t_R": 2073,
+            "NOR4xp25_ASAP7_75t_R": 1993,
+            "NOR4xp75_ASAP7_75t_R": 4,
+            "NOR5xp2_ASAP7_75t_R": 233,
+            "O2A1O1Ixp33_ASAP7_75t_R": 12586,
+            "O2A1O1Ixp5_ASAP7_75t_R": 16,
+            "OA211x2_ASAP7_75t_R": 440,
+            "OA21x2_ASAP7_75t_R": 1895,
+            "OA221x2_ASAP7_75t_R": 4,
+            "OA222x2_ASAP7_75t_R": 106,
+            "OA22x2_ASAP7_75t_R": 389,
+            "OA31x2_ASAP7_75t_R": 18,
+            "OA33x2_ASAP7_75t_R": 2,
+            "OAI211xp5_ASAP7_75t_R": 31912,
+            "OAI21x1_ASAP7_75t_R": 4,
+            "OAI21xp33_ASAP7_75t_R": 75270,
+            "OAI21xp5_ASAP7_75t_R": 68,
+            "OAI221xp5_ASAP7_75t_R": 2301,
+            "OAI222xp33_ASAP7_75t_R": 143,
+            "OAI22xp33_ASAP7_75t_R": 9427,
+            "OAI22xp5_ASAP7_75t_R": 28,
+            "OAI311xp33_ASAP7_75t_R": 991,
+            "OAI31xp33_ASAP7_75t_R": 1131,
+            "OAI31xp67_ASAP7_75t_R": 8,
+            "OAI321xp33_ASAP7_75t_R": 199,
+            "OAI32xp33_ASAP7_75t_R": 810,
+            "OAI33xp33_ASAP7_75t_R": 1,
+            "OR2x2_ASAP7_75t_R": 969,
+            "OR3x1_ASAP7_75t_R": 932,
+            "OR4x1_ASAP7_75t_R": 605,
+            "OR5x1_ASAP7_75t_R": 43,
+            "XNOR2x2_ASAP7_75t_R": 12,
+            "XNOR2xp5_ASAP7_75t_R": 6676,
+            "XOR2x1_ASAP7_75t_R": 8,
+            "XOR2x2_ASAP7_75t_R": 12,
+            "XOR2xp5_ASAP7_75t_R": 3735,
+            "XRAM1": 1,
+            "XRAM2": 16,
+            "XRAM2BE": 8
+         }
+      }
+}
+

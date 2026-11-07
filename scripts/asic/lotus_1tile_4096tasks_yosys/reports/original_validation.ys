@@ -1,0 +1,11 @@
+read_verilog -sv "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/rtl/memory_blackboxes.sv"
+read_verilog "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/obj/syn-rundir/mkTile.mapped.v"
+read_liberty -lib -ignore_miss_func "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib"
+read_liberty -lib -ignore_miss_func "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib"
+read_liberty -lib -ignore_miss_func "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib"
+read_liberty -lib -ignore_miss_func "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib"
+read_liberty -lib -ignore_miss_func "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib"
+hierarchy -check -top mkTile
+flatten
+check -assert
+tee -o "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/mapped_stats.json" stat -json -top mkTile -liberty "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib" -liberty "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib" -liberty "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib" -liberty "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib" -liberty "/home/ubuntu/lotus_boru/build/hammer-native-1.3ns/derived_libraries/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib"

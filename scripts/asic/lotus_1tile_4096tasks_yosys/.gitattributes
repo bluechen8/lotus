@@ -1,0 +1,2 @@
+# Preserve native reports byte-for-byte for the archived SHA-256 hashes.
+reports/** -text -whitespace

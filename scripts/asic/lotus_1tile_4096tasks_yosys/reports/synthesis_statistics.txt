@@ -1,0 +1,3092 @@
+
+20. Printing statistics.
+
+=== $paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       39        - wires
+       61        - wire bits
+       15        - public wires
+       37        - public wire bits
+        3        - ports
+       25        - port bits
+       48    8.048 cells
+       24    6.998   DFFHQNx1_ASAP7_75t_R
+       24     1.05   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe': 8.048160
+     of which used for sequential elements: 6.998400 (86.96%)
+
+=== $paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      227        - wires
+      355        - wire bits
+        7        - public wires
+      135        - public wire bits
+        7        - ports
+      135        - port bits
+      287   33.592 cells
+        1    0.087   AND3x1_ASAP7_75t_R
+        3    0.219   AOI21xp33_ASAP7_75t_R
+       68   19.829   DFFHQNx1_ASAP7_75t_R
+       14    0.816   HB1xp67_ASAP7_75t_R
+       68    2.974   INVxp33_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.073   NOR3xp33_ASAP7_75t_R
+      130    9.477   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO': 33.592320
+     of which used for sequential elements: 19.828800 (59.03%)
+
+=== $paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1033        - wires
+     1064        - wire bits
+        5        - public wires
+       36        - public wire bits
+        5        - ports
+       36        - port bits
+     1043   123.23 cells
+      105    7.654   AOI21xp33_ASAP7_75t_R
+      240   69.984   DFFHQNx1_ASAP7_75t_R
+       16    0.933   HB1xp67_ASAP7_75t_R
+      124    5.424   INVxp33_ASAP7_75t_R
+      151    8.806   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      107     6.24   NOR2xp33_ASAP7_75t_R
+       30    2.624   NOR4xp25_ASAP7_75t_R
+      135    9.842   OAI21xp33_ASAP7_75t_R
+      120   10.498   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister': 123.230160
+     of which used for sequential elements: 69.984000 (56.79%)
+
+=== $paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      106        - wires
+      118        - wire bits
+       15        - public wires
+       27        - public wire bits
+       15        - ports
+       27        - port bits
+       96    8.573 cells
+        6    0.525   A2O1A1Ixp33_ASAP7_75t_R
+        1    0.087   AND3x1_ASAP7_75t_R
+       10    0.875   AO21x1_ASAP7_75t_R
+        3    0.219   AOI21xp33_ASAP7_75t_R
+        8    2.333   DFFHQNx1_ASAP7_75t_R
+       10    0.437   INVxp33_ASAP7_75t_R
+        2    0.087   INVxp67_ASAP7_75t_R
+       20    1.166   NAND2xp33_ASAP7_75t_R
+        4    0.292   NAND3xp33_ASAP7_75t_R
+        4    0.233   NOR2xp33_ASAP7_75t_R
+        4     0.35   NOR4xp25_ASAP7_75t_R
+        5    0.437   O2A1O1Ixp33_ASAP7_75t_R
+       10    0.875   OAI211xp5_ASAP7_75t_R
+        9    0.656   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile': 8.573040
+     of which used for sequential elements: 2.332800 (27.21%)
+
+=== $paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      292        - wires
+      301        - wire bits
+        5        - public wires
+       14        - public wire bits
+        5        - ports
+       14        - port bits
+      291   33.855 cells
+       28    2.041   AOI21xp33_ASAP7_75t_R
+       64   18.662   DFFHQNx1_ASAP7_75t_R
+       36    1.575   INVxp33_ASAP7_75t_R
+       43    2.508   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        7    0.612   NAND4xp25_ASAP7_75t_R
+       30     1.75   NOR2xp33_ASAP7_75t_R
+        8      0.7   NOR4xp25_ASAP7_75t_R
+       36    2.624   OAI21xp33_ASAP7_75t_R
+       28    2.449   OAI22xp33_ASAP7_75t_R
+        4    0.408   OAI32xp33_ASAP7_75t_R
+        1    0.087   OR3x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister': 33.854760
+     of which used for sequential elements: 18.662400 (55.12%)
+
+=== $paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       20        - wires
+       20        - wire bits
+        7        - public wires
+        7        - public wire bits
+        7        - ports
+        7        - port bits
+       16    1.925 cells
+        1    0.073   AOI21xp33_ASAP7_75t_R
+        4    1.166   DFFHQNx1_ASAP7_75t_R
+        4    0.175   INVxp33_ASAP7_75t_R
+        1    0.102   MAJIxp5_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        4    0.292   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO': 1.924560
+     of which used for sequential elements: 1.166400 (60.61%)
+
+=== $paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       90        - wires
+      262        - wire bits
+        3        - public wires
+      175        - public wire bits
+        3        - ports
+      175        - port bits
+      174   29.175 cells
+       87   25.369   DFFHQNx1_ASAP7_75t_R
+       87    3.805   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe': 29.174580
+     of which used for sequential elements: 25.369200 (86.96%)
+
+=== $paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      264        - wires
+      436        - wire bits
+       90        - public wires
+      262        - public wire bits
+        3        - ports
+      175        - port bits
+      348   58.349 cells
+      174   50.738   DFFHQNx1_ASAP7_75t_R
+      174    7.611   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe': 58.349160
+     of which used for sequential elements: 50.738400 (86.96%)
+
+=== $paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     6253        - wires
+     6438        - wire bits
+        5        - public wires
+      190        - public wire bits
+        5        - ports
+      190        - port bits
+     6340  751.249 cells
+      644   46.948   AOI21xp33_ASAP7_75t_R
+     1472  429.235   DFFHQNx1_ASAP7_75t_R
+      160    9.331   HB1xp67_ASAP7_75t_R
+      740   32.368   INVxp33_ASAP7_75t_R
+      915   53.363   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      646   37.675   NOR2xp33_ASAP7_75t_R
+        6    0.437   NOR3xp33_ASAP7_75t_R
+      178   15.571   NOR4xp25_ASAP7_75t_R
+        6    0.525   OAI211xp5_ASAP7_75t_R
+      828   60.361   OAI21xp33_ASAP7_75t_R
+        6    0.875   OAI222xp33_ASAP7_75t_R
+      724   63.336   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister': 751.249080
+     of which used for sequential elements: 429.235200 (57.14%)
+
+=== $paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    13182        - wires
+    13440        - wire bits
+       15        - public wires
+      273        - public wire bits
+       15        - ports
+      273        - port bits
+    13367 1.24E+03 cells
+      887   77.595   A2O1A1Ixp33_ASAP7_75t_R
+       27    3.543   A2O1A1O1Ixp25_ASAP7_75t_R
+       11    0.962   AND2x2_ASAP7_75t_R
+       11    0.962   AND3x1_ASAP7_75t_R
+      110    9.623   AO21x1_ASAP7_75t_R
+       24    2.799   AO32x1_ASAP7_75t_R
+       57    4.986   AOI211xp5_ASAP7_75t_R
+     2023  147.477   AOI21xp33_ASAP7_75t_R
+       45    4.593   AOI221xp5_ASAP7_75t_R
+        4     0.35   AOI22xp33_ASAP7_75t_R
+       12    1.225   AOI311xp33_ASAP7_75t_R
+      429   37.529   AOI31xp33_ASAP7_75t_R
+       66    7.698   AOI321xp33_ASAP7_75t_R
+        8    0.816   AOI32xp33_ASAP7_75t_R
+     1280  373.248   DFFHQNx1_ASAP7_75t_R
+      569   33.184   HB1xp67_ASAP7_75t_R
+       14    0.612   INVx1_ASAP7_75t_R
+      600   26.244   INVxp33_ASAP7_75t_R
+      105    4.593   INVxp67_ASAP7_75t_R
+     2029  118.331   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+      198   14.434   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      407   23.736   NOR2xp33_ASAP7_75t_R
+       12    0.875   NOR3xp33_ASAP7_75t_R
+      362   31.668   O2A1O1Ixp33_ASAP7_75t_R
+       16    1.866   OA211x2_ASAP7_75t_R
+       31    3.164   OA21x2_ASAP7_75t_R
+      852   74.533   OAI211xp5_ASAP7_75t_R
+     2983  217.461   OAI21xp33_ASAP7_75t_R
+       60    6.124   OAI221xp5_ASAP7_75t_R
+       21    1.837   OAI22xp33_ASAP7_75t_R
+       59    6.022   OAI311xp33_ASAP7_75t_R
+       10    0.875   OAI31xp33_ASAP7_75t_R
+       26    2.654   OAI32xp33_ASAP7_75t_R
+        8      0.7   OR2x2_ASAP7_75t_R
+        9    0.787   OR3x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile': 1243.251180
+     of which used for sequential elements: 373.248000 (30.02%)
+
+=== $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+        8        - wire bits
+        5        - public wires
+        5        - public wire bits
+        3        - ports
+        3        - port bits
+        6    1.006 cells
+        3    0.875   DFFHQNx1_ASAP7_75t_R
+        3    0.131   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe': 1.006020
+     of which used for sequential elements: 0.874800 (86.96%)
+
+=== $paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1095        - wires
+     1128        - wire bits
+        5        - public wires
+       38        - public wire bits
+        5        - ports
+       38        - port bits
+     1106  131.424 cells
+      112    8.165   AOI21xp33_ASAP7_75t_R
+      256    74.65   DFFHQNx1_ASAP7_75t_R
+       16    0.933   HB1xp67_ASAP7_75t_R
+      132    5.774   INVxp33_ASAP7_75t_R
+      158    9.215   NAND2xp33_ASAP7_75t_R
+        7     0.51   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      115    6.707   NOR2xp33_ASAP7_75t_R
+       26    2.274   NOR4xp25_ASAP7_75t_R
+        1    0.102   NOR5xp2_ASAP7_75t_R
+        2     0.35   OA222x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+      144   10.498   OAI21xp33_ASAP7_75t_R
+        2    0.204   OAI221xp5_ASAP7_75t_R
+        1    0.146   OAI222xp33_ASAP7_75t_R
+      119    10.41   OAI22xp33_ASAP7_75t_R
+        4    0.408   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister': 131.424120
+     of which used for sequential elements: 74.649600 (56.80%)
+
+=== $paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      899        - wires
+     1319        - wire bits
+       15        - public wires
+      435        - public wire bits
+       15        - ports
+      435        - port bits
+     1239  112.674 cells
+      142   10.352   AOI21xp33_ASAP7_75t_R
+      142   41.407   DFFHQNx1_ASAP7_75t_R
+       29    1.691   HB1xp67_ASAP7_75t_R
+       71    3.106   INVxp33_ASAP7_75t_R
+      355   20.704   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+        1    0.073   NAND3xp33_ASAP7_75t_R
+       71    4.141   NOR2xp33_ASAP7_75t_R
+       71    5.176   NOR3xp33_ASAP7_75t_R
+      355    25.88   OAI21xp33_ASAP7_75t_R
+        1    0.087   OR2x2_ASAP7_75t_R
+
+   Chip area for module '$paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile': 112.674240
+     of which used for sequential elements: 41.407200 (36.75%)
+
+=== $paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        4        - wires
+        4        - wire bits
+        3        - public wires
+        3        - public wire bits
+        3        - ports
+        3        - port bits
+        2    0.335 cells
+        1    0.292   DFFHQNx1_ASAP7_75t_R
+        1    0.044   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe': 0.335340
+     of which used for sequential elements: 0.291600 (86.96%)
+
+=== $paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    13229        - wires
+    13373        - wire bits
+       15        - public wires
+      159        - public wire bits
+       15        - ports
+      159        - port bits
+    13314 1.26E+03 cells
+      659   57.649   A2O1A1Ixp33_ASAP7_75t_R
+      531   69.678   A2O1A1O1Ixp25_ASAP7_75t_R
+       32    2.799   AND2x2_ASAP7_75t_R
+       23    2.012   AND3x1_ASAP7_75t_R
+        3    0.306   AND4x1_ASAP7_75t_R
+      149   13.035   AO21x1_ASAP7_75t_R
+        9    1.312   AO221x1_ASAP7_75t_R
+       22    2.887   AO22x1_ASAP7_75t_R
+        4    0.933   AO31x2_ASAP7_75t_R
+        4    0.467   AO32x1_ASAP7_75t_R
+      153   13.384   AOI211xp5_ASAP7_75t_R
+      892   65.027   AOI21xp33_ASAP7_75t_R
+       48    4.899   AOI221xp5_ASAP7_75t_R
+       34    2.974   AOI22xp33_ASAP7_75t_R
+       55    5.613   AOI311xp33_ASAP7_75t_R
+      162   14.172   AOI31xp33_ASAP7_75t_R
+       39    4.549   AOI321xp33_ASAP7_75t_R
+       13    1.327   AOI32xp33_ASAP7_75t_R
+     1280  373.248   DFFHQNx1_ASAP7_75t_R
+      566   33.009   HB1xp67_ASAP7_75t_R
+       16      0.7   INVx1_ASAP7_75t_R
+      484    21.17   INVxp33_ASAP7_75t_R
+      224    9.798   INVxp67_ASAP7_75t_R
+     2608  152.099   NAND2xp33_ASAP7_75t_R
+      198   14.434   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      755   44.032   NOR2xp33_ASAP7_75t_R
+       26    1.895   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+      501   43.827   O2A1O1Ixp33_ASAP7_75t_R
+        3     0.35   OA211x2_ASAP7_75t_R
+       20    2.041   OA21x2_ASAP7_75t_R
+     1516   132.62   OAI211xp5_ASAP7_75t_R
+     2059  150.101   OAI21xp33_ASAP7_75t_R
+       37    3.776   OAI221xp5_ASAP7_75t_R
+       17    1.487   OAI22xp33_ASAP7_75t_R
+       17    1.735   OAI311xp33_ASAP7_75t_R
+       65    5.686   OAI31xp33_ASAP7_75t_R
+       14    1.633   OAI321xp33_ASAP7_75t_R
+       36    3.674   OAI32xp33_ASAP7_75t_R
+       17    1.487   OR2x2_ASAP7_75t_R
+       18    1.575   OR3x1_ASAP7_75t_R
+        2    0.204   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile': 1263.867300
+     of which used for sequential elements: 373.248000 (29.53%)
+
+=== $paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      899        - wires
+      926        - wire bits
+        5        - public wires
+       32        - public wire bits
+        5        - ports
+       32        - port bits
+      907  107.163 cells
+       91    6.634   AOI21xp33_ASAP7_75t_R
+      208   60.653   DFFHQNx1_ASAP7_75t_R
+       16    0.933   HB1xp67_ASAP7_75t_R
+      108    4.724   INVxp33_ASAP7_75t_R
+      129    7.523   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+       93    5.424   NOR2xp33_ASAP7_75t_R
+        1    0.073   NOR3xp33_ASAP7_75t_R
+       23    2.012   NOR4xp25_ASAP7_75t_R
+        1    0.146   OA22x2_ASAP7_75t_R
+        1    0.087   OAI211xp5_ASAP7_75t_R
+      117    8.529   OAI21xp33_ASAP7_75t_R
+        1    0.102   OAI221xp5_ASAP7_75t_R
+        1    0.146   OAI222xp33_ASAP7_75t_R
+      100    8.748   OAI22xp33_ASAP7_75t_R
+        2    0.204   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister': 107.163000
+     of which used for sequential elements: 60.652800 (56.60%)
+
+=== $paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       78        - wires
+      226        - wire bits
+        3        - public wires
+      151        - public wire bits
+        3        - ports
+      151        - port bits
+      150    25.15 cells
+       75    21.87   DFFHQNx1_ASAP7_75t_R
+       75    3.281   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe': 25.150500
+     of which used for sequential elements: 21.870000 (86.96%)
+
+=== $paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       51        - wires
+      145        - wire bits
+        3        - public wires
+       97        - public wire bits
+        3        - ports
+       97        - port bits
+       96   16.096 cells
+       48   13.997   DFFHQNx1_ASAP7_75t_R
+       48      2.1   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe': 16.096320
+     of which used for sequential elements: 13.996800 (86.96%)
+
+=== $paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       51        - wires
+       81        - wire bits
+       19        - public wires
+       49        - public wire bits
+        3        - ports
+       33        - port bits
+       64   10.731 cells
+       32    9.331   DFFHQNx1_ASAP7_75t_R
+       32      1.4   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe': 10.730880
+     of which used for sequential elements: 9.331200 (86.96%)
+
+=== $paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2174        - wires
+     2239        - wire bits
+        5        - public wires
+       70        - public wire bits
+        5        - ports
+       70        - port bits
+     2201  262.425 cells
+      224    16.33   AOI21xp33_ASAP7_75t_R
+      512  149.299   DFFHQNx1_ASAP7_75t_R
+       48    2.799   HB1xp67_ASAP7_75t_R
+      260   11.372   INVxp33_ASAP7_75t_R
+      310   18.079   NAND2xp33_ASAP7_75t_R
+        8    0.583   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      228   13.297   NOR2xp33_ASAP7_75t_R
+       42    3.674   NOR4xp25_ASAP7_75t_R
+        2    0.204   NOR5xp2_ASAP7_75t_R
+        4      0.7   OA222x2_ASAP7_75t_R
+        9    1.312   OA22x2_ASAP7_75t_R
+      288   20.995   OAI21xp33_ASAP7_75t_R
+        9    0.919   OAI221xp5_ASAP7_75t_R
+        2    0.292   OAI222xp33_ASAP7_75t_R
+      228   19.945   OAI22xp33_ASAP7_75t_R
+       18    1.837   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister': 262.425420
+     of which used for sequential elements: 149.299200 (56.89%)
+
+=== $paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      621        - wires
+      640        - wire bits
+        5        - public wires
+       24        - public wire bits
+        5        - ports
+       24        - port bits
+      625   74.008 cells
+       63    4.593   AOI21xp33_ASAP7_75t_R
+      144    41.99   DFFHQNx1_ASAP7_75t_R
+       76    3.324   INVxp33_ASAP7_75t_R
+       90    5.249   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+       65    3.791   NOR2xp33_ASAP7_75t_R
+       18    1.575   NOR4xp25_ASAP7_75t_R
+       81    5.905   OAI21xp33_ASAP7_75t_R
+       72    6.299   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister': 74.008080
+     of which used for sequential elements: 41.990400 (56.74%)
+
+=== $paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      728        - wires
+      758        - wire bits
+       15        - public wires
+       45        - public wire bits
+       15        - ports
+       45        - port bits
+      718   67.972 cells
+       71    6.211   A2O1A1Ixp33_ASAP7_75t_R
+       18    2.362   A2O1A1O1Ixp25_ASAP7_75t_R
+        4     0.35   AND2x2_ASAP7_75t_R
+        5    0.437   AND3x1_ASAP7_75t_R
+       15    1.312   AO21x1_ASAP7_75t_R
+        1    0.117   AO32x1_ASAP7_75t_R
+       13    1.137   AOI211xp5_ASAP7_75t_R
+       27    1.968   AOI21xp33_ASAP7_75t_R
+        6    0.612   AOI221xp5_ASAP7_75t_R
+        2    0.175   AOI22xp33_ASAP7_75t_R
+        4    0.408   AOI311xp33_ASAP7_75t_R
+        7    0.612   AOI31xp33_ASAP7_75t_R
+        3     0.35   AOI321xp33_ASAP7_75t_R
+       64   18.662   DFFHQNx1_ASAP7_75t_R
+       13    0.758   HB1xp67_ASAP7_75t_R
+        3    0.131   INVx1_ASAP7_75t_R
+       49    2.143   INVxp33_ASAP7_75t_R
+        7    0.306   INVxp67_ASAP7_75t_R
+      103    6.007   NAND2xp33_ASAP7_75t_R
+       50    3.645   NAND3xp33_ASAP7_75t_R
+       21    1.225   NOR2xp33_ASAP7_75t_R
+       40    2.916   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+       58    5.074   O2A1O1Ixp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        7    0.714   OA21x2_ASAP7_75t_R
+       64    5.599   OAI211xp5_ASAP7_75t_R
+       56    4.082   OAI21xp33_ASAP7_75t_R
+        1    0.087   OAI22xp33_ASAP7_75t_R
+        2    0.175   OAI31xp33_ASAP7_75t_R
+        1    0.102   OAI32xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile': 67.971960
+     of which used for sequential elements: 18.662400 (27.46%)
+
+=== $paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       45        - wires
+       71        - wire bits
+       17        - public wires
+       43        - public wire bits
+        3        - ports
+       29        - port bits
+       56     9.39 cells
+       28    8.165   DFFHQNx1_ASAP7_75t_R
+       28    1.225   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe': 9.389520
+     of which used for sequential elements: 8.164800 (86.96%)
+
+=== $paramod$560249630434103344896571a04b158116f59e33\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5715        - wires
+     5884        - wire bits
+        5        - public wires
+      174        - public wire bits
+        5        - ports
+      174        - port bits
+     5794  686.018 cells
+      588   42.865   AOI21xp33_ASAP7_75t_R
+     1344   391.91   DFFHQNx1_ASAP7_75t_R
+      144    8.398   HB1xp67_ASAP7_75t_R
+      676   29.568   INVxp33_ASAP7_75t_R
+      841   49.047   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      590   34.409   NOR2xp33_ASAP7_75t_R
+      168   14.697   NOR4xp25_ASAP7_75t_R
+      756   55.112   OAI21xp33_ASAP7_75t_R
+      672   58.787   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$560249630434103344896571a04b158116f59e33\ShiftRegister': 686.018160
+     of which used for sequential elements: 391.910400 (57.13%)
+
+=== $paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       15        - wires
+       37        - wire bits
+        3        - public wires
+       25        - public wire bits
+        3        - ports
+       25        - port bits
+       24    4.024 cells
+       12    3.499   DFFHQNx1_ASAP7_75t_R
+       12    0.525   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe': 4.024080
+     of which used for sequential elements: 3.499200 (86.96%)
+
+=== $paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       52        - wires
+      148        - wire bits
+        3        - public wires
+       99        - public wire bits
+        3        - ports
+       99        - port bits
+       98   16.432 cells
+       49   14.288   DFFHQNx1_ASAP7_75t_R
+       49    2.143   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe': 16.431660
+     of which used for sequential elements: 14.288400 (86.96%)
+
+=== $paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        9        - wires
+       11        - wire bits
+        5        - public wires
+        7        - public wire bits
+        3        - ports
+        5        - port bits
+        8    1.341 cells
+        4    1.166   DFFHQNx1_ASAP7_75t_R
+        4    0.175   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe': 1.341360
+     of which used for sequential elements: 1.166400 (86.96%)
+
+=== $paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5825        - wires
+     5998        - wire bits
+        5        - public wires
+      178        - public wire bits
+        5        - ports
+      178        - port bits
+     5906  702.814 cells
+      602   43.886   AOI21xp33_ASAP7_75t_R
+     1376  401.242   DFFHQNx1_ASAP7_75t_R
+      144    8.398   HB1xp67_ASAP7_75t_R
+      692   30.268   INVxp33_ASAP7_75t_R
+      848   49.455   NAND2xp33_ASAP7_75t_R
+       15    1.093   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      613    35.75   NOR2xp33_ASAP7_75t_R
+      146   12.772   NOR4xp25_ASAP7_75t_R
+        9    0.919   NOR5xp2_ASAP7_75t_R
+       18    3.149   OA222x2_ASAP7_75t_R
+        4    0.583   OA22x2_ASAP7_75t_R
+      774   56.425   OAI21xp33_ASAP7_75t_R
+        4    0.408   OAI221xp5_ASAP7_75t_R
+        9    1.312   OAI222xp33_ASAP7_75t_R
+      635    55.55   OAI22xp33_ASAP7_75t_R
+        8    0.816   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister': 702.814320
+     of which used for sequential elements: 401.241600 (57.09%)
+
+=== $paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        6        - wires
+        6        - wire bits
+        4        - public wires
+        4        - public wire bits
+        3        - ports
+        3        - port bits
+        4    0.671 cells
+        2    0.583   DFFHQNx1_ASAP7_75t_R
+        2    0.087   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe': 0.670680
+     of which used for sequential elements: 0.583200 (86.96%)
+
+=== $paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      306        - wires
+      506        - wire bits
+      104        - public wires
+      304        - public wire bits
+        3        - ports
+      203        - port bits
+      404   67.739 cells
+      202   58.903   DFFHQNx1_ASAP7_75t_R
+      202    8.835   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe': 67.738680
+     of which used for sequential elements: 58.903200 (86.96%)
+
+=== $paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      357        - wires
+      368        - wire bits
+        5        - public wires
+       16        - public wire bits
+        5        - ports
+       16        - port bits
+      357   41.815 cells
+       35    2.552   AOI21xp33_ASAP7_75t_R
+       80   23.328   DFFHQNx1_ASAP7_75t_R
+       44    1.925   INVxp33_ASAP7_75t_R
+       51    2.974   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+       37    2.158   NOR2xp33_ASAP7_75t_R
+       10    0.875   NOR4xp25_ASAP7_75t_R
+       45    3.281   OAI21xp33_ASAP7_75t_R
+       40    3.499   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister': 41.815440
+     of which used for sequential elements: 23.328000 (55.79%)
+
+=== $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     6351        - wires
+     6603        - wire bits
+       15        - public wires
+      267        - public wire bits
+       15        - ports
+      267        - port bits
+     6536  614.095 cells
+      524    45.84   A2O1A1Ixp33_ASAP7_75t_R
+       92   12.072   A2O1A1O1Ixp25_ASAP7_75t_R
+        2    0.175   AND2x2_ASAP7_75t_R
+       15    1.312   AO21x1_ASAP7_75t_R
+      177   15.484   AOI211xp5_ASAP7_75t_R
+      574   41.845   AOI21xp33_ASAP7_75t_R
+      640  186.624   DFFHQNx1_ASAP7_75t_R
+      187   10.906   HB1xp67_ASAP7_75t_R
+        7    0.306   INVx1_ASAP7_75t_R
+      319   13.953   INVxp33_ASAP7_75t_R
+       33    1.443   INVxp67_ASAP7_75t_R
+      922   53.771   NAND2xp33_ASAP7_75t_R
+       27    1.968   NAND3xp33_ASAP7_75t_R
+      837   48.814   NOR2xp33_ASAP7_75t_R
+        4    0.292   NOR3xp33_ASAP7_75t_R
+        1    0.087   NOR4xp25_ASAP7_75t_R
+      544   47.589   O2A1O1Ixp33_ASAP7_75t_R
+      139   14.186   OA21x2_ASAP7_75t_R
+      347   30.356   OAI211xp5_ASAP7_75t_R
+      977   71.223   OAI21xp33_ASAP7_75t_R
+       78    7.961   OAI221xp5_ASAP7_75t_R
+       86    7.523   OAI22xp33_ASAP7_75t_R
+        3    0.262   OR3x1_ASAP7_75t_R
+        1    0.102   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile': 614.095020
+     of which used for sequential elements: 186.624000 (30.39%)
+
+=== $paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2072        - wires
+     2114        - wire bits
+       15        - public wires
+       57        - public wire bits
+       15        - ports
+       57        - port bits
+     2072  193.579 cells
+      105    9.185   A2O1A1Ixp33_ASAP7_75t_R
+       58    7.611   A2O1A1O1Ixp25_ASAP7_75t_R
+        7    0.612   AND2x2_ASAP7_75t_R
+        5    0.437   AND3x1_ASAP7_75t_R
+        2    0.204   AND4x1_ASAP7_75t_R
+       17    1.487   AO21x1_ASAP7_75t_R
+        2    0.292   AO221x1_ASAP7_75t_R
+        1    0.131   AO22x1_ASAP7_75t_R
+        2    0.467   AO31x2_ASAP7_75t_R
+        2    0.233   AO32x1_ASAP7_75t_R
+       24      2.1   AOI211xp5_ASAP7_75t_R
+      152   11.081   AOI21xp33_ASAP7_75t_R
+        8    0.816   AOI221xp5_ASAP7_75t_R
+        4     0.35   AOI22xp33_ASAP7_75t_R
+        5     0.51   AOI311xp33_ASAP7_75t_R
+       33    2.887   AOI31xp33_ASAP7_75t_R
+        6      0.7   AOI321xp33_ASAP7_75t_R
+        4    0.408   AOI32xp33_ASAP7_75t_R
+      192   55.987   DFFHQNx1_ASAP7_75t_R
+       31    1.808   HB1xp67_ASAP7_75t_R
+       11    0.481   INVx1_ASAP7_75t_R
+       98    4.287   INVxp33_ASAP7_75t_R
+       28    1.225   INVxp67_ASAP7_75t_R
+      393    22.92   NAND2xp33_ASAP7_75t_R
+       42    3.062   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      162    9.448   NOR2xp33_ASAP7_75t_R
+        9    0.656   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+       73    6.386   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.204   OA21x2_ASAP7_75t_R
+      212   18.546   OAI211xp5_ASAP7_75t_R
+      326   23.765   OAI21xp33_ASAP7_75t_R
+       14    1.429   OAI221xp5_ASAP7_75t_R
+        5    0.437   OAI22xp33_ASAP7_75t_R
+        4    0.408   OAI311xp33_ASAP7_75t_R
+        7    0.612   OAI31xp33_ASAP7_75t_R
+        3     0.35   OAI321xp33_ASAP7_75t_R
+        1    0.102   OAI32xp33_ASAP7_75t_R
+        7    0.612   OR2x2_ASAP7_75t_R
+       10    0.875   OR3x1_ASAP7_75t_R
+        2    0.204   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile': 193.578660
+     of which used for sequential elements: 55.987200 (28.92%)
+
+=== $paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       12        - wires
+       28        - wire bits
+        3        - public wires
+       19        - public wire bits
+        3        - ports
+       19        - port bits
+       18    3.018 cells
+        9    2.624   DFFHQNx1_ASAP7_75t_R
+        9    0.394   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe': 3.018060
+     of which used for sequential elements: 2.624400 (86.96%)
+
+=== $paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2438        - wires
+     2511        - wire bits
+        5        - public wires
+       78        - public wire bits
+        5        - ports
+       78        - port bits
+     2469  294.531 cells
+      252   18.371   AOI21xp33_ASAP7_75t_R
+      576  167.962   DFFHQNx1_ASAP7_75t_R
+       48    2.799   HB1xp67_ASAP7_75t_R
+      290   12.685   INVxp33_ASAP7_75t_R
+        2    0.087   INVxp67_ASAP7_75t_R
+      352   20.529   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+       11    0.802   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      259   15.105   NOR2xp33_ASAP7_75t_R
+       56    4.899   NOR4xp25_ASAP7_75t_R
+        5     0.51   NOR5xp2_ASAP7_75t_R
+       10     1.75   OA222x2_ASAP7_75t_R
+        3    0.437   OA22x2_ASAP7_75t_R
+      324    23.62   OAI21xp33_ASAP7_75t_R
+        3    0.306   OAI221xp5_ASAP7_75t_R
+        5    0.729   OAI222xp33_ASAP7_75t_R
+      257   22.482   OAI22xp33_ASAP7_75t_R
+        6    0.612   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister': 294.530580
+     of which used for sequential elements: 167.961600 (57.03%)
+
+=== $paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       81        - wires
+       84        - wire bits
+        5        - public wires
+        8        - public wire bits
+        5        - ports
+        8        - port bits
+       77    8.763 cells
+        7     0.51   AOI21xp33_ASAP7_75t_R
+       16    4.666   DFFHQNx1_ASAP7_75t_R
+       10    0.437   INVxp33_ASAP7_75t_R
+       11    0.642   NAND2xp33_ASAP7_75t_R
+        8    0.467   NOR2xp33_ASAP7_75t_R
+        4    0.292   NOR3xp33_ASAP7_75t_R
+        1    0.087   NOR4xp25_ASAP7_75t_R
+       10    0.729   OAI21xp33_ASAP7_75t_R
+        4    0.408   OAI221xp5_ASAP7_75t_R
+        3    0.262   OAI31xp33_ASAP7_75t_R
+        3    0.262   OR3x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister': 8.762580
+     of which used for sequential elements: 4.665600 (53.24%)
+
+=== $paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    10504        - wires
+    10714        - wire bits
+       15        - public wires
+      225        - public wire bits
+       15        - ports
+      225        - port bits
+    10649   995.61 cells
+      729   63.773   A2O1A1Ixp33_ASAP7_75t_R
+       93   12.203   A2O1A1O1Ixp25_ASAP7_75t_R
+        8      0.7   AND2x2_ASAP7_75t_R
+      152   13.297   AO21x1_ASAP7_75t_R
+       14    1.633   AO32x1_ASAP7_75t_R
+       52    4.549   AOI211xp5_ASAP7_75t_R
+     1489  108.548   AOI21xp33_ASAP7_75t_R
+       33    3.368   AOI221xp5_ASAP7_75t_R
+        7    0.612   AOI22xp33_ASAP7_75t_R
+        9    0.919   AOI311xp33_ASAP7_75t_R
+      258    22.57   AOI31xp33_ASAP7_75t_R
+       36    4.199   AOI321xp33_ASAP7_75t_R
+        7    0.714   AOI32xp33_ASAP7_75t_R
+     1024  298.598   DFFHQNx1_ASAP7_75t_R
+      409   23.853   HB1xp67_ASAP7_75t_R
+        6    0.262   INVx1_ASAP7_75t_R
+      500    21.87   INVxp33_ASAP7_75t_R
+       69    3.018   INVxp67_ASAP7_75t_R
+     1651   96.286   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+      178   12.976   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      340   19.829   NOR2xp33_ASAP7_75t_R
+       30    2.187   NOR3xp33_ASAP7_75t_R
+      285   24.932   O2A1O1Ixp33_ASAP7_75t_R
+        8    0.933   OA211x2_ASAP7_75t_R
+       44    4.491   OA21x2_ASAP7_75t_R
+      677   59.224   OAI211xp5_ASAP7_75t_R
+     2339  170.513   OAI21xp33_ASAP7_75t_R
+       67    6.838   OAI221xp5_ASAP7_75t_R
+       40    3.499   OAI22xp33_ASAP7_75t_R
+       39     3.98   OAI311xp33_ASAP7_75t_R
+        8      0.7   OAI31xp33_ASAP7_75t_R
+        1    0.117   OAI321xp33_ASAP7_75t_R
+       23    2.347   OAI32xp33_ASAP7_75t_R
+       15    1.312   OR2x2_ASAP7_75t_R
+        7    0.612   OR3x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile': 995.609880
+     of which used for sequential elements: 298.598400 (29.99%)
+
+=== $paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       97        - wires
+      283        - wire bits
+        3        - public wires
+      189        - public wire bits
+        3        - ports
+      189        - port bits
+      188   31.522 cells
+       94    27.41   DFFHQNx1_ASAP7_75t_R
+       94    4.112   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe': 31.521960
+     of which used for sequential elements: 27.410400 (86.96%)
+
+=== $paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        6        - wires
+        6        - wire bits
+        4        - public wires
+        4        - public wire bits
+        3        - ports
+        3        - port bits
+        4    0.671 cells
+        2    0.583   DFFHQNx1_ASAP7_75t_R
+        2    0.087   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe': 0.670680
+     of which used for sequential elements: 0.583200 (86.96%)
+
+=== $paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      282        - wires
+      466        - wire bits
+       96        - public wires
+      280        - public wire bits
+        3        - ports
+      187        - port bits
+      372   62.373 cells
+      186   54.238   DFFHQNx1_ASAP7_75t_R
+      186    8.136   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe': 62.373240
+     of which used for sequential elements: 54.237600 (86.96%)
+
+=== $paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    44444        - wires
+    44672        - wire bits
+       15        - public wires
+      243        - public wire bits
+       15        - ports
+      243        - port bits
+    44594 4.15E+03 cells
+     2184  191.056   A2O1A1Ixp33_ASAP7_75t_R
+      641   84.112   A2O1A1O1Ixp25_ASAP7_75t_R
+       22    1.925   AND2x2_ASAP7_75t_R
+       23    2.012   AND3x1_ASAP7_75t_R
+        2    0.204   AND4x1_ASAP7_75t_R
+      155   13.559   AO21x1_ASAP7_75t_R
+       11    1.604   AO221x1_ASAP7_75t_R
+        1    0.131   AO22x1_ASAP7_75t_R
+       16    1.866   AO32x1_ASAP7_75t_R
+      490   42.865   AOI211xp5_ASAP7_75t_R
+     3872  282.269   AOI21xp33_ASAP7_75t_R
+      296    30.21   AOI221xp5_ASAP7_75t_R
+       77    6.736   AOI22xp33_ASAP7_75t_R
+      223   22.759   AOI311xp33_ASAP7_75t_R
+     1089   95.266   AOI31xp33_ASAP7_75t_R
+       68    7.932   AOI321xp33_ASAP7_75t_R
+       45    4.593   AOI32xp33_ASAP7_75t_R
+     4224 1.23E+03   DFFHQNx1_ASAP7_75t_R
+     1890  110.225   HB1xp67_ASAP7_75t_R
+       15    0.656   INVx1_ASAP7_75t_R
+     1625   71.077   INVxp33_ASAP7_75t_R
+      764   33.417   INVxp67_ASAP7_75t_R
+     8610  502.135   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+     1253   91.344   NAND3xp33_ASAP7_75t_R
+        3    0.262   NAND4xp25_ASAP7_75t_R
+        1    0.102   NAND5xp2_ASAP7_75t_R
+     2334  136.119   NOR2xp33_ASAP7_75t_R
+       48    3.499   NOR3xp33_ASAP7_75t_R
+        3    0.262   NOR4xp25_ASAP7_75t_R
+      874   76.458   O2A1O1Ixp33_ASAP7_75t_R
+        3     0.35   OA211x2_ASAP7_75t_R
+       40    4.082   OA21x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+     5935  519.194   OAI211xp5_ASAP7_75t_R
+     7056  514.382   OAI21xp33_ASAP7_75t_R
+      176   17.963   OAI221xp5_ASAP7_75t_R
+       61    5.336   OAI22xp33_ASAP7_75t_R
+      281   28.679   OAI311xp33_ASAP7_75t_R
+       59    5.161   OAI31xp33_ASAP7_75t_R
+       11    1.283   OAI321xp33_ASAP7_75t_R
+       91    9.287   OAI32xp33_ASAP7_75t_R
+        2    0.175   OR2x2_ASAP7_75t_R
+       13    1.137   OR3x1_ASAP7_75t_R
+        3    0.306   OR4x1_ASAP7_75t_R
+        1    0.117   OR5x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile': 4154.177340
+     of which used for sequential elements: 1231.718400 (29.65%)
+
+=== $paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      294        - wires
+      464        - wire bits
+        7        - public wires
+      177        - public wire bits
+        7        - ports
+      177        - port bits
+      375    43.93 cells
+        1    0.087   AND3x1_ASAP7_75t_R
+        3    0.219   AOI21xp33_ASAP7_75t_R
+       89   25.952   DFFHQNx1_ASAP7_75t_R
+       18     1.05   HB1xp67_ASAP7_75t_R
+       88    3.849   INVxp33_ASAP7_75t_R
+        1    0.044   INVxp67_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.073   NOR3xp33_ASAP7_75t_R
+      172   12.539   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO': 43.929540
+     of which used for sequential elements: 25.952400 (59.08%)
+
+=== $paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      728        - wires
+      758        - wire bits
+       15        - public wires
+       45        - public wire bits
+       15        - ports
+       45        - port bits
+      718   67.972 cells
+       71    6.211   A2O1A1Ixp33_ASAP7_75t_R
+       18    2.362   A2O1A1O1Ixp25_ASAP7_75t_R
+        4     0.35   AND2x2_ASAP7_75t_R
+        5    0.437   AND3x1_ASAP7_75t_R
+       15    1.312   AO21x1_ASAP7_75t_R
+        1    0.117   AO32x1_ASAP7_75t_R
+       13    1.137   AOI211xp5_ASAP7_75t_R
+       27    1.968   AOI21xp33_ASAP7_75t_R
+        6    0.612   AOI221xp5_ASAP7_75t_R
+        2    0.175   AOI22xp33_ASAP7_75t_R
+        4    0.408   AOI311xp33_ASAP7_75t_R
+        7    0.612   AOI31xp33_ASAP7_75t_R
+        3     0.35   AOI321xp33_ASAP7_75t_R
+       64   18.662   DFFHQNx1_ASAP7_75t_R
+       13    0.758   HB1xp67_ASAP7_75t_R
+        3    0.131   INVx1_ASAP7_75t_R
+       49    2.143   INVxp33_ASAP7_75t_R
+        7    0.306   INVxp67_ASAP7_75t_R
+      103    6.007   NAND2xp33_ASAP7_75t_R
+       50    3.645   NAND3xp33_ASAP7_75t_R
+       21    1.225   NOR2xp33_ASAP7_75t_R
+       40    2.916   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+       58    5.074   O2A1O1Ixp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        7    0.714   OA21x2_ASAP7_75t_R
+       64    5.599   OAI211xp5_ASAP7_75t_R
+       56    4.082   OAI21xp33_ASAP7_75t_R
+        1    0.087   OAI22xp33_ASAP7_75t_R
+        2    0.175   OAI31xp33_ASAP7_75t_R
+        1    0.102   OAI32xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile': 67.971960
+     of which used for sequential elements: 18.662400 (27.46%)
+
+=== $paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       18        - wires
+       26        - wire bits
+        8        - public wires
+       16        - public wire bits
+        3        - ports
+       11        - port bits
+       20    3.353 cells
+       10    2.916   DFFHQNx1_ASAP7_75t_R
+       10    0.437   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe': 3.353400
+     of which used for sequential elements: 2.916000 (86.96%)
+
+=== $paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+       16        - wire bits
+        3        - public wires
+       11        - public wire bits
+        3        - ports
+       11        - port bits
+       10    1.677 cells
+        5    1.458   DFFHQNx1_ASAP7_75t_R
+        5    0.219   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe': 1.676700
+     of which used for sequential elements: 1.458000 (86.96%)
+
+=== $paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        9        - wires
+       19        - wire bits
+        3        - public wires
+       13        - public wire bits
+        3        - ports
+       13        - port bits
+       12    2.012 cells
+        6     1.75   DFFHQNx1_ASAP7_75t_R
+        6    0.262   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe': 2.012040
+     of which used for sequential elements: 1.749600 (86.96%)
+
+=== $paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     4715        - wires
+     4781        - wire bits
+       15        - public wires
+       81        - public wire bits
+       15        - ports
+       81        - port bits
+     4735  446.192 cells
+      212   18.546   A2O1A1Ixp33_ASAP7_75t_R
+      171   22.439   A2O1A1O1Ixp25_ASAP7_75t_R
+       13    1.137   AND2x2_ASAP7_75t_R
+       11    0.962   AND3x1_ASAP7_75t_R
+        3    0.306   AND4x1_ASAP7_75t_R
+       41    3.587   AO21x1_ASAP7_75t_R
+        1    0.146   AO221x1_ASAP7_75t_R
+        7    0.919   AO22x1_ASAP7_75t_R
+        1    0.233   AO31x2_ASAP7_75t_R
+       45    3.937   AOI211xp5_ASAP7_75t_R
+      307    22.38   AOI21xp33_ASAP7_75t_R
+       13    1.327   AOI221xp5_ASAP7_75t_R
+        6    0.525   AOI22xp33_ASAP7_75t_R
+       22    2.245   AOI311xp33_ASAP7_75t_R
+       66    5.774   AOI31xp33_ASAP7_75t_R
+       16    1.866   AOI321xp33_ASAP7_75t_R
+        3    0.306   AOI32xp33_ASAP7_75t_R
+      448  130.637   DFFHQNx1_ASAP7_75t_R
+      164    9.564   HB1xp67_ASAP7_75t_R
+        7    0.306   INVx1_ASAP7_75t_R
+      197    8.617   INVxp33_ASAP7_75t_R
+       77    3.368   INVxp67_ASAP7_75t_R
+      952   55.521   NAND2xp33_ASAP7_75t_R
+       83    6.051   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      295   17.204   NOR2xp33_ASAP7_75t_R
+       12    0.875   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+      173   15.134   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.233   OA211x2_ASAP7_75t_R
+        8    0.816   OA21x2_ASAP7_75t_R
+      546   47.764   OAI211xp5_ASAP7_75t_R
+      716   52.196   OAI21xp33_ASAP7_75t_R
+       33    3.368   OAI221xp5_ASAP7_75t_R
+        3    0.262   OAI22xp33_ASAP7_75t_R
+        6    0.612   OAI311xp33_ASAP7_75t_R
+       27    2.362   OAI31xp33_ASAP7_75t_R
+       11    1.283   OAI321xp33_ASAP7_75t_R
+        8    0.816   OAI32xp33_ASAP7_75t_R
+       17    1.487   OR2x2_ASAP7_75t_R
+        7    0.612   OR3x1_ASAP7_75t_R
+        2    0.204   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile': 446.191740
+     of which used for sequential elements: 130.636800 (29.28%)
+
+=== $paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       30        - wires
+       46        - wire bits
+       12        - public wires
+       28        - public wire bits
+        3        - ports
+       19        - port bits
+       36    6.036 cells
+       18    5.249   DFFHQNx1_ASAP7_75t_R
+       18    0.787   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe': 6.036120
+     of which used for sequential elements: 5.248800 (86.96%)
+
+=== $paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2121        - wires
+     2184        - wire bits
+        5        - public wires
+       68        - public wire bits
+        5        - ports
+       68        - port bits
+     2147  253.867 cells
+      217   15.819   AOI21xp33_ASAP7_75t_R
+      496  144.634   DFFHQNx1_ASAP7_75t_R
+       48    2.799   HB1xp67_ASAP7_75t_R
+      252   11.022   INVxp33_ASAP7_75t_R
+      311   18.138   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      219   12.772   NOR2xp33_ASAP7_75t_R
+       62    5.424   NOR4xp25_ASAP7_75t_R
+      279   20.339   OAI21xp33_ASAP7_75t_R
+      248   21.695   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister': 253.866960
+     of which used for sequential elements: 144.633600 (56.97%)
+
+=== $paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      197        - wires
+      233        - wire bits
+       15        - public wires
+       51        - public wire bits
+       15        - ports
+       51        - port bits
+      212   21.768 cells
+       30    2.624   AOI211xp5_ASAP7_75t_R
+       24     1.75   AOI21xp33_ASAP7_75t_R
+       24    6.998   DFFHQNx1_ASAP7_75t_R
+        2    0.117   HB1xp67_ASAP7_75t_R
+       12    0.525   INVxp67_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.073   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+       36      2.1   NOR2xp33_ASAP7_75t_R
+        6    0.437   NOR3xp33_ASAP7_75t_R
+       12     1.05   NOR4xp25_ASAP7_75t_R
+       30    2.624   O2A1O1Ixp33_ASAP7_75t_R
+       30    3.062   OA21x2_ASAP7_75t_R
+        1    0.087   OR2x2_ASAP7_75t_R
+        2    0.175   OR3x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile': 21.767940
+     of which used for sequential elements: 6.998400 (32.15%)
+
+=== $paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1445        - wires
+     1488        - wire bits
+        5        - public wires
+       48        - public wire bits
+        5        - ports
+       48        - port bits
+     1461  172.452 cells
+      147   10.716   AOI21xp33_ASAP7_75t_R
+      336   97.978   DFFHQNx1_ASAP7_75t_R
+       32    1.866   HB1xp67_ASAP7_75t_R
+      172    7.523   INVxp33_ASAP7_75t_R
+      211   12.306   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      149     8.69   NOR2xp33_ASAP7_75t_R
+       42    3.674   NOR4xp25_ASAP7_75t_R
+      189   13.778   OAI21xp33_ASAP7_75t_R
+      168   14.697   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister': 172.452240
+     of which used for sequential elements: 97.977600 (56.81%)
+
+=== $paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       69        - wires
+      111        - wire bits
+       25        - public wires
+       67        - public wire bits
+        3        - ports
+       45        - port bits
+       88   14.755 cells
+       44    12.83   DFFHQNx1_ASAP7_75t_R
+       44    1.925   INVxp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe': 14.754960
+     of which used for sequential elements: 12.830400 (86.96%)
+
+=== $paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5076        - wires
+     5490        - wire bits
+       15        - public wires
+      429        - public wire bits
+       15        - ports
+      429        - port bits
+     5401  511.437 cells
+      340   29.743   A2O1A1Ixp33_ASAP7_75t_R
+        1    0.087   AND3x1_ASAP7_75t_R
+      680   59.486   AO21x1_ASAP7_75t_R
+      272   19.829   AOI21xp33_ASAP7_75t_R
+      544   158.63   DFFHQNx1_ASAP7_75t_R
+      147    8.573   HB1xp67_ASAP7_75t_R
+        2    0.087   INVx1_ASAP7_75t_R
+       68    2.974   INVxp33_ASAP7_75t_R
+      141    6.167   INVxp67_ASAP7_75t_R
+     1292   75.349   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+        3    0.219   NAND3xp33_ASAP7_75t_R
+      272   15.863   NOR2xp33_ASAP7_75t_R
+        2    0.146   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+      340   29.743   O2A1O1Ixp33_ASAP7_75t_R
+      680   59.486   OAI211xp5_ASAP7_75t_R
+      612   44.615   OAI21xp33_ASAP7_75t_R
+        2    0.204   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile': 511.437240
+     of which used for sequential elements: 158.630400 (31.02%)
+
+=== $paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       30        - wires
+       33        - wire bits
+        5        - public wires
+        8        - public wire bits
+        5        - ports
+        8        - port bits
+       27    3.237 cells
+        2    0.146   AOI21xp33_ASAP7_75t_R
+        6     1.75   DFFHQNx1_ASAP7_75t_R
+        3    0.131   INVxp33_ASAP7_75t_R
+        5    0.292   NAND2xp33_ASAP7_75t_R
+        2    0.117   NOR2xp33_ASAP7_75t_R
+        4    0.292   OAI21xp33_ASAP7_75t_R
+        2    0.204   OAI221xp5_ASAP7_75t_R
+        2    0.175   OR3x1_ASAP7_75t_R
+        1    0.131   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '$paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister': 3.236760
+     of which used for sequential elements: 1.749600 (54.05%)
+
+=== $paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2048        - wires
+     2109        - wire bits
+        5        - public wires
+       66        - public wire bits
+        5        - ports
+       66        - port bits
+     2073  245.717 cells
+      210   15.309   AOI21xp33_ASAP7_75t_R
+      480  139.968   DFFHQNx1_ASAP7_75t_R
+       48    2.799   HB1xp67_ASAP7_75t_R
+      244   10.673   INVxp33_ASAP7_75t_R
+      294   17.146   NAND2xp33_ASAP7_75t_R
+        6    0.437   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      212   12.364   NOR2xp33_ASAP7_75t_R
+        7     0.51   NOR3xp33_ASAP7_75t_R
+       53    4.636   NOR4xp25_ASAP7_75t_R
+        7    0.612   OAI211xp5_ASAP7_75t_R
+      270   19.683   OAI21xp33_ASAP7_75t_R
+        7    1.021   OAI222xp33_ASAP7_75t_R
+      226    19.77   OAI22xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister': 245.716740
+     of which used for sequential elements: 139.968000 (56.96%)
+
+=== $paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    13892        - wires
+    14042        - wire bits
+       15        - public wires
+      165        - public wire bits
+       15        - ports
+      165        - port bits
+    13982 1.33E+03 cells
+      706   61.761   A2O1A1Ixp33_ASAP7_75t_R
+      526   69.022   A2O1A1O1Ixp25_ASAP7_75t_R
+       31    2.712   AND2x2_ASAP7_75t_R
+       23    2.012   AND3x1_ASAP7_75t_R
+        3    0.306   AND4x1_ASAP7_75t_R
+      144   12.597   AO21x1_ASAP7_75t_R
+       13    1.895   AO221x1_ASAP7_75t_R
+       23    3.018   AO22x1_ASAP7_75t_R
+        3      0.7   AO31x2_ASAP7_75t_R
+        7    0.816   AO32x1_ASAP7_75t_R
+      183   16.009   AOI211xp5_ASAP7_75t_R
+      970   70.713   AOI21xp33_ASAP7_75t_R
+       54    5.511   AOI221xp5_ASAP7_75t_R
+       41    3.587   AOI22xp33_ASAP7_75t_R
+       41    4.184   AOI311xp33_ASAP7_75t_R
+      190   16.621   AOI31xp33_ASAP7_75t_R
+       30    3.499   AOI321xp33_ASAP7_75t_R
+       12    1.225   AOI32xp33_ASAP7_75t_R
+     1344   391.91   DFFHQNx1_ASAP7_75t_R
+      574   33.476   HB1xp67_ASAP7_75t_R
+        7    0.306   INVx1_ASAP7_75t_R
+      577   25.238   INVxp33_ASAP7_75t_R
+      201    8.792   INVxp67_ASAP7_75t_R
+     2675  156.006   NAND2xp33_ASAP7_75t_R
+      175   12.758   NAND3xp33_ASAP7_75t_R
+        1    0.087   NAND4xp25_ASAP7_75t_R
+      823   47.997   NOR2xp33_ASAP7_75t_R
+       38     2.77   NOR3xp33_ASAP7_75t_R
+        2    0.175   NOR4xp25_ASAP7_75t_R
+      555   48.551   O2A1O1Ixp33_ASAP7_75t_R
+        6      0.7   OA211x2_ASAP7_75t_R
+       20    2.041   OA21x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+     1523  133.232   OAI211xp5_ASAP7_75t_R
+     2205  160.745   OAI21xp33_ASAP7_75t_R
+       61    6.226   OAI221xp5_ASAP7_75t_R
+       31    2.712   OAI22xp33_ASAP7_75t_R
+       23    2.347   OAI311xp33_ASAP7_75t_R
+       67    5.861   OAI31xp33_ASAP7_75t_R
+       16    1.866   OAI321xp33_ASAP7_75t_R
+       26    2.654   OAI32xp33_ASAP7_75t_R
+       15    1.312   OR2x2_ASAP7_75t_R
+       13    1.137   OR3x1_ASAP7_75t_R
+        2    0.204   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile': 1325.584440
+     of which used for sequential elements: 391.910400 (29.57%)
+
+=== $paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     4321        - wires
+     4450        - wire bits
+        5        - public wires
+      134        - public wire bits
+        5        - ports
+      134        - port bits
+     4380  523.276 cells
+      448   32.659   AOI21xp33_ASAP7_75t_R
+     1024  298.598   DFFHQNx1_ASAP7_75t_R
+       96    5.599   HB1xp67_ASAP7_75t_R
+        4    0.175   INVx1_ASAP7_75t_R
+      512   22.395   INVxp33_ASAP7_75t_R
+      618   36.042   NAND2xp33_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+       10    0.729   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      454   26.477   NOR2xp33_ASAP7_75t_R
+       84    7.348   NOR4xp25_ASAP7_75t_R
+        4    0.408   NOR5xp2_ASAP7_75t_R
+        8      1.4   OA222x2_ASAP7_75t_R
+       18    2.624   OA22x2_ASAP7_75t_R
+      576    41.99   OAI21xp33_ASAP7_75t_R
+       18    1.837   OAI221xp5_ASAP7_75t_R
+        4    0.583   OAI222xp33_ASAP7_75t_R
+      456   39.891   OAI22xp33_ASAP7_75t_R
+       36    3.674   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister': 523.276200
+     of which used for sequential elements: 298.598400 (57.06%)
+
+=== $paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1507        - wires
+     1552        - wire bits
+        5        - public wires
+       50        - public wire bits
+        5        - ports
+       50        - port bits
+     1524  180.646 cells
+      154   11.227   AOI21xp33_ASAP7_75t_R
+      352  102.643   DFFHQNx1_ASAP7_75t_R
+       32    1.866   HB1xp67_ASAP7_75t_R
+      180    7.873   INVxp33_ASAP7_75t_R
+      218   12.714   NAND2xp33_ASAP7_75t_R
+        7     0.51   NAND3xp33_ASAP7_75t_R
+        9    0.787   NAND4xp25_ASAP7_75t_R
+      157    9.156   NOR2xp33_ASAP7_75t_R
+       38    3.324   NOR4xp25_ASAP7_75t_R
+        1    0.102   NOR5xp2_ASAP7_75t_R
+        2     0.35   OA222x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+      198   14.434   OAI21xp33_ASAP7_75t_R
+        2    0.204   OAI221xp5_ASAP7_75t_R
+        1    0.146   OAI222xp33_ASAP7_75t_R
+      167   14.609   OAI22xp33_ASAP7_75t_R
+        4    0.408   OR4x1_ASAP7_75t_R
+
+   Chip area for module '$paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister': 180.646200
+     of which used for sequential elements: 102.643200 (56.82%)
+
+=== $paramod\FIFO10\guarded=1'0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       10        - wires
+       10        - wire bits
+        7        - public wires
+        7        - public wire bits
+        7        - ports
+        7        - port bits
+        5    0.554 cells
+        1    0.292   DFFHQNx1_ASAP7_75t_R
+        2    0.087   INVxp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO10\guarded=1'0': 0.554040
+     of which used for sequential elements: 0.291600 (52.63%)
+
+=== $paramod\FIFO10\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       10        - wires
+       10        - wire bits
+        7        - public wires
+        7        - public wire bits
+        7        - ports
+        7        - port bits
+        5    0.554 cells
+        1    0.292   DFFHQNx1_ASAP7_75t_R
+        2    0.087   INVxp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO10\guarded=1'1': 0.554040
+     of which used for sequential elements: 0.291600 (52.63%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       30        - wires
+       40        - wire bits
+        9        - public wires
+       19        - public wire bits
+        9        - ports
+       19        - port bits
+       29    3.353 cells
+        7    2.041   DFFHQNx1_ASAP7_75t_R
+        8     0.35   INVxp33_ASAP7_75t_R
+        6     0.35   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        6    0.437   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1': 3.353400
+     of which used for sequential elements: 2.041200 (60.87%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       87        - wires
+      135        - wire bits
+        9        - public wires
+       57        - public wire bits
+        9        - ports
+       57        - port bits
+      105   12.218 cells
+       26    7.582   DFFHQNx1_ASAP7_75t_R
+       27    1.181   INVxp33_ASAP7_75t_R
+       25    1.458   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       25    1.822   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1': 12.218040
+     of which used for sequential elements: 7.581600 (62.05%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      102        - wires
+      160        - wire bits
+        9        - public wires
+       67        - public wire bits
+        9        - ports
+       67        - port bits
+      125   14.551 cells
+       31     9.04   DFFHQNx1_ASAP7_75t_R
+       32      1.4   INVxp33_ASAP7_75t_R
+       30     1.75   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       30    2.187   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1': 14.550840
+     of which used for sequential elements: 9.039600 (62.12%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      108        - wires
+      170        - wire bits
+        9        - public wires
+       71        - public wire bits
+        9        - ports
+       71        - port bits
+      133   15.484 cells
+       33    9.623   DFFHQNx1_ASAP7_75t_R
+       34    1.487   INVxp33_ASAP7_75t_R
+       32    1.866   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       32    2.333   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1': 15.483960
+     of which used for sequential elements: 9.622800 (62.15%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      111        - wires
+      175        - wire bits
+        9        - public wires
+       73        - public wire bits
+        9        - ports
+       73        - port bits
+      137   15.951 cells
+       34    9.914   DFFHQNx1_ASAP7_75t_R
+       35    1.531   INVxp33_ASAP7_75t_R
+       33    1.925   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       33    2.406   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1': 15.950520
+     of which used for sequential elements: 9.914400 (62.16%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      204        - wires
+      330        - wire bits
+        9        - public wires
+      135        - public wire bits
+        9        - ports
+      135        - port bits
+      261   30.414 cells
+       65   18.954   DFFHQNx1_ASAP7_75t_R
+       66    2.887   INVxp33_ASAP7_75t_R
+       64    3.732   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       64    4.666   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1': 30.413880
+     of which used for sequential elements: 18.954000 (62.32%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      210        - wires
+      340        - wire bits
+        9        - public wires
+      139        - public wire bits
+        9        - ports
+      139        - port bits
+      269   31.347 cells
+       67   19.537   DFFHQNx1_ASAP7_75t_R
+       68    2.974   INVxp33_ASAP7_75t_R
+       66    3.849   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       66    4.811   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1': 31.347000
+     of which used for sequential elements: 19.537200 (62.33%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      216        - wires
+      350        - wire bits
+        9        - public wires
+      143        - public wire bits
+        9        - ports
+      143        - port bits
+      277    32.28 cells
+       69    20.12   DFFHQNx1_ASAP7_75t_R
+       70    3.062   INVxp33_ASAP7_75t_R
+       68    3.966   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       68    4.957   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1': 32.280120
+     of which used for sequential elements: 20.120400 (62.33%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      234        - wires
+      380        - wire bits
+        9        - public wires
+      155        - public wire bits
+        9        - ports
+      155        - port bits
+      301   35.079 cells
+       75    21.87   DFFHQNx1_ASAP7_75t_R
+       76    3.324   INVxp33_ASAP7_75t_R
+       74    4.316   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       74    5.395   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1': 35.079480
+     of which used for sequential elements: 21.870000 (62.34%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      270        - wires
+      440        - wire bits
+        9        - public wires
+      179        - public wire bits
+        9        - ports
+      179        - port bits
+      349   40.678 cells
+       87   25.369   DFFHQNx1_ASAP7_75t_R
+       88    3.849   INVxp33_ASAP7_75t_R
+       86    5.016   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       86    6.269   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1': 40.678200
+     of which used for sequential elements: 25.369200 (62.37%)
+
+=== $paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      333        - wires
+      545        - wire bits
+        9        - public wires
+      221        - public wire bits
+        9        - ports
+      221        - port bits
+      433   50.476 cells
+      108   31.493   DFFHQNx1_ASAP7_75t_R
+      109    4.768   INVxp33_ASAP7_75t_R
+      107     6.24   NAND2xp33_ASAP7_75t_R
+        1    0.058   NOR2xp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+      107      7.8   OAI21xp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1': 50.475960
+     of which used for sequential elements: 31.492800 (62.39%)
+
+=== $paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      122        - wires
+      150        - wire bits
+        9        - public wires
+       37        - public wire bits
+        9        - ports
+       37        - port bits
+      130   16.534 cells
+       16      1.4   A2O1A1Ixp33_ASAP7_75t_R
+        3    0.262   AND2x2_ASAP7_75t_R
+        1    0.073   AOI21xp33_ASAP7_75t_R
+       32    9.331   DFFHQNx1_ASAP7_75t_R
+        7    0.408   HB1xp67_ASAP7_75t_R
+       16      0.7   INVxp33_ASAP7_75t_R
+        2    0.087   INVxp67_ASAP7_75t_R
+        1    0.058   NAND2xp5_ASAP7_75t_R
+       15    1.093   NAND3xp33_ASAP7_75t_R
+        3    0.175   NOR2xp33_ASAP7_75t_R
+        2    0.146   NOR3xp33_ASAP7_75t_R
+        1    0.102   OA21x2_ASAP7_75t_R
+       16    1.166   OAI21xp33_ASAP7_75t_R
+       15    1.531   OAI221xp5_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1': 16.533720
+     of which used for sequential elements: 9.331200 (56.44%)
+
+=== $paramod\FIFOL1\width=32'00000000000000000000000000000001 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       16        - wires
+       16        - wire bits
+        9        - public wires
+        9        - public wire bits
+        9        - ports
+        9        - port bits
+       10    1.064 cells
+        1    0.087   AOI211xp5_ASAP7_75t_R
+        2    0.583   DFFHQNx1_ASAP7_75t_R
+        4    0.175   INVxp33_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.073   OAI21xp33_ASAP7_75t_R
+        1    0.087   OR2x2_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFOL1\width=32'00000000000000000000000000000001': 1.064340
+     of which used for sequential elements: 0.583200 (54.79%)
+
+=== $paramod\FIFOL1\width=32'00000000000000000000000001000000 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      205        - wires
+      331        - wire bits
+        9        - public wires
+      135        - public wire bits
+        9        - ports
+      135        - port bits
+      262   30.458 cells
+        1    0.087   AOI211xp5_ASAP7_75t_R
+       65   18.954   DFFHQNx1_ASAP7_75t_R
+       67    2.931   INVxp33_ASAP7_75t_R
+       64    3.732   NAND2xp33_ASAP7_75t_R
+       64    4.666   OAI21xp33_ASAP7_75t_R
+        1    0.087   OR2x2_ASAP7_75t_R
+
+   Chip area for module '$paramod\FIFOL1\width=32'00000000000000000000000001000000': 30.457620
+     of which used for sequential elements: 18.954000 (62.23%)
+
+=== $paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+        8        - wire bits
+        5        - public wires
+        5        - public wire bits
+        5        - ports
+        5        - port bits
+        4    0.481 cells
+        1    0.292   DFFHQNx1_ASAP7_75t_R
+        1    0.044   INVxp33_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.087   O2A1O1Ixp33_ASAP7_75t_R
+
+   Chip area for module '$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0': 0.481140
+     of which used for sequential elements: 0.291600 (60.61%)
+
+=== $paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        9        - wires
+        9        - wire bits
+        5        - public wires
+        5        - public wire bits
+        5        - ports
+        5        - port bits
+        5    0.525 cells
+        1    0.292   DFFHQNx1_ASAP7_75t_R
+        2    0.087   INVxp33_ASAP7_75t_R
+        1    0.058   NAND2xp33_ASAP7_75t_R
+        1    0.087   OAI211xp5_ASAP7_75t_R
+
+   Chip area for module '$paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1': 0.524880
+     of which used for sequential elements: 0.291600 (55.56%)
+
+=== mkCoreBsv ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    12575        - wires
+    12881        - wire bits
+      870        - public wires
+     1176        - public wire bits
+       20        - ports
+      326        - port bits
+    12159 1.22E+03 cells
+      203   17.758   A2O1A1Ixp33_ASAP7_75t_R
+       18    2.362   A2O1A1O1Ixp25_ASAP7_75t_R
+      120   10.498   AND2x2_ASAP7_75t_R
+       70    6.124   AND3x1_ASAP7_75t_R
+       19    1.939   AND4x1_ASAP7_75t_R
+        1    0.117   AND4x2_ASAP7_75t_R
+        4    0.467   AND5x1_ASAP7_75t_R
+      231   20.208   AO21x1_ASAP7_75t_R
+        1    0.146   AO221x1_ASAP7_75t_R
+        7    0.919   AO22x1_ASAP7_75t_R
+       11    1.283   AO32x1_ASAP7_75t_R
+       97    8.486   AOI211xp5_ASAP7_75t_R
+      848   61.819   AOI21xp33_ASAP7_75t_R
+       25    1.822   AOI21xp5_ASAP7_75t_R
+        1    0.204   AOI221x1_ASAP7_75t_R
+       92     9.39   AOI221xp5_ASAP7_75t_R
+        2    0.292   AOI222xp33_ASAP7_75t_R
+      199   17.409   AOI22xp33_ASAP7_75t_R
+        4     0.35   AOI22xp5_ASAP7_75t_R
+        4    0.408   AOI311xp33_ASAP7_75t_R
+       30    2.624   AOI31xp33_ASAP7_75t_R
+       16    1.633   AOI32xp33_ASAP7_75t_R
+        1    0.117   AOI33xp33_ASAP7_75t_R
+        1    0.073   BUFx2_ASAP7_75t_R
+      808  235.613   DFFHQNx1_ASAP7_75t_R
+      397   23.153   HB1xp67_ASAP7_75t_R
+        6    0.262   INVx1_ASAP7_75t_R
+        2    0.175   INVx4_ASAP7_75t_R
+        1    0.146   INVx8_ASAP7_75t_R
+      676   29.568   INVxp33_ASAP7_75t_R
+       43    1.881   INVxp67_ASAP7_75t_R
+      609   62.155   MAJIxp5_ASAP7_75t_R
+      167   21.914   MAJx2_ASAP7_75t_R
+      890   51.905   NAND2xp33_ASAP7_75t_R
+       35    2.041   NAND2xp5_ASAP7_75t_R
+        1     0.16   NAND3x1_ASAP7_75t_R
+      129    9.404   NAND3xp33_ASAP7_75t_R
+       17    1.487   NAND4xp25_ASAP7_75t_R
+       18    1.837   NAND5xp2_ASAP7_75t_R
+       22    1.925   NOR2x1_ASAP7_75t_R
+        2    0.233   NOR2x1p5_ASAP7_75t_R
+     1476    86.08   NOR2xp33_ASAP7_75t_R
+        4     0.35   NOR2xp67_ASAP7_75t_R
+        2    0.321   NOR3x1_ASAP7_75t_R
+      128    9.331   NOR3xp33_ASAP7_75t_R
+       41    3.587   NOR4xp25_ASAP7_75t_R
+        1    0.204   NOR4xp75_ASAP7_75t_R
+       20    2.041   NOR5xp2_ASAP7_75t_R
+      104    9.098   O2A1O1Ixp33_ASAP7_75t_R
+        4    0.467   O2A1O1Ixp5_ASAP7_75t_R
+       37    4.316   OA211x2_ASAP7_75t_R
+       92     9.39   OA21x2_ASAP7_75t_R
+        1    0.233   OA221x2_ASAP7_75t_R
+       63    9.185   OA22x2_ASAP7_75t_R
+        2    0.437   OA31x2_ASAP7_75t_R
+      115    10.06   OAI211xp5_ASAP7_75t_R
+        1    0.117   OAI21x1_ASAP7_75t_R
+     1069    77.93   OAI21xp33_ASAP7_75t_R
+       16    1.166   OAI21xp5_ASAP7_75t_R
+       87    8.879   OAI221xp5_ASAP7_75t_R
+        3    0.437   OAI222xp33_ASAP7_75t_R
+      254    22.22   OAI22xp33_ASAP7_75t_R
+        7    0.612   OAI22xp5_ASAP7_75t_R
+       13    1.327   OAI311xp33_ASAP7_75t_R
+       54    4.724   OAI31xp33_ASAP7_75t_R
+        2    0.379   OAI31xp67_ASAP7_75t_R
+        1    0.117   OAI321xp33_ASAP7_75t_R
+        9    0.919   OAI32xp33_ASAP7_75t_R
+      124   10.848   OR2x2_ASAP7_75t_R
+      122   10.673   OR3x1_ASAP7_75t_R
+       42    4.287   OR4x1_ASAP7_75t_R
+        5    0.583   OR5x1_ASAP7_75t_R
+        3    0.481   XNOR2x2_ASAP7_75t_R
+     1557   204.31   XNOR2xp5_ASAP7_75t_R
+        2     0.35   XOR2x1_ASAP7_75t_R
+        3    0.481   XOR2x2_ASAP7_75t_R
+      865  113.505   XOR2xp5_ASAP7_75t_R
+        1        -   XRAM2
+        1        -   XRAM2BE
+       18        - submodules
+        1        -   $paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile
+        1        -   $paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister
+        1        -   $paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile
+        1        -   $paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe
+        1        -   $paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile
+        2        -   $paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile
+        1        -   $paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile
+        1        -   $paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile
+        1        -   $paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister
+        1        -   $paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile
+        2        -   $paramod\FIFO10\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1
+
+   Area for cell type \XRAM2BE is unknown!
+   Area for cell type \XRAM2 is unknown!
+
+   Chip area for module '\mkCoreBsv': 1219.748220
+     of which used for sequential elements: 235.612800 (19.32%)
+
+=== mkCoreReqSwitch ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1000        - wires
+     1406        - wire bits
+       24        - public wires
+      430        - public wire bits
+       20        - ports
+      426        - port bits
+     1118   91.402 cells
+        3    0.262   A2O1A1Ixp33_ASAP7_75t_R
+        1    0.131   A2O1A1O1Ixp25_ASAP7_75t_R
+        1    0.087   AND2x2_ASAP7_75t_R
+        2    0.175   AND3x1_ASAP7_75t_R
+       69    7.042   AND4x1_ASAP7_75t_R
+        2    0.175   AO21x1_ASAP7_75t_R
+        1    0.233   AO31x2_ASAP7_75t_R
+       69    6.036   AOI211xp5_ASAP7_75t_R
+        2    0.146   AOI21xp33_ASAP7_75t_R
+        1    0.102   AOI311xp33_ASAP7_75t_R
+        1    0.087   AOI31xp33_ASAP7_75t_R
+        3     0.35   AOI33xp33_ASAP7_75t_R
+        8    2.333   DFFHQNx1_ASAP7_75t_R
+      180   10.498   HB1xp67_ASAP7_75t_R
+        1    0.044   INVx1_ASAP7_75t_R
+      141    6.167   INVxp33_ASAP7_75t_R
+        2    0.087   INVxp67_ASAP7_75t_R
+       10    0.583   NAND2xp33_ASAP7_75t_R
+        2    0.117   NAND2xp5_ASAP7_75t_R
+        9    0.656   NAND3xp33_ASAP7_75t_R
+      214   18.721   NAND4xp25_ASAP7_75t_R
+       13    0.758   NOR2xp33_ASAP7_75t_R
+        4    0.292   NOR3xp33_ASAP7_75t_R
+       69    6.036   NOR4xp25_ASAP7_75t_R
+        3    0.262   O2A1O1Ixp33_ASAP7_75t_R
+       71    8.281   OA211x2_ASAP7_75t_R
+        5     0.51   OA21x2_ASAP7_75t_R
+      141   12.335   OAI211xp5_ASAP7_75t_R
+        6    0.437   OAI21xp33_ASAP7_75t_R
+        6    0.525   OAI22xp33_ASAP7_75t_R
+        1    0.087   OAI31xp33_ASAP7_75t_R
+        3    0.262   OR2x2_ASAP7_75t_R
+        2    0.175   OR3x1_ASAP7_75t_R
+       70    7.144   OR4x1_ASAP7_75t_R
+        1    0.131   XNOR2xp5_ASAP7_75t_R
+        1    0.131   XOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\mkCoreReqSwitch': 91.402020
+     of which used for sequential elements: 2.332800 (2.55%)
+
+=== mkCoreRespSwitchEven ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      279        - wires
+      543        - wire bits
+       18        - public wires
+      282        - public wire bits
+       18        - ports
+      282        - port bits
+      399   26.259 cells
+       70    5.103   AOI21xp33_ASAP7_75t_R
+        1    0.102   AOI311xp33_ASAP7_75t_R
+        1    0.087   AOI31xp33_ASAP7_75t_R
+        7    2.041   DFFHQNx1_ASAP7_75t_R
+       28    1.633   HB1xp67_ASAP7_75t_R
+       72    3.149   INVxp33_ASAP7_75t_R
+       72    4.199   NAND2xp33_ASAP7_75t_R
+       72    4.199   NOR2xp33_ASAP7_75t_R
+        1    0.073   NOR3xp33_ASAP7_75t_R
+        2    0.175   O2A1O1Ixp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        2    0.204   OA21x2_ASAP7_75t_R
+        1    0.087   OAI211xp5_ASAP7_75t_R
+       68    4.957   OAI21xp33_ASAP7_75t_R
+        1    0.131   XNOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\mkCoreRespSwitchEven': 26.258580
+     of which used for sequential elements: 2.041200 (7.77%)
+
+=== mkCoreRespSwitchOdd ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      279        - wires
+      543        - wire bits
+       18        - public wires
+      282        - public wire bits
+       18        - ports
+      282        - port bits
+      399   26.259 cells
+       70    5.103   AOI21xp33_ASAP7_75t_R
+        1    0.102   AOI311xp33_ASAP7_75t_R
+        1    0.087   AOI31xp33_ASAP7_75t_R
+        7    2.041   DFFHQNx1_ASAP7_75t_R
+       28    1.633   HB1xp67_ASAP7_75t_R
+       72    3.149   INVxp33_ASAP7_75t_R
+       72    4.199   NAND2xp33_ASAP7_75t_R
+       72    4.199   NOR2xp33_ASAP7_75t_R
+        1    0.073   NOR3xp33_ASAP7_75t_R
+        2    0.175   O2A1O1Ixp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        2    0.204   OA21x2_ASAP7_75t_R
+        1    0.087   OAI211xp5_ASAP7_75t_R
+       68    4.957   OAI21xp33_ASAP7_75t_R
+        1    0.131   XNOR2xp5_ASAP7_75t_R
+
+   Chip area for module '\mkCoreRespSwitchOdd': 26.258580
+     of which used for sequential elements: 2.041200 (7.77%)
+
+=== mkL2Cache ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     3825        - wires
+     4565        - wire bits
+     1569        - public wires
+     2309        - public wire bits
+       47        - ports
+      787        - port bits
+     2990  366.075 cells
+        9    0.787   A2O1A1Ixp33_ASAP7_75t_R
+       19    2.493   A2O1A1O1Ixp25_ASAP7_75t_R
+       31    2.712   AND2x2_ASAP7_75t_R
+        8      0.7   AND3x1_ASAP7_75t_R
+       11    1.123   AND4x1_ASAP7_75t_R
+        2    0.233   AND5x1_ASAP7_75t_R
+        8      0.7   AO21x1_ASAP7_75t_R
+        3    0.394   AO22x1_ASAP7_75t_R
+        3    0.262   AOI211xp5_ASAP7_75t_R
+       77    5.613   AOI21xp33_ASAP7_75t_R
+        5     0.51   AOI221xp5_ASAP7_75t_R
+       46    4.024   AOI22xp33_ASAP7_75t_R
+        4     0.35   AOI31xp33_ASAP7_75t_R
+        1    0.117   AOI33xp33_ASAP7_75t_R
+      764  222.782   DFFHQNx1_ASAP7_75t_R
+       80    4.666   HB1xp67_ASAP7_75t_R
+      706    30.88   INVxp33_ASAP7_75t_R
+        5    0.219   INVxp67_ASAP7_75t_R
+        3    0.306   MAJIxp5_ASAP7_75t_R
+      388   22.628   NAND2xp33_ASAP7_75t_R
+        3    0.175   NAND2xp5_ASAP7_75t_R
+       16    1.166   NAND3xp33_ASAP7_75t_R
+       11    0.962   NAND4xp25_ASAP7_75t_R
+        3    0.306   NAND5xp2_ASAP7_75t_R
+      104    6.065   NOR2xp33_ASAP7_75t_R
+       33    2.406   NOR3xp33_ASAP7_75t_R
+        7    0.612   NOR4xp25_ASAP7_75t_R
+        6    0.612   NOR5xp2_ASAP7_75t_R
+        8      0.7   O2A1O1Ixp33_ASAP7_75t_R
+       28    2.858   OA21x2_ASAP7_75t_R
+        9    0.787   OAI211xp5_ASAP7_75t_R
+      420   30.618   OAI21xp33_ASAP7_75t_R
+        1    0.073   OAI21xp5_ASAP7_75t_R
+        1    0.102   OAI221xp5_ASAP7_75t_R
+        2    0.292   OAI222xp33_ASAP7_75t_R
+       79    6.911   OAI22xp33_ASAP7_75t_R
+        1    0.102   OAI311xp33_ASAP7_75t_R
+       10    0.875   OAI31xp33_ASAP7_75t_R
+       14    1.225   OR2x2_ASAP7_75t_R
+        2    0.175   OR3x1_ASAP7_75t_R
+        5     0.51   OR4x1_ASAP7_75t_R
+        3     0.35   OR5x1_ASAP7_75t_R
+       27    3.543   XNOR2xp5_ASAP7_75t_R
+       24    3.149   XOR2xp5_ASAP7_75t_R
+       11        - submodules
+        1        -   $paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe
+        1        -   $paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO
+        1        -   $paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO
+        1        -   $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+        1        -   $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+        1        -   mkCoreReqSwitch
+        1        -   mkCoreRespSwitchEven
+        1        -   mkCoreRespSwitchOdd
+        2        -   mkL2CacheBank
+        1        -   mkMemToSIP
+
+   Area for cell type \XRAM2BE is unknown!
+   Area for cell type \XRAM2 is unknown!
+
+   Chip area for module '\mkL2Cache': 366.074640
+     of which used for sequential elements: 222.782400 (60.86%)
+
+=== mkL2CacheBank ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2267        - wires
+     2646        - wire bits
+      782        - public wires
+     1161        - public wire bits
+       27        - ports
+      406        - port bits
+     1795   196.99 cells
+       16      1.4   A2O1A1Ixp33_ASAP7_75t_R
+        2    0.262   A2O1A1O1Ixp25_ASAP7_75t_R
+       18    1.575   AND2x2_ASAP7_75t_R
+        9    0.787   AND3x1_ASAP7_75t_R
+        3    0.306   AND4x1_ASAP7_75t_R
+        5    0.583   AND5x1_ASAP7_75t_R
+        6    0.525   AO21x1_ASAP7_75t_R
+        3    0.525   AO222x2_ASAP7_75t_R
+        1    0.117   AO32x1_ASAP7_75t_R
+       14    1.225   AOI211xp5_ASAP7_75t_R
+       73    5.322   AOI21xp33_ASAP7_75t_R
+        3    0.219   AOI21xp5_ASAP7_75t_R
+       16    1.633   AOI221xp5_ASAP7_75t_R
+        6    0.875   AOI222xp33_ASAP7_75t_R
+       34    2.974   AOI22xp33_ASAP7_75t_R
+        3    0.306   AOI311xp33_ASAP7_75t_R
+        2    0.175   AOI31xp33_ASAP7_75t_R
+        1    0.117   AOI321xp33_ASAP7_75t_R
+        5     0.51   AOI32xp33_ASAP7_75t_R
+      312   90.979   DFFHQNx1_ASAP7_75t_R
+       62    3.616   HB1xp67_ASAP7_75t_R
+        3    0.131   INVx1_ASAP7_75t_R
+      367   16.053   INVxp33_ASAP7_75t_R
+       13    0.569   INVxp67_ASAP7_75t_R
+        5     0.51   MAJIxp5_ASAP7_75t_R
+      163    9.506   NAND2xp33_ASAP7_75t_R
+        3    0.175   NAND2xp5_ASAP7_75t_R
+       16    1.166   NAND3xp33_ASAP7_75t_R
+        7    0.612   NAND4xp25_ASAP7_75t_R
+        7    0.714   NAND5xp2_ASAP7_75t_R
+      132    7.698   NOR2xp33_ASAP7_75t_R
+       14    1.021   NOR3xp33_ASAP7_75t_R
+       10    0.875   NOR4xp25_ASAP7_75t_R
+       24    2.449   NOR5xp2_ASAP7_75t_R
+       12     1.05   O2A1O1Ixp33_ASAP7_75t_R
+        2    0.233   OA211x2_ASAP7_75t_R
+        8    0.816   OA21x2_ASAP7_75t_R
+        8      0.7   OAI211xp5_ASAP7_75t_R
+      140   10.206   OAI21xp33_ASAP7_75t_R
+        1    0.073   OAI21xp5_ASAP7_75t_R
+       24    2.449   OAI221xp5_ASAP7_75t_R
+        7    1.021   OAI222xp33_ASAP7_75t_R
+       69    6.036   OAI22xp33_ASAP7_75t_R
+        3    0.262   OAI31xp33_ASAP7_75t_R
+       68     6.94   OAI32xp33_ASAP7_75t_R
+        1    0.087   OR2x2_ASAP7_75t_R
+        7    0.612   OR3x1_ASAP7_75t_R
+        1    0.102   OR4x1_ASAP7_75t_R
+       51    6.692   XNOR2xp5_ASAP7_75t_R
+       32    4.199   XOR2xp5_ASAP7_75t_R
+        2        -   XRAM2
+        1        -   XRAM2BE
+       24        - submodules
+        1        -   $paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile
+        1        -   $paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister
+        1        -   $paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile
+        2        -   $paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe
+        1        -   $paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister
+        2        -   $paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe
+        2        -   $paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile
+        1        -   $paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe
+        1        -   $paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe
+        1        -   $paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile
+        2        -   $paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister
+        3        -   $paramod\FIFO10\guarded=1'0
+        1        -   $paramod\FIFO10\guarded=1'1
+        2        -   $paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1
+        1        -   $paramod\FIFOL1\width=32'00000000000000000000000000000001
+        1        -   $paramod\FIFOL1\width=32'00000000000000000000000001000000
+
+   Area for cell type \XRAM2BE is unknown!
+   Area for cell type \XRAM2 is unknown!
+
+   Chip area for module '\mkL2CacheBank': 196.990380
+     of which used for sequential elements: 90.979200 (46.18%)
+
+=== mkMemToSIP ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      401        - wires
+      627        - wire bits
+       55        - public wires
+      281        - public wire bits
+       20        - ports
+      246        - port bits
+      419   46.029 cells
+        1    0.087   A2O1A1Ixp33_ASAP7_75t_R
+        2    0.262   A2O1A1O1Ixp25_ASAP7_75t_R
+       13    1.137   AND2x2_ASAP7_75t_R
+        6    0.525   AND3x1_ASAP7_75t_R
+        2    0.204   AND4x1_ASAP7_75t_R
+       11    0.962   AO21x1_ASAP7_75t_R
+       11    1.443   AO22x1_ASAP7_75t_R
+       19    1.385   AOI21xp33_ASAP7_75t_R
+        5     0.51   AOI221xp5_ASAP7_75t_R
+        6    0.875   AOI222xp33_ASAP7_75t_R
+       18    1.575   AOI22xp33_ASAP7_75t_R
+        4     0.35   AOI31xp33_ASAP7_75t_R
+       59   17.204   DFFHQNx1_ASAP7_75t_R
+       11    0.642   HB1xp67_ASAP7_75t_R
+       29    1.268   INVxp33_ASAP7_75t_R
+        1    0.044   INVxp67_ASAP7_75t_R
+       45    2.624   NAND2xp33_ASAP7_75t_R
+        2    0.117   NAND2xp5_ASAP7_75t_R
+       11    0.802   NAND3xp33_ASAP7_75t_R
+        7    0.612   NAND4xp25_ASAP7_75t_R
+       23    1.341   NOR2xp33_ASAP7_75t_R
+       14    1.021   NOR3xp33_ASAP7_75t_R
+        4     0.35   NOR4xp25_ASAP7_75t_R
+        1    0.102   NOR5xp2_ASAP7_75t_R
+       12     1.05   O2A1O1Ixp33_ASAP7_75t_R
+        4    0.467   OA211x2_ASAP7_75t_R
+        6    0.612   OA21x2_ASAP7_75t_R
+        1    0.146   OA22x2_ASAP7_75t_R
+        2    0.175   OAI211xp5_ASAP7_75t_R
+       41    2.989   OAI21xp33_ASAP7_75t_R
+        8    0.816   OAI221xp5_ASAP7_75t_R
+        4     0.35   OAI22xp33_ASAP7_75t_R
+        5    0.437   OAI31xp33_ASAP7_75t_R
+        1    0.102   OAI32xp33_ASAP7_75t_R
+        3    0.262   OR2x2_ASAP7_75t_R
+        4     0.35   OR3x1_ASAP7_75t_R
+        4    0.408   OR4x1_ASAP7_75t_R
+        5    0.583   OR5x1_ASAP7_75t_R
+        9    1.181   XNOR2xp5_ASAP7_75t_R
+        5    0.656   XOR2xp5_ASAP7_75t_R
+        5        - submodules
+        1        -   $paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister
+        3        -   $paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0
+        1        -   $paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1
+
+   Chip area for module '\mkMemToSIP': 46.029060
+     of which used for sequential elements: 17.204400 (37.38%)
+
+=== mkTaskPrioQueue ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1230        - wires
+     1258        - wire bits
+      201        - public wires
+      229        - public wire bits
+        9        - ports
+       37        - port bits
+     1192  127.123 cells
+       27    2.362   A2O1A1Ixp33_ASAP7_75t_R
+        6    0.787   A2O1A1O1Ixp25_ASAP7_75t_R
+       22    1.925   AND2x2_ASAP7_75t_R
+       10    0.875   AND3x1_ASAP7_75t_R
+        3    0.306   AND4x1_ASAP7_75t_R
+       32    2.799   AO21x1_ASAP7_75t_R
+        1    0.131   AO22x1_ASAP7_75t_R
+        1    0.117   AO32x1_ASAP7_75t_R
+        1    0.146   AO33x2_ASAP7_75t_R
+       21    1.837   AOI211xp5_ASAP7_75t_R
+       65    4.739   AOI21xp33_ASAP7_75t_R
+        1    0.073   AOI21xp5_ASAP7_75t_R
+        7    0.714   AOI221xp5_ASAP7_75t_R
+        2    0.292   AOI222xp33_ASAP7_75t_R
+        5    0.437   AOI22xp33_ASAP7_75t_R
+        7    0.714   AOI311xp33_ASAP7_75t_R
+        6    0.525   AOI31xp33_ASAP7_75t_R
+        3     0.35   AOI33xp33_ASAP7_75t_R
+      172   50.155   DFFHQNx1_ASAP7_75t_R
+       37    2.158   HB1xp67_ASAP7_75t_R
+        1    0.044   INVx1_ASAP7_75t_R
+      153    6.692   INVxp33_ASAP7_75t_R
+       10    0.437   INVxp67_ASAP7_75t_R
+        8    0.816   MAJIxp5_ASAP7_75t_R
+        1    0.131   MAJx2_ASAP7_75t_R
+      118    6.882   NAND2xp33_ASAP7_75t_R
+        3    0.175   NAND2xp5_ASAP7_75t_R
+       15    1.093   NAND3xp33_ASAP7_75t_R
+       11    0.962   NAND4xp25_ASAP7_75t_R
+        6    0.612   NAND5xp2_ASAP7_75t_R
+       57    3.324   NOR2xp33_ASAP7_75t_R
+       39    2.843   NOR3xp33_ASAP7_75t_R
+       13    1.137   NOR4xp25_ASAP7_75t_R
+        6    0.612   NOR5xp2_ASAP7_75t_R
+       36    3.149   O2A1O1Ixp33_ASAP7_75t_R
+        7    0.816   OA211x2_ASAP7_75t_R
+        8    0.816   OA21x2_ASAP7_75t_R
+        2    0.292   OA22x2_ASAP7_75t_R
+       10    2.187   OA31x2_ASAP7_75t_R
+        2    0.292   OA33x2_ASAP7_75t_R
+       40    3.499   OAI211xp5_ASAP7_75t_R
+      100     7.29   OAI21xp33_ASAP7_75t_R
+        7    0.714   OAI221xp5_ASAP7_75t_R
+        9    0.787   OAI22xp33_ASAP7_75t_R
+       14    1.429   OAI311xp33_ASAP7_75t_R
+       11    0.962   OAI31xp33_ASAP7_75t_R
+        6    0.612   OAI32xp33_ASAP7_75t_R
+       14    1.225   OR2x2_ASAP7_75t_R
+       14    1.225   OR3x1_ASAP7_75t_R
+       17    1.735   OR4x1_ASAP7_75t_R
+       19    2.493   XNOR2xp5_ASAP7_75t_R
+        3    0.394   XOR2xp5_ASAP7_75t_R
+        3        -   XRAM2
+
+   Area for cell type \XRAM2 is unknown!
+
+   Chip area for module '\mkTaskPrioQueue': 127.123020
+     of which used for sequential elements: 50.155200 (39.45%)
+
+=== mkTaskUnit ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5415        - wires
+     6188        - wire bits
+     1896        - public wires
+     2669        - public wire bits
+       40        - ports
+      813        - port bits
+     4165  436.686 cells
+       15    1.312   A2O1A1Ixp33_ASAP7_75t_R
+        4    0.525   A2O1A1O1Ixp25_ASAP7_75t_R
+      124   10.848   AND2x2_ASAP7_75t_R
+       38    3.324   AND3x1_ASAP7_75t_R
+       29     2.96   AND4x1_ASAP7_75t_R
+        3     0.35   AND5x1_ASAP7_75t_R
+       49    4.287   AO21x1_ASAP7_75t_R
+        1    0.146   AO221x1_ASAP7_75t_R
+       70    6.124   AOI211xp5_ASAP7_75t_R
+      353   25.734   AOI21xp33_ASAP7_75t_R
+       14    1.429   AOI221xp5_ASAP7_75t_R
+        2    0.292   AOI222xp33_ASAP7_75t_R
+       13    1.137   AOI22xp33_ASAP7_75t_R
+        2    0.204   AOI311xp33_ASAP7_75t_R
+       45    3.937   AOI31xp33_ASAP7_75t_R
+        1    0.117   AOI321xp33_ASAP7_75t_R
+      587  171.169   DFFHQNx1_ASAP7_75t_R
+      150    8.748   HB1xp67_ASAP7_75t_R
+        4    0.175   INVx1_ASAP7_75t_R
+      387   16.927   INVxp33_ASAP7_75t_R
+        4    0.175   INVxp67_ASAP7_75t_R
+       16    1.633   MAJIxp5_ASAP7_75t_R
+        1    0.131   MAJx2_ASAP7_75t_R
+      514   29.976   NAND2xp33_ASAP7_75t_R
+       12      0.7   NAND2xp5_ASAP7_75t_R
+       45    3.281   NAND3xp33_ASAP7_75t_R
+       23    2.012   NAND4xp25_ASAP7_75t_R
+       17    1.735   NAND5xp2_ASAP7_75t_R
+      268    15.63   NOR2xp33_ASAP7_75t_R
+       87    6.342   NOR3xp33_ASAP7_75t_R
+       21    1.837   NOR4xp25_ASAP7_75t_R
+       20    2.041   NOR5xp2_ASAP7_75t_R
+       44    3.849   O2A1O1Ixp33_ASAP7_75t_R
+        3     0.35   OA211x2_ASAP7_75t_R
+       83    8.471   OA21x2_ASAP7_75t_R
+        1    0.175   OA222x2_ASAP7_75t_R
+       24      2.1   OAI211xp5_ASAP7_75t_R
+      607    44.25   OAI21xp33_ASAP7_75t_R
+       80    8.165   OAI221xp5_ASAP7_75t_R
+       21    3.062   OAI222xp33_ASAP7_75t_R
+       80    6.998   OAI22xp33_ASAP7_75t_R
+        8    0.816   OAI311xp33_ASAP7_75t_R
+       13    1.137   OAI31xp33_ASAP7_75t_R
+        2    0.204   OAI32xp33_ASAP7_75t_R
+       25    2.187   OR2x2_ASAP7_75t_R
+       48    4.199   OR3x1_ASAP7_75t_R
+       22    2.245   OR4x1_ASAP7_75t_R
+        8    0.933   OR5x1_ASAP7_75t_R
+      104   13.647   XNOR2xp5_ASAP7_75t_R
+       66    8.661   XOR2xp5_ASAP7_75t_R
+        1        -   XRAM1
+        4        -   XRAM2
+        2        -   XRAM2BE
+       30        - submodules
+        1        -   $paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister
+        1        -   $paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe
+        1        -   $paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe
+        1        -   $paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister
+        1        -   $paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+        3        -   $paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe
+        1        -   $paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister
+        1        -   $paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe
+        1        -   $paramod$560249630434103344896571a04b158116f59e33\ShiftRegister
+        1        -   $paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe
+        1        -   $paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe
+        2        -   $paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister
+        2        -   $paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe
+        1        -   $paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe
+        1        -   $paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister
+        1        -   $paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe
+        2        -   $paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe
+        1        -   $paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe
+        1        -   $paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe
+        1        -   $paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe
+        1        -   $paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister
+        1        -   $paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1
+        1        -   $paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1
+        1        -   mkTaskPrioQueue
+
+   Area for cell type \XRAM2BE is unknown!
+   Area for cell type \XRAM2 is unknown!
+   Area for cell type \XRAM1 is unknown!
+
+   Chip area for module '\mkTaskUnit': 436.685580
+     of which used for sequential elements: 171.169200 (39.20%)
+
+=== mkTile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5963        - wires
+     6311        - wire bits
+     2803        - public wires
+     3151        - public wire bits
+       24        - ports
+      372        - port bits
+     3818  443.771 cells
+        8      0.7   A2O1A1Ixp33_ASAP7_75t_R
+        3    0.394   A2O1A1O1Ixp25_ASAP7_75t_R
+       35    3.062   AND2x2_ASAP7_75t_R
+       15    1.312   AND3x1_ASAP7_75t_R
+       35    3.572   AND4x1_ASAP7_75t_R
+        4    0.467   AND5x1_ASAP7_75t_R
+       21    1.837   AO21x1_ASAP7_75t_R
+        1    0.131   AO22x1_ASAP7_75t_R
+        1    0.117   AO32x1_ASAP7_75t_R
+        9    0.787   AOI211xp5_ASAP7_75t_R
+      429   31.274   AOI21xp33_ASAP7_75t_R
+        6    0.612   AOI221xp5_ASAP7_75t_R
+       10    1.458   AOI222xp33_ASAP7_75t_R
+        8      0.7   AOI22xp33_ASAP7_75t_R
+       11    0.962   AOI31xp33_ASAP7_75t_R
+      773  225.407   DFFHQNx1_ASAP7_75t_R
+      102    5.949   HB1xp67_ASAP7_75t_R
+        2    0.087   INVx1_ASAP7_75t_R
+      532    23.27   INVxp33_ASAP7_75t_R
+        5    0.219   INVxp67_ASAP7_75t_R
+        1    0.102   MAJIxp5_ASAP7_75t_R
+      260   15.163   NAND2xp33_ASAP7_75t_R
+       16    0.933   NAND2xp5_ASAP7_75t_R
+       45    3.281   NAND3xp33_ASAP7_75t_R
+       17    1.487   NAND4xp25_ASAP7_75t_R
+       17    1.735   NAND5xp2_ASAP7_75t_R
+      365   21.287   NOR2xp33_ASAP7_75t_R
+      115    8.383   NOR3xp33_ASAP7_75t_R
+       32    2.799   NOR4xp25_ASAP7_75t_R
+       15    1.531   NOR5xp2_ASAP7_75t_R
+       21    1.837   O2A1O1Ixp33_ASAP7_75t_R
+        3     0.35   OA211x2_ASAP7_75t_R
+       99   10.104   OA21x2_ASAP7_75t_R
+        7    1.225   OA222x2_ASAP7_75t_R
+       20     1.75   OAI211xp5_ASAP7_75t_R
+      389   28.358   OAI21xp33_ASAP7_75t_R
+        1    0.073   OAI21xp5_ASAP7_75t_R
+       12    1.225   OAI221xp5_ASAP7_75t_R
+       20    2.916   OAI222xp33_ASAP7_75t_R
+      121   10.585   OAI22xp33_ASAP7_75t_R
+        2    0.204   OAI311xp33_ASAP7_75t_R
+       23    2.012   OAI31xp33_ASAP7_75t_R
+        1    0.117   OAI33xp33_ASAP7_75t_R
+       21    1.837   OR2x2_ASAP7_75t_R
+       32    2.799   OR3x1_ASAP7_75t_R
+       23    2.347   OR4x1_ASAP7_75t_R
+        3     0.35   OR5x1_ASAP7_75t_R
+       58    7.611   XNOR2xp5_ASAP7_75t_R
+       69    9.054   XOR2xp5_ASAP7_75t_R
+       31        - submodules
+        1        -   $paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+        1        -   $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+        4        -   $paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe
+        1        -   $paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe
+        1        -   $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+        2        -   $paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe
+        1        -   $paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO
+       12        -   $paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1
+        4        -   mkCoreBsv
+        1        -   mkL2Cache
+        1        -   mkTaskUnit
+        1        -   mkTokenSender
+
+   Area for cell type \XRAM2BE is unknown!
+   Area for cell type \XRAM2 is unknown!
+   Area for cell type \XRAM1 is unknown!
+
+   Chip area for module '\mkTile': 443.771460
+     of which used for sequential elements: 225.406800 (50.79%)
+
+=== mkTokenSender ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2930        - wires
+     3306        - wire bits
+      761        - public wires
+     1137        - public wire bits
+       35        - ports
+      411        - port bits
+     2583  278.143 cells
+       18    1.575   A2O1A1Ixp33_ASAP7_75t_R
+        4    0.525   A2O1A1O1Ixp25_ASAP7_75t_R
+       14    1.225   AND2x2_ASAP7_75t_R
+       14    1.225   AND3x1_ASAP7_75t_R
+       18    1.837   AND4x1_ASAP7_75t_R
+        4    0.467   AND5x1_ASAP7_75t_R
+       13    1.137   AO21x1_ASAP7_75t_R
+        3    0.394   AO22x1_ASAP7_75t_R
+       14    1.225   AOI211xp5_ASAP7_75t_R
+      155     11.3   AOI21xp33_ASAP7_75t_R
+        1    0.073   AOI21xp5_ASAP7_75t_R
+        3    0.306   AOI221xp5_ASAP7_75t_R
+       30    4.374   AOI222xp33_ASAP7_75t_R
+       96    8.398   AOI22xp33_ASAP7_75t_R
+        6    0.525   AOI31xp33_ASAP7_75t_R
+        2    0.204   AOI32xp33_ASAP7_75t_R
+      396  115.474   DFFHQNx1_ASAP7_75t_R
+       81    4.724   HB1xp67_ASAP7_75t_R
+      313   13.691   INVxp33_ASAP7_75t_R
+        6    0.262   INVxp67_ASAP7_75t_R
+       28    2.858   MAJIxp5_ASAP7_75t_R
+       10    1.312   MAJx2_ASAP7_75t_R
+      361   21.054   NAND2xp33_ASAP7_75t_R
+        9    0.525   NAND2xp5_ASAP7_75t_R
+       27    1.968   NAND3xp33_ASAP7_75t_R
+       10    0.875   NAND4xp25_ASAP7_75t_R
+        5     0.51   NAND5xp2_ASAP7_75t_R
+      188   10.964   NOR2xp33_ASAP7_75t_R
+       63    4.593   NOR3xp33_ASAP7_75t_R
+       22    1.925   NOR4xp25_ASAP7_75t_R
+        8    0.816   NOR5xp2_ASAP7_75t_R
+       23    2.012   O2A1O1Ixp33_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+       30    3.062   OA21x2_ASAP7_75t_R
+        7    0.612   OAI211xp5_ASAP7_75t_R
+      307    22.38   OAI21xp33_ASAP7_75t_R
+       11    1.604   OAI222xp33_ASAP7_75t_R
+       46    4.024   OAI22xp33_ASAP7_75t_R
+        3    0.306   OAI311xp33_ASAP7_75t_R
+       20     1.75   OAI31xp33_ASAP7_75t_R
+        2    0.204   OAI32xp33_ASAP7_75t_R
+       19    1.662   OR2x2_ASAP7_75t_R
+       19    1.662   OR3x1_ASAP7_75t_R
+        4    0.408   OR4x1_ASAP7_75t_R
+        3     0.35   OR5x1_ASAP7_75t_R
+      126   16.534   XNOR2xp5_ASAP7_75t_R
+       39    5.118   XOR2xp5_ASAP7_75t_R
+        1        -   XRAM2
+       12        - submodules
+        1        -   $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+        1        -   $paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister
+        1        -   $paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe
+        1        -   $paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe
+        1        -   $paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe
+        1        -   $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+        1        -   $paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister
+        1        -   $paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile
+        1        -   $paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister
+        1        -   $paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1
+        1        -   $paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1
+
+   Area for cell type \XRAM2 is unknown!
+
+   Chip area for module '\mkTokenSender': 278.142660
+     of which used for sequential elements: 115.473600 (41.52%)
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+   477688 4.75E+04 mkTile
+    13367 1.24E+03 $paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+        6    1.006 $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+      150    25.15 $paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe
+       96   16.096 $paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe
+     6536  614.095 $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+       18    3.018 $paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe
+      375    43.93 $paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO
+       36    6.036 $paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe
+      433   50.476 $paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1
+    12159 1.22E+03 mkCoreBsv
+    13314 1.26E+03   $paramod$3baef9e9df9de24e7e335a34933365702bb10b8a\XRegFile
+     2201  262.425   $paramod$47ec64fb5209bcfd12d6b2912fd6c2f990b84ee3\ShiftRegister
+      718   67.972   $paramod$5237237aab01ed112c2185efc3adbf54a21b2531\XRegFile
+       24    4.024   $paramod$605e57c5666aac1d00f802f7d2564ab091b1fcb9\NonBlockingPipe
+     2072  193.579   $paramod$855e9e5221fd4ac68e9588c5ff90b2b4d9e89e75\XRegFile
+    10649   995.61   $paramod$9870319813bb8d0373e3c59257bdbfb74942f29e\XRegFile
+     4735  446.192   $paramod$c54671a0ee4eca3f34b083c5988d94724070fc9c\XRegFile
+      212   21.768   $paramod$d2127c1ca42b598f2ae18d0f7a10d8928042ba41\XRegFile
+       27    3.237   $paramod$f7e48692211755858394c260d1b0e06191f1a73d\ShiftRegister
+    13982 1.33E+03   $paramod$fbcfee24434faa7ab3a0e51ed7da24b9926911c9\XRegFile
+        5    0.554   $paramod\FIFO10\guarded=1'1
+       29    3.353   $paramod\FIFO1\width=32'00000000000000000000000000000110\guarded=1'1
+      125   14.551   $paramod\FIFO1\width=32'00000000000000000000000000011110\guarded=1'1
+      261   30.414   $paramod\FIFO1\width=32'00000000000000000000000001000000\guarded=1'1
+      269   31.347   $paramod\FIFO1\width=32'00000000000000000000000001000010\guarded=1'1
+      301   35.079   $paramod\FIFO1\width=32'00000000000000000000000001001010\guarded=1'1
+     2990  366.075 mkL2Cache
+       48    8.048   $paramod$0583c9d6018cc9f16d43cce7134ce4ca58465dc9\NonBlockingPipe
+      287   33.592   $paramod$0730ac80cf0688e8fd47bcf696d3dfbe5061fa1d\CreditFIFO
+       16    1.925   $paramod$11c7b03ad88b0c24f6dff30aa011a444b36564cd\CreditFIFO
+        6    1.006   $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+     6536  614.095   $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+     1118   91.402   mkCoreReqSwitch
+      399   26.259   mkCoreRespSwitchEven
+      399   26.259   mkCoreRespSwitchOdd
+     1795   196.99   mkL2CacheBank
+       96    8.573     $paramod$0dfcccdd67787626f84b89318eb1a7c6b5e6e010\XRegFile
+      291   33.855     $paramod$109fea9c3ff684efc7e396e7484543a544d7dd92\ShiftRegister
+     1239  112.674     $paramod$3737a23de3cc9b860e8f29e84237b9d80da11945\XRegFile
+        4    0.671     $paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe
+      357   41.815     $paramod$7af70b6cd10e9d71afb149b09d46d74dafee228a\ShiftRegister
+        4    0.671     $paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe
+      718   67.972     $paramod$b531eb13c19395276445fbb5115cbe828909d1c0\XRegFile
+       10    1.677     $paramod$be76fd018f52a2e29e400c47df6154865e153ef8\NonBlockingPipe
+       12    2.012     $paramod$c29db49070616af13ba7efe2fc86b4041cc3781c\NonBlockingPipe
+     5401  511.437     $paramod$eb1acdde67409d1e1056e7158ffecb18d1433bea\XRegFile
+     4380  523.276     $paramod$fe149c6fd866c74a148c6744eb0d04d1ba37a818\ShiftRegister
+        5    0.554     $paramod\FIFO10\guarded=1'0
+        5    0.554     $paramod\FIFO10\guarded=1'1
+      105   12.218     $paramod\FIFO1\width=32'00000000000000000000000000011001\guarded=1'1
+      277    32.28     $paramod\FIFO1\width=32'00000000000000000000000001000100\guarded=1'1
+       10    1.064     $paramod\FIFOL1\width=32'00000000000000000000000000000001
+      262   30.458     $paramod\FIFOL1\width=32'00000000000000000000000001000000
+      419   46.029   mkMemToSIP
+      625   74.008     $paramod$50a5688613fb44177520722459dd06bc02c75096\ShiftRegister
+        4    0.481     $paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'0
+        5    0.525     $paramod\RegWithReset\WIDTH=32'00000000000000000000000000000001\INITIAL_VALUE=1'1
+     4165  436.686 mkTaskUnit
+     1043   123.23   $paramod$096750477a42d1f754eec95027ed6926375eb3e8\ShiftRegister
+      174   29.175   $paramod$1268a82fc6c34ee6ca2fc052304b2e604b6a3a0c\NonBlockingPipe
+      348   58.349   $paramod$141d309a92fa291601d738acf59a2f9370fc5dd3\NonBlockingPipe
+     6340  751.249   $paramod$154a4592ac60a930fe5911288ad28cd0aa58b92e\ShiftRegister
+    13367 1.24E+03   $paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+        2    0.335   $paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe
+      907  107.163   $paramod$3c675bddc61dca74ac67bacbf1bfbd900a0de37f\ShiftRegister
+       64   10.731   $paramod$3f8914d09ec8fdecff3be6f75c41079f3501db83\NonBlockingPipe
+     5794  686.018   $paramod$560249630434103344896571a04b158116f59e33\ShiftRegister
+       98   16.432   $paramod$647dbd16d85ea8fe2c20975b15b58882051be482\NonBlockingPipe
+        8    1.341   $paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe
+     5906  702.814   $paramod$6c9c4f58679ffde598f767979c9110be53493512\ShiftRegister
+        4    0.671   $paramod$6d20e7eed42cc3056bb358d1a759d20dc65d95b8\NonBlockingPipe
+      404   67.739   $paramod$6d9ae39a212d391d87797ea8cf1c5c297f5d2129\NonBlockingPipe
+       77    8.763   $paramod$9578e17fe9d58c2450f0bba2251a7ef57d643b53\ShiftRegister
+      188   31.522   $paramod$9b620dec4291ec24c71fd383c1e06357a06faa81\NonBlockingPipe
+        4    0.671   $paramod$9dacb3b1cb4be3abfab439f015ecdcea48128b9a\NonBlockingPipe
+      372   62.373   $paramod$9e7fff80206fed9fe4a8036d36cd3027174a877b\NonBlockingPipe
+       20    3.353   $paramod$bce1e598c743a0ada36c08075e407b9f4a9a22d3\NonBlockingPipe
+       88   14.755   $paramod$df3d77b5434dd0a91c71bbc9af0fa6bf44fd6811\NonBlockingPipe
+     2073  245.717   $paramod$f82136b550a748751bd6718195595b59f3820b93\ShiftRegister
+     1524  180.646   $paramod$fe8904d871100620404135ec55e54d4b4f63e78e\ShiftRegister
+      133   15.484   $paramod\FIFO1\width=32'00000000000000000000000000100000\guarded=1'1
+      130   16.534   $paramod\FIFO2\width=32'00000000000000000000000000001111\guarded=1'1
+     1192  127.123   mkTaskPrioQueue
+     2583  278.143 mkTokenSender
+        6    1.006   $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+     1106  131.424   $paramod$2fa116b6194db337d367312c5c20ceb5171118a4\ShiftRegister
+        2    0.335   $paramod$3b8af486d0977338399ef5a5df91b331855021c3\NonBlockingPipe
+       56     9.39   $paramod$55ce7c39dc33da805a2d2c059829651fa988a3b1\NonBlockingPipe
+        8    1.341   $paramod$68cf850e08ea828422a26ee64b545247204e2773\NonBlockingPipe
+     6536  614.095   $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+     2469  294.531   $paramod$88f98374eba004e3b2b01f5a8bc0f8826070994f\ShiftRegister
+    44594 4.15E+03   $paramod$a46ef2e2bf8d3e27949791434e283d2a82b81128\XRegFile
+     2147  253.867   $paramod$d08da2fc0c8fb87d65be25569039e90858b0eddf\ShiftRegister
+     1461  172.452   $paramod$d6b5f828ff29a7296b45e47ae43208df488f59ed\ShiftRegister
+      137   15.951   $paramod\FIFO1\width=32'00000000000000000000000000100001\guarded=1'1
+      349   40.678   $paramod\FIFO1\width=32'00000000000000000000000001010110\guarded=1'1
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+   477063        - wires
+   496862        - wire bits
+    14384        - public wires
+    34183        - public wire bits
+     1880        - ports
+    21679        - port bits
+        -        - memories
+        -        - memory bits
+        -        - processes
+   477688 4.75E+04 cells
+    20291 1.78E+03   A2O1A1Ixp33_ASAP7_75t_R
+     7118  934.024   A2O1A1O1Ixp25_ASAP7_75t_R
+     1237  108.213   AND2x2_ASAP7_75t_R
+      730    63.86   AND3x1_ASAP7_75t_R
+      295   30.108   AND4x1_ASAP7_75t_R
+        4    0.467   AND4x2_ASAP7_75t_R
+       39    4.549   AND5x1_ASAP7_75t_R
+     5612  490.938   AO21x1_ASAP7_75t_R
+      116   16.913   AO221x1_ASAP7_75t_R
+        6     1.05   AO222x2_ASAP7_75t_R
+      260   34.117   AO22x1_ASAP7_75t_R
+       41    9.564   AO31x2_ASAP7_75t_R
+      284   33.126   AO32x1_ASAP7_75t_R
+        1    0.146   AO33x2_ASAP7_75t_R
+     4001  350.007   AOI211xp5_ASAP7_75t_R
+    43384 3.16E+03   AOI21xp33_ASAP7_75t_R
+      108    7.873   AOI21xp5_ASAP7_75t_R
+        4    0.816   AOI221x1_ASAP7_75t_R
+     1630  166.358   AOI221xp5_ASAP7_75t_R
+       70   10.206   AOI222xp33_ASAP7_75t_R
+     1547  135.332   AOI22xp33_ASAP7_75t_R
+       16      1.4   AOI22xp5_ASAP7_75t_R
+      877   89.507   AOI311xp33_ASAP7_75t_R
+     6074  531.354   AOI31xp33_ASAP7_75t_R
+      879  102.527   AOI321xp33_ASAP7_75t_R
+      321   32.761   AOI32xp33_ASAP7_75t_R
+       11    1.283   AOI33xp33_ASAP7_75t_R
+        4    0.292   BUFx2_ASAP7_75t_R
+    57163 1.67E+04   DFFHQNx1_ASAP7_75t_R
+    16537  964.438   HB1xp67_ASAP7_75t_R
+      358   15.659   INVx1_ASAP7_75t_R
+        8      0.7   INVx4_ASAP7_75t_R
+        4    0.583   INVx8_ASAP7_75t_R
+    30883 1.35E+03   INVxp33_ASAP7_75t_R
+     4371  191.188   INVxp67_ASAP7_75t_R
+     2503  255.456   MAJIxp5_ASAP7_75t_R
+      680    89.23   MAJx2_ASAP7_75t_R
+    75930 4.43E+03   NAND2xp33_ASAP7_75t_R
+      215   12.539   NAND2xp5_ASAP7_75t_R
+        4    0.642   NAND3x1_ASAP7_75t_R
+     6496  473.558   NAND3xp33_ASAP7_75t_R
+      629   55.025   NAND4xp25_ASAP7_75t_R
+      135   13.778   NAND5xp2_ASAP7_75t_R
+       88    7.698   NOR2x1_ASAP7_75t_R
+        8    0.933   NOR2x1p5_ASAP7_75t_R
+    31623 1.84E+03   NOR2xp33_ASAP7_75t_R
+       16      1.4   NOR2xp67_ASAP7_75t_R
+        8    1.283   NOR3x1_ASAP7_75t_R
+     2073  151.122   NOR3xp33_ASAP7_75t_R
+     1993  174.348   NOR4xp25_ASAP7_75t_R
+        4    0.816   NOR4xp75_ASAP7_75t_R
+      233    23.78   NOR5xp2_ASAP7_75t_R
+    12586  1.1E+03   O2A1O1Ixp33_ASAP7_75t_R
+       16    1.866   O2A1O1Ixp5_ASAP7_75t_R
+      440   51.322   OA211x2_ASAP7_75t_R
+     1895  193.404   OA21x2_ASAP7_75t_R
+        4    0.933   OA221x2_ASAP7_75t_R
+      106   18.546   OA222x2_ASAP7_75t_R
+      389   56.716   OA22x2_ASAP7_75t_R
+       18    3.937   OA31x2_ASAP7_75t_R
+        2    0.292   OA33x2_ASAP7_75t_R
+    31912 2.79E+03   OAI211xp5_ASAP7_75t_R
+        4    0.467   OAI21x1_ASAP7_75t_R
+    75270 5.49E+03   OAI21xp33_ASAP7_75t_R
+       68    4.957   OAI21xp5_ASAP7_75t_R
+     2301   234.84   OAI221xp5_ASAP7_75t_R
+      143   20.849   OAI222xp33_ASAP7_75t_R
+     9427  824.674   OAI22xp33_ASAP7_75t_R
+       28    2.449   OAI22xp5_ASAP7_75t_R
+      991  101.141   OAI311xp33_ASAP7_75t_R
+     1131    98.94   OAI31xp33_ASAP7_75t_R
+        8    1.516   OAI31xp67_ASAP7_75t_R
+      199   23.211   OAI321xp33_ASAP7_75t_R
+      810   82.669   OAI32xp33_ASAP7_75t_R
+        1    0.117   OAI33xp33_ASAP7_75t_R
+      969   84.768   OR2x2_ASAP7_75t_R
+      932   81.531   OR3x1_ASAP7_75t_R
+      605   61.746   OR4x1_ASAP7_75t_R
+       43    5.016   OR5x1_ASAP7_75t_R
+       12    1.925   XNOR2x2_ASAP7_75t_R
+     6676  876.025   XNOR2xp5_ASAP7_75t_R
+        8      1.4   XOR2x1_ASAP7_75t_R
+       12    1.925   XOR2x2_ASAP7_75t_R
+     3735  490.107   XOR2xp5_ASAP7_75t_R
+        1        -   XRAM1
+       16        -   XRAM2
+        8        -   XRAM2BE
+       31 4.71E+04 submodules
+        1 2.49E+03   $paramod$1b2d124811346015b5c12bd0d7a87827812de311\XRegFile
+        1    3.018   $paramod$2c0a8fdfdca24569199912017e44a4fef7a9b110\NonBlockingPipe
+        4  100.602   $paramod$3e0643ad531f86ea8b9b9f45951fd7e6669d0f19\NonBlockingPipe
+        1   16.096   $paramod$3e69267650d679a45fab9a919e46cb57f35595be\NonBlockingPipe
+        1 1.84E+03   $paramod$7d98f5774a1d76fcde35b74ffcefbd62ec45ca54\XRegFile
+        2    6.036   $paramod$88d1ce23e60dd58dd06728b208f8bccbe3edd543\NonBlockingPipe
+        1    43.93   $paramod$a9d7911b9f733d79ccc0ba4c38e9191602346b21\CreditFIFO
+       12   72.433   $paramod$c7db5ce1f6b9e59a05ece657b25de212fe19194d\NonBlockingPipe
+        1   50.476   $paramod\FIFO1\width=32'00000000000000000000000001101011\guarded=1'1
+        4 2.77E+04   mkCoreBsv
+        1     5660   mkL2Cache
+        1 5.65E+03   mkTaskUnit
+        1  5967.39   mkTokenSender
+
+   Area for cell type \XRAM2BE is unknown!
+   Area for cell type \XRAM2 is unknown!
+   Area for cell type \XRAM1 is unknown!
+
+   Chip area for top module '\mkTile': 47527.913160
+     of which used for sequential elements: 16668.730800 (35.07%)
+
