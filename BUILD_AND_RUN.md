@@ -170,7 +170,7 @@ python3 $D/harness/mklanes.py $W/w.bin $W/lanes 15
 MI=$(for i in 0 1 2 3 4 5 6 7; do printf "dram__mem%d=$W/lanes/lane%d.hex," $i $i; done | sed 's/,$//')
 XCYCLE=1 FOLIMIT=24 FOGROUP=8 PARTIAL_WIDE=1 MEMRT=1 \
 python3 $D/flow/vl2lotus_part.py $W/xml/Vtop.xml top benchmarks/<name>/<name> \
-        --cost=regs --max-args=14 --groups=6000 --reset=8 --mem-init="$MI"
+        --cost=regs --max-args=14 --reset=8 --mem-init="$MI"
 cp $D/flow/wide.h benchmarks/<name>/
 
 # 6. equivalence check vs Verilator -- REQUIRED after any emitter change
@@ -186,17 +186,21 @@ python3 $D/validate/mk_tb.py $W/xml/Vtop.xml top benchmarks/<name>/<name> $W/tb.
 |---|---|
 | `MEMRT=1` | emit a **runtime hex load** instead of baked-in memory literals. Required for large DUT memories -- without it the generated C++ is unmanageable. Compiles an **absolute** path into the binary. |
 | `XCYCLE=1` | buffer cross-cycle register fan-out. Needed when a register is read by more tasks than the 63-recipe hardware cap. |
+| `LEVELPACK=0` | use the greedy packer that produced the paper's emits. The default packer is level-aware: it never packs logic that would delay a task, and joins independent logic only within one RTL instance. |
 | `FOLIMIT`, `FOGROUP` | fan-out buffer tree width / grouping |
-| `--max-args=14` | effective cap; the hardware field is 15 (RV32 arg registers) |
+| `UNITSTATS=1` | print what the packer starts from: sizes of the fanout-free cones, how many had to be split for the budget, and readers per value. The output does not change; `UNITSTATS_EXIT=1` stops after printing |
+| `--max-args=14` | effective cap for splitting expressions, and for whole tasks with `LEVELPACK=0`; the hardware field is 15 (RV32 arg registers), which is what the default packer fills tasks to |
 | `--cost=regs` | packing cost metric |
-| `--groups=N` | placement hint count for PaToH |
+| `--fold-const=0` | do not bake constants into the code. The default bakes them in (with `LEVELPACK=0` it does not, like the paper's emits), so a constant takes no argument register and is never sent between tasks |
 
 ### Two hard limits to design against
 
 - **15 arguments per task** (effective 14). `split_wide_exprs` breaks
   expressions that would exceed it.
 - **63 out-edges per task** -- a 6-bit hardware field. `add_fanout_buffers`
-  inserts buffer trees. A net read by hundreds of distinct tasks that escapes
+  inserts buffer trees, and the packer never forms a task whose outputs
+  together would exceed the limit (`recipes/task` in the emit summary). A net read
+  by hundreds of distinct tasks that escapes
   buffering will fail to map; this is what blocked the `radiance` design, where
   one `Reg<uint8_t>` was read by 720 task calls and produced 776 recipes.
 

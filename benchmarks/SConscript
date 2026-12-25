@@ -342,6 +342,30 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
     initHostInit = os.path.join(benchDir, f"{benchName}.host_init")
     coarsenedTasks = os.path.join(benchDir, f"coarsenedTasks.h")
     baselineMakefile = os.path.join(benchDir, f"Makefile")
+    # Compile command of the lotus C++; lotus_exec weighs tasks with it too
+    #     Warnings
+    flags = "-Wall -Wextra -Wfloat-conversion -Wno-attributes -Werror"
+    flags += " -Wno-unused-parameter -Wno-unused-variable "
+    # NOTE(claude): generated task bodies trip these; they are style
+    # warnings on machine-written code, not defects.
+    flags += " -Wno-bool-operation -Wno-unused-but-set-variable"
+    flags += " -Wno-bitwise-instead-of-logical"
+    flags += " -Wno-tautological-constant-out-of-range-compare -Wno-tautological-negation-compare -Wno-tautological-compare "
+    #     Features
+    flags += " -faligned-new -fno-stack-protector -fno-PIE -static "
+    flags += " -ftrivial-auto-var-init=zero "
+    flags += " -gdwarf-4 -g1 "
+    flags += " -std=c++20 -O3 "
+    flags += f" {defines} "
+    #     Include
+    flags += " -Ilotus/core/runtime/include "
+    #     Arch
+    flags += " -march=rv32ima -mabi=ilp32 -mtune=rocket "
+
+    #     clang
+    cxx = f"{env['LOTUS_LLVM']}/bin/clang --target=riscv32 --gcc-toolchain={env['RISCV_TOOLCHAIN']} --sysroot={env['RISCV_TOOLCHAIN']}/riscv32-unknown-elf -Wno-multilib-not-found"
+    #     gcc (NOTE: Useful only for testing, will not work with tasks of > 7 args due to calling convention; use LOTUS_LLVM!)
+    #cxx = f"{env['RISCV_TOOLCHAIN']}/bin/riscv32-unknown-elf-g++"
     lotus_exec_args = []
     lotus_exec_args.append(f"--benchName {benchName}")
     lotus_exec_args.append(f"--application {application}")
@@ -364,6 +388,8 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
         lotus_exec_args.append(f"--enableCoarsening")
     lotus_exec_args.append(f"--backend {'cpu' if isBaseline else 'lotus'}")
     lotus_exec_args.append(f'--defines="{defines}" ')
+    if not isBaseline:
+        lotus_exec_args.append(f"--taskCxx '{cxx} {flags}'")
     lotus_exec_args = " ".join(lotus_exec_args)
     lotus_exec = "benchmarks/lib/lotus_exec.py"
     lotus_exec_src = topFile(lotus_exec)
@@ -376,29 +402,6 @@ def BuildLotusBenchmark(env, application, benchName, genCpps, tasksIncludes, oth
     if not isBaseline:
         ####################################################
         # Compile lotus C++
-        #     Warnings
-        flags = "-Wall -Wextra -Wfloat-conversion -Wno-attributes -Werror"
-        flags += " -Wno-unused-parameter -Wno-unused-variable "
-        # NOTE(claude): generated task bodies trip these; they are style
-        # warnings on machine-written code, not defects.
-        flags += " -Wno-bool-operation -Wno-unused-but-set-variable"
-        flags += " -Wno-bitwise-instead-of-logical"
-        flags += " -Wno-tautological-constant-out-of-range-compare -Wno-tautological-negation-compare -Wno-tautological-compare "
-        #     Features
-        flags += " -faligned-new -fno-stack-protector -fno-PIE -static "
-        flags += " -ftrivial-auto-var-init=zero "
-        flags += " -gdwarf-4 -g1 "
-        flags += " -std=c++20 -O3 "
-        flags += f" {defines} "
-        #     Include
-        flags += " -Ilotus/core/runtime/include "
-        #     Arch
-        flags += " -march=rv32ima -mabi=ilp32 -mtune=rocket "
-
-        #     clang
-        cxx = f"{env['LOTUS_LLVM']}/bin/clang --target=riscv32 --gcc-toolchain={env['RISCV_TOOLCHAIN']} --sysroot={env['RISCV_TOOLCHAIN']}/riscv32-unknown-elf -Wno-multilib-not-found"
-        #     gcc (NOTE: Useful only for testing, will not work with tasks of > 7 args due to calling convention; use LOTUS_LLVM!)
-        #cxx = f"{env['RISCV_TOOLCHAIN']}/bin/riscv32-unknown-elf-g++"
         def get_file_name(src):
             dest = os.path.basename(src)
             dest = dest.split(".")[0]
@@ -819,6 +822,21 @@ BuildLotusBenchmark(env, "rkt8_256", "rkt8_256",
         " ",
         [])
 
+# The two smallest designs without coarsening (about one operation per task): what packing buys
+BuildLotusBenchmark(env, "rkt1_nc1", "rkt1_nc1",
+        ["benchmarks/rkt1_nc1/genrkt1_nc1.cpp"],
+        ["benchmarks/rkt1_nc1/rkt1_nc1.h"],
+        ["benchmarks/rkt1_nc1/wide.h"],
+        " ",
+        [])
+
+BuildLotusBenchmark(env, "rkt8_nc1", "rkt8_nc1",
+        ["benchmarks/rkt8_nc1/genrkt8_nc1.cpp"],
+        ["benchmarks/rkt8_nc1/rkt8_nc1.h"],
+        ["benchmarks/rkt8_nc1/wide.h"],
+        " ",
+        [])
+
 BuildLotusBenchmark(env, "rkt16_256", "rkt16_256",
         ["benchmarks/rkt16_256/genrkt16_256.cpp"],
         ["benchmarks/rkt16_256/rkt16_256.h"],
@@ -874,3 +892,14 @@ BuildLotusBenchmark(env, "mb1_256", "mb1_256",
         ["benchmarks/mb1_256/wide.h"],
         " ",
         [])
+
+# The paper designs packed with the level-aware packer (the vl2lotus_part.py default);
+# the entries above are the greedy baseline (LEVELPACK=0).
+for _p in ["rkt256_lvl", "rkt8_256_lvl", "rkt16_256_lvl", "rkt24_256_lvl", "rkt32_256_lvl",
+           "lb1_256_lvl", "mb1_256_lvl", "gm64_ms_lvl"]:
+    BuildLotusBenchmark(env, _p, _p,
+            [f"benchmarks/{_p}/gen{_p}.cpp"],
+            [f"benchmarks/{_p}/{_p}.h"],
+            [f"benchmarks/{_p}/wide.h"],
+            " ",
+            [])

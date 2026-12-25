@@ -20,12 +20,12 @@ Verilog RTL
   ├─ bitslice.py                    >64-bit values -> 32-bit words
   └─ vl2lotus_part.py
        ├─ copy_propagate / prune_dead
+       ├─ constfold.py              bake constants into the expressions that read them
        ├─ ternary_regs              guarded flop chains -> nested ternary
        ├─ split_wide_exprs          break expressions over the 15-register cap
        ├─ add_reset                 drive reset (Lotus has no testbench notion)
        ├─ partition()               THE PACKER: netlist -> tasks
        ├─ add_fanout_buffers        satisfy RECIPES_PER_TASK = 63
-       ├─ part_groups               placement hints for PaToH
        └─ emit -> <b>.h, gen<b>.cpp, <b>_sim.h
 ```
 
@@ -39,9 +39,10 @@ Verilog RTL
 | `flow/a2s_splice.py` | splice async2sync modules back into the original RTL |
 | `flow/flatten.py` | hierarchy flattening, TLMonitor pruning |
 | `flow/bitslice.py` | wide-value slicing (carry chains, shift muxes) |
-| `flow/vl2lotus_part.py` | packer, fan-out buffers, part groups, emitter |
+| `flow/vl2lotus_part.py` | packer, fan-out buffers, emitter |
+| `flow/constfold.py` | constant propagation over the emitted C++ expressions |
 | `flow/vl2lotus2.py` | module-granularity emitter (validation reference) |
-| `flow/wide.h` | `W<N>` runtime helpers, RV32-safe |
+| `flow/wide.h` | `W<N>` runtime helpers, RV32-safe; LEVELPACK emits define `WIDE_INLINE` to force them inline |
 | `validate/mk_tb.py` | builds a Verilator-vs-generated equivalence testbench |
 | `validate/validate_part.sh` | runs it for a partitioned design |
 | `validate/stubs.v` | EICG_wrapper / SimDTM / plusarg_reader stubs |
@@ -78,10 +79,10 @@ python3 $D/harness/mklanes.py $W/towers.bin $W/lanes 15
 
 # 5. emit the Lotus task program
 MI=$(for i in 0 1 2 3 4 5 6 7; do printf "dram__mem%d=$W/lanes/lane%d.hex," $i $i; done | sed 's/,$//')
-XCYCLE=1 FOLIMIT=24 FOGROUP=8 PARTIAL_WIDE=1 \
+LEVELPACK=0 XCYCLE=1 FOLIMIT=24 FOGROUP=8 PARTIAL_WIDE=1 \
 python3 $D/flow/vl2lotus_part.py $W/xml/Vboom_mem_top.xml boom_mem_top \
         /home/ubuntu/lotus/benchmarks/boom/boom \
-        --cost=regs --max-args=14 --groups=6000 --reset=8 --mem-init="$MI"
+        --cost=regs --max-args=14 --reset=8 --mem-init="$MI"
 cp $D/flow/wide.h /home/ubuntu/lotus/benchmarks/boom/
 
 # 6. equivalence check against Verilator (REQUIRED after any emitter change)
@@ -196,6 +197,11 @@ Notable:
   reproducible run to run).
 - `init_val` padding for trailing struct alignment; divide-by-zero guard in
   `print_stats`.
+- tasks are weighed for placement with the compile command of the final program
+  (`--taskCxx`, passed by `benchmarks/SConscript`), not with g++.  This changes
+  the placement of every benchmark, the `LEVELPACK=0` baseline included.  A weight
+  is still an estimate: tasks are weighed on their own, reading inputs from memory,
+  while the program inlines each into a wrapper that has them in registers.
 - diagnostics for the allocator and recipe limits (safe to drop).
 
 `SConstruct` — `--avgArgsPerTask` override, reflected in the build dir name so

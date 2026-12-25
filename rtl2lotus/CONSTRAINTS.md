@@ -70,7 +70,7 @@ constraint comes from one of those three steps.
 
 Arguments are **not** passed on a stack -- the task unit writes them into the
 core's registers at dispatch, so there is nowhere to spill.  This is why stock
-gcc cannot be used at all; from `benchmarks/SConscript:400`:
+gcc cannot be used at all; from `benchmarks/SConscript:367`:
 
 > gcc ... will not work with tasks of > 7 args due to calling convention; use LOTUS_LLVM!
 
@@ -114,7 +114,7 @@ Three escape hatches exist, each with a cost:
 | | |
 |---|---|
 | source | `"maxOutEdgesPerTask": 63`; `NumOutEdges = Bit#(TLog#(MaxOutEdgesPerTask+1))` = **6 bits** |
-| enforced by | `add_fanout_buffers()` |
+| enforced by | `add_fanout_buffers()` per net; the packer's recipe bound per task |
 | when | during emit |
 | failure | the task cannot address all its consumers |
 
@@ -128,6 +128,17 @@ be read by thousands of nets.  One rocket flop had **1,032** consumers.
 **Fixed by** a *tree* of copy tasks, each feeding at most `FOGROUP` children.
 This is the one constraint with a guaranteed fix: you can always add another
 level.  The only cost is depth, `log_group(readers)`.
+
+The limit is per task, not per net: 14 outputs with 8 readers each need 112
+out-edges although no net is large.  The default packer never
+forms a task whose recipes could exceed 62, whatever joins other tasks later.
+Only a single value can still be over on its own (a widely read flop without
+`XCYCLE=1`, or a very wide value); the emitter then stops with an error.
+
+Edges coming **in** have the same limit (`MaxInEdges = 63`, `lotus/taskUnit/Include.bsv`),
+and `lotus_exec` does not check it: past it the counter wraps and the task fires early.
+A task gets one per argument register that another task writes, plus one back from
+every task that reads it.  The packer and the final check bound both directions.
 
 It does require `XCYCLE=1`.  A flop is written as `X_Dd` and read as `X_Qq`, so
 without that the cross-cycle edge is invisible to the buffer pass and a widely
@@ -153,7 +164,7 @@ core could have shared.
 
 A memory array lives in one tile's local memory, so every task touching it must
 run on that tile's cores.  `lotus_exec` encodes this as a union-find over the
-task graph *before* any tile is chosen (lotus_exec.py:4723):
+task graph *before* any tile is chosen (lotus_exec.py:4732):
 
 ```python
 # 2. Based memory communication must be mapped in the same tile
@@ -171,7 +182,7 @@ for pv in physical_vars:
 The partitioner receives a graph in which these blobs are already fused.  It
 chooses *which* tile a blob goes to; splitting it is not representable.
 
-A post-mapping assertion confirms it held (lotus_exec.py:5122):
+A post-mapping assertion confirms it held (lotus_exec.py:5131):
 
 ```python
 assert w.mappedTo == r.mappedTo, "Mem communication has to be same tile"

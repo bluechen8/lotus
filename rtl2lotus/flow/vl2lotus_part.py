@@ -13,26 +13,37 @@ already produced, every cross-task edge points forward -- the task graph is a
 DAG by construction, not by luck.  Registers are Reg edges (cycleDelta 1) and
 are what carry state across a cycle.
 """
-import sys, os, re, collections
+import sys, os, re, collections, functools, itertools, types
 # NOTE(claude): radiance-gemmini nests expressions far deeper than the BOOM
 # designs; the default 1000-frame limit overflows while building them.
 sys.setrecursionlimit(200000)
 import flatten as FL
 import bitslice
+import constfold
 QS, DS = FL.QS, FL.DS
 PARTIAL_WIDE = os.environ.get('PARTIAL_WIDE', '0') == '1'
-# Prototype frontend passes (default OFF; the shipped emits use neither):
-#   LEVELPACK=1  level-aware packing: never pack logic that would delay a task
-#   GENTREE=1    rebuild linear priority-mux / associative chains as trees
-LEVELPACK = os.environ.get('LEVELPACK') == '1'
-GENTREE = os.environ.get('GENTREE', '0') not in ('', '0')   # 1|all, mux, assoc
+# Task packer: level-aware packing (_level_pack) by default.
+#   LEVELPACK=0  the greedy accumulator that produced the paper's emits
+LEVELPACK = os.environ.get('LEVELPACK', '1') != '0'
+FOGROUP = max(2, int(os.environ.get('FOGROUP', '6')))      # children per fan-out buffer
+FOLIMIT = int(os.environ.get('FOLIMIT', '58'))              # buffers one task feeds directly
+XCYCLE = os.environ.get('XCYCLE', '0') == '1'               # buffer register reads too
+
+# Hardware limits of a Lotus task, as lotus_exec.py enforces them.
+TASK_REGS = 15        # argument registers
+TASK_RECIPES = 62     # recipe_generation asserts len(recipes) < RECIPES_PER_TASK (63), and
+                      # TaskUnit has room for 63 incoming edges (MaxInEdges)
 
 V = FL.V
 ctype, is_wide, nwords, native, rmw = V.ctype, V.is_wide, V.nwords, V.native, V.rmw
 
 
-def _level_pack(units, cost, weight, max_args, max_stmts, outname, depsof, K=8, recipes=None,
-                rec_budget=None, pweight=None, reg_budget=None, memset=None):
+def _welds(a, b):
+    """would one task holding pointer groups `a` and `b` weld two of them?"""
+    return not (a <= b or b <= a)
+
+
+def _level_pack(units, cost, max_stmts, outname, module, regs, recipes, memset):
     """Pack units into tasks WITHOUT false dependences.
 
     The greedy accumulator packs consecutive units in DFS order, so a task often
@@ -43,81 +54,70 @@ def _level_pack(units, cost, weight, max_args, max_stmts, outname, depsof, K=8, 
 
       chain  the unit reads a value the bin produces, and its OTHER inputs are
              ready no later than the bin's (the chain then runs inside one task)
-      peer   the unit's inputs are ready at exactly the bin's level
+      peer   the unit's inputs are ready at exactly the bin's level, and a unit
+             of the same RTL instance opened the bin.  Logic of one instance
+             shares its readers and writers, so this keeps traffic local; peers
+             from unrelated modules scatter a task's edges over the chip.
+             A unit whose instance is unknown (module() is None) has no peers.
 
     Otherwise it opens a new bin at level ready+1.  A unit never raises a bin's
     `ready`, so levels are fixed when a bin opens and every edge between bins
     goes from a lower to a strictly higher level: the result is acyclic and
     sorting by level gives a topological task order.  Unit level = task hops,
     so the task-graph depth equals the longest chain of true dependences between
-    tasks (modulo the undersized-task folding, which LEVELPACK restricts to
-    same-level neighbours).
+    tasks.
     """
-    avail, binof = {}, {}
-    bins = []          # [kind, nodes, prodset, sub, ready, level, joinable]
-    peers = collections.defaultdict(list)       # (kind, ready) -> bin indices
-    for unit in units:
-        usub = {}
-        if isinstance(unit, tuple):
-            unit, usub = unit
-        kind = 'n' if unit[0][0] == 'net' else 's'
+    def fits(nl, pr, cap):
+        """registers of a task holding `nl`, or None if over `cap` or TASK_RECIPES"""
+        ins, outs = cost(nl, pr)
+        w = regs(ins, outs)
+        return w if w <= cap and recipes(nl, pr, ins, binof) <= TASK_RECIPES else None
+    bins, binof = [], {}                        # binof: value -> index of its bin
+    peers = collections.defaultdict(list)       # (isnet, ready, module) -> bin indices
+    todo = collections.deque(units)
+    while todo:
+        unit = todo.popleft()
+        unit, usub = unit if isinstance(unit, tuple) else (unit, {})
+        isnet = unit[0][0] == 'net'
         uprod = {outname(nd) for nd in unit}
-        ext = set()
-        for nd in unit: ext |= depsof(nd)
-        ext -= uprod
-        lv = {d: avail[d] for d in ext if d in avail}
-        ready = max(lv.values(), default=0)
+        umem = memset(unit)
+        feeders = {binof[d] for d in cost(unit, uprod)[0] if d in binof}
+        ready = max((bins[f].ready + 1 for f in feeders), default=0)
+        mod = module(outname(unit[-1]))
+        peer = peers[(isnet, ready, mod)] if mod is not None else []
         cands = []
-        if not usub:
-            for b in {binof[d] for d in lv if d in binof}:
-                B = bins[b]
-                if not B[6] or B[0] != kind: continue
-                other = max((l for d, l in lv.items() if binof.get(d) != b), default=0)
-                if other <= B[4]: cands.append((0, b))
-            for b in peers.get((kind, ready), [])[-K:]:
-                if bins[b][6]: cands.append((1, b))
+        if not usub:                # a unit with a private rename (ABSORB) stays alone
+            cands = [(0, b) for b in sorted(feeders)
+                     if not bins[b].sub and bins[b].isnet == isnet
+                     and all(bins[f].ready < bins[b].ready for f in feeders if f != b)]
+            cands += [(1, b) for b in peer[-8:]]         # the 8 newest
         best = None
         for pri, b in cands:
+            if best is not None and pri > best[0][0]: break      # a chain beats any peer
             B = bins[b]
-            if len(B[1]) + len(unit) > max_stmts: continue
-            ins, outs = cost(B[1] + list(unit), B[2] | uprod)
-            if pweight is not None:
-                # registers as Lotus will allocate them (narrow values from the
-                # same producer share a 32-bit register), against the hardware 15
-                w = pweight(ins, outs, binof)
-                if w > reg_budget: continue
-            else:
-                w = weight(ins, outs)
-                if w > max_args: continue
-            # Lotus caps how many consumer tasks one task feeds (RECIPES_PER_TASK).
-            # Fuller tasks have more outputs, so bound the estimated fan-out too.
-            if recipes is not None and recipes(B[1] + list(unit), B[2] | uprod, ins, binof) > rec_budget:
-                continue
             # No new memory welds: lotus_exec puts a memory's (or pointer-passed
             # wide value's) writer and ALL its readers on one tile, so a task that
             # touches two of them welds both groups onto the same tile.  gemmini-64
             # showed it: peer joins grew the largest welded group from 2,941 to
             # 5,355 pointer values and the single hot tile slowed every cycle.
-            if memset is not None:
-                um = memset(unit); bm = B[7]
-                if um and bm and not (um <= bm or bm <= um):
-                    continue
-            if best is None or (pri, w) < best[0]: best = ((pri, w), b)
+            if len(B.nodes) + len(unit) > max_stmts or _welds(umem, B.mems): continue
+            w = fits({*B.nodes, *unit}, B.prod | uprod,
+                     TASK_REGS if best is None else best[0][1] - 1)
+            if w is not None: best = ((pri, w), b)
         if best is not None:
             b = best[1]; B = bins[b]
-            B[1] = B[1] + list(unit); B[2] |= uprod
-            if memset is not None: B[7] = B[7] | memset(unit)
+            B.nodes = B.nodes + unit; B.prod |= uprod; B.mems |= umem
+        elif len(unit) > 1 and not usub and fits(set(unit), uprod, TASK_REGS) is None:
+            k = len(unit) // 2                  # over a limit on its own: place it in halves
+            todo.extendleft([unit[k:], unit[:k]])
+            continue
         else:
             b = len(bins)
-            # a unit with a private rename (ABSORB) must stay alone
-            bins.append([kind, list(unit), set(uprod), dict(usub), ready, ready + 1, not usub,
-                         set(memset(unit)) if memset is not None else set()])
-            if not usub: peers[(kind, ready)].append(b)
-        for p in uprod:
-            avail[p] = bins[b][5]; binof[p] = b
-    order = sorted(range(len(bins)), key=lambda b: (bins[b][5], b))
-    nlev = {nd: bins[b][5] for b in range(len(bins)) for nd in bins[b][1]}
-    return [(bins[b][1], bins[b][3]) for b in order], nlev
+            bins.append(types.SimpleNamespace(isnet=isnet, nodes=unit, prod=uprod, sub=usub,
+                                              mems=umem, ready=ready))
+            if not usub: peer.append(b)
+        for p in uprod: binof[p] = b
+    return [(B.nodes, B.sub) for B in sorted(bins, key=lambda B: B.ready)]
 
 
 def regcost(F, n):
@@ -157,7 +157,8 @@ def partition(F, max_args, max_stmts, cost_model='args'):
     # them into one blob needing 15,442 argument words against a tile's 8,192.
     # Splitting by memory breaks the weld: the pieces communicate by ordinary
     # dataflow edges, which may cross tiles freely.  Costs more tasks and turns
-    # task-local values back into arguments, so it is opt-in.
+    # task-local values back into arguments, so it is opt-in.  It steers the greedy
+    # packer (LEVELPACK=0); the level-aware one keeps groups apart with _welds().
     ONEMEM = os.environ.get('ONEMEM') == '1'
     _memcache = {}
 
@@ -462,7 +463,7 @@ def partition(F, max_args, max_stmts, cost_model='args'):
     cur_n, prod_n, sub_n = [], set(), {}      # combinational accumulator
     cur_s, prod_s, sub_s = [], set(), {}      # register/memory accumulator
     mems_n, mems_s = set(), set()
-    # LEVELPACK=1 replaces the greedy accumulator below with _level_pack(): a
+    # LEVELPACK replaces the greedy accumulator below with _level_pack(): a
     # unit only joins a task when that cannot delay anything in it (see there).
     for unit in ([] if LEVELPACK else units):
         usub = {}
@@ -512,133 +513,6 @@ def partition(F, max_args, max_stmts, cost_model='args'):
         else:     cur_s, prod_s, sub_s, mems_s = cur, curprod, cursub, curmems
     if cur_n: packed.append((cur_n, sub_n))
     if cur_s: packed.append((cur_s, sub_s))
-    _nlev = {}
-    if LEVELPACK:
-        # Estimated recipes of a task: per output, its readers outside the task,
-        # capped at FOGROUP (a net with more readers gets a fan-out buffer tree,
-        # which bounds its share).  A register write also feeds the readers of its
-        # _Qq value.  Counting reader NODES, not tasks, over-estimates: safe side.
-        _lp_grp = max(2, int(os.environ.get('FOGROUP', '6')))
-        _lp_budget = int(os.environ.get('LP_RECIPES', '56'))
-        def _lp_recipes(nl, pr, ins=(), binof=None):
-            # Lotus gives a task one recipe per out-edge: data edges to its
-            # consumers AND the order edges lotus_exec adds back to every task
-            # it reads from (add_order_edges rule 5) plus one to itself.
-            nls, tot = set(nl), 0
-            for p in pr:
-                cs = set(consumers.get(p, ()))
-                if p.endswith(DS): cs |= set(consumers.get(p[:-len(DS)] + QS, ()))
-                k = sum(1 for c in cs if c not in nls)
-                if k: tot += min(k, _lp_grp)
-            prods, unknown = set(), 0
-            for n in ins:
-                b = n[:-len(QS)] if n.endswith(QS) else None
-                if b is None and n not in prod: continue           # undriven port / constant
-                q = (binof or {}).get(n) if b is None else (binof or {}).get(b + DS)
-                if q is None: unknown += 1
-                else: prods.add(q)
-            return tot + len(prods) + unknown + 1
-        # LP_PACKREGS=1: budget registers the way lotus_exec allocates them
-        # (DoAlloc.try_packing_one): two values share a 32-bit register only if
-        # they have the SAME producer task and fit in 4 bytes together.  All of a
-        # task's outputs share its producer.  Values that will be re-routed
-        # through fan-out buffers (> FOGROUP readers) get a new producer later,
-        # so they are counted unpacked; memories and wide values are pointers.
-        _lp_pack = os.environ.get('LP_PACKREGS') == '1'
-        _lp_maxregs = int(os.environ.get('LP_MAXREGS', '15'))
-        def _lp_bytes(n):
-            b = n[:-len(QS)] if (n.endswith(QS) or n.endswith(DS)) else n
-            if b in F.mems: return None
-            w = F.width.get(n, F.width.get(b, 32))
-            if w > 64: return None if PARTIAL_WIDE else (w + 31) // 32 * 4
-            return 1 if w <= 8 else 2 if w <= 16 else 4 if w <= 32 else 8
-        def _lp_fit(sizes):
-            regs, small = 0, []
-            for s in sizes:
-                if s is None: regs += 1                  # pointer argument
-                elif s > 4: regs += (s + 3) // 4
-                else: small.append(s)
-            bins_ = []
-            for s in sorted(small, reverse=True):         # first-fit decreasing
-                for i, u in enumerate(bins_):
-                    if u + s <= 4: bins_[i] += s; break
-                else: bins_.append(s)
-            return regs + len(bins_)
-        def _lp_pweight(ins, outs, binof):
-            # Exactly what lotus_exec's register allocator does (alloc() +
-            # DoAlloc.allocVar / pack / try_packing_one):
-            #  * only INPUTS (and memory / pointer arguments) get registers; a
-            #    task's full outputs are delivered by recipes and take none
-            #  * each input takes ceil(bytes/4) registers, tagged with its producer
-            #  * packing repeatedly takes the register with the FEWEST bytes and
-            #    merges it into the fullest same-producer register it fits in;
-            #    the first time that smallest register has no partner, it STOPS
-            # Inputs that will be re-routed through fan-out buffers get a new
-            # producer later, so each is given a producer of its own (no packing).
-            regs, ptrs, uniq = [], set(), 0
-            for n in ins:
-                s = _lp_bytes(n)
-                b = n[:-len(QS)] if (n.endswith(QS) or n.endswith(DS)) else n
-                if s is None:                       # memory or wide pointer
-                    ptrs.add(b); continue
-                if n.endswith(QS):
-                    prod = binof.get(b + DS)
-                else:
-                    prod = binof.get(n)
-                if prod is None or len(consumers.get(n, ())) > _lp_grp:
-                    uniq += 1; prod = ('u', uniq)
-                while s > 0:
-                    use = min(s, 4); regs.append([prod, use]); s -= use
-            for n in outs:                          # memory writes pass a pointer
-                if _lp_bytes(n) is None:
-                    ptrs.add(n[:-len(DS)] if n.endswith(DS) else n)
-            # lotus_exec's packing is order-dependent: it always tries the FIRST
-            # smallest register and stops at the first one without a same-producer
-            # partner (one unpackable 1-byte input blocks all packing; argument order
-            # and fan-out renaming are only fixed after this pass).  So by default
-            # count inputs UNPACKED -- exactly what lotus_exec allocates before
-            # packing, which packing can only lower -- so allocation can never fail.
-            while os.environ.get('LP_LOTUSPACK') == '1' and len(regs) + len(ptrs) > _lp_maxregs:
-                ci = min(range(len(regs)), key=lambda i: regs[i][1]) if regs else None
-                if ci is None: break
-                pi = None
-                for i, (p, u) in enumerate(regs):
-                    if i == ci or p != regs[ci][0] or u + regs[ci][1] > 4: continue
-                    if pi is None or u > regs[pi][1]: pi = i
-                if pi is None: break
-                regs[pi][1] += regs[ci][1]; del regs[ci]
-            return len(regs) + len(ptrs)
-        # Pointer arguments of a unit, exactly the ones lotus_exec marks is_mem and
-        # co-locates: memory arrays (_Qq read / _Dd write) and, under PARTIAL_WIDE,
-        # values over 64 bits.  Ordinary memory port nets are plain wires: no weld.
-        _lp_pc = {}
-        def _lp_ptrs(u):
-            k = tuple(u)
-            r = _lp_pc.get(k)
-            if r is None:
-                r = set()
-                for nd in u:
-                    if nd[0] == 'mem': r.add(nd[1])
-                    for d in list(depsof(nd)) + [outname(nd)]:
-                        b = d[:-len(QS)] if (d.endswith(QS) or d.endswith(DS)) else d
-                        if b in F.mems: r.add(b)
-                        elif PARTIAL_WIDE and F.width.get(d, F.width.get(b, 0)) > 64: r.add('#w:' + b)
-                _lp_pc[k] = r
-            return r
-        if _lp_pack:
-            _lp_budget = int(os.environ.get('LP_RECIPES', '62'))
-        packed, _nlev = _level_pack(units, cost, weight, max_args, max_stmts, outname, depsof,
-                                    recipes=_lp_recipes, rec_budget=_lp_budget,
-                                    pweight=_lp_pweight if _lp_pack else None,
-                                    reg_budget=_lp_maxregs,
-                                    memset=_lp_ptrs if os.environ.get('LP_NOWELD', '1') != '0' else None)
-    def _lev(nl):
-        return max((_nlev.get(nd, 0) for nd in nl), default=0)
-    def _lp_weld(a, b):
-        # True if folding a and b would weld two different memory/pointer groups
-        if not LEVELPACK or os.environ.get('LP_NOWELD', '1') == '0': return False
-        A, B = _lp_ptrs(a), _lp_ptrs(b)
-        return bool(A) and bool(B) and not (A <= B or B <= A)
     cur = []
     tasks = packed
 
@@ -665,9 +539,7 @@ def partition(F, max_args, max_stmts, cost_model='args'):
     # undersized task into an adjacent one of the same kind.
     # Lotus folds away inputs that are never written (our top-level ports), so
     # those do not occupy a register either.
-    driven = set()
-    for nl, _sub in tasks:
-        driven |= {outname(nd) for nd in nl}
+    driven = {outname(nd) for nd in nodes}
     driven |= {r + QS for r in F.regs} | {m + QS for m in F.mems}
 
     # A net whose whole cone is literals is a constant to Lotus, and a task
@@ -687,6 +559,73 @@ def partition(F, max_args, max_stmts, cost_model='args'):
         # task whose inputs are all constant-folded top-level ports makes it
         # divide by zero
         return any(n in driven and n not in constnet for n in ins)
+
+    if LEVELPACK:
+        # No undersize folding, budget cuts or filler inputs: Lotus runs a task with a
+        # single input as it is, and a filler costs a register and a message every cycle.
+        _lp_ptr = functools.cache(functools.partial(_ptr_base, F))
+        _lp_rc = functools.cache(functools.partial(regcost, F))
+        # A task runs when its inputs arrive.  One that reads only constants or undriven
+        # ports would run in the first cycle and never again, so it will wait for the
+        # value of some flop (see `idle` below).  Registers that takes, per input set:
+        def _lp_price(n): return _lp_ptr(n) is not None, regcost(F, n)      # pointers last
+        start = min((_lp_price(r + QS) for r in F.regs), default=(False, 0))[1]
+        def _lp_start(ins): return 0 if has_live_in(ins) else start
+        def _lp_regs(ins, outs):
+            return task_regs(F, ins, outs, _lp_ptr, _lp_rc) + _lp_start(ins)
+        def _lp_recipes(nl, pr, ins, binof):
+            """Upper bound on the recipes of a task holding the node set `nl`: whatever
+            joins other tasks later, Fanout.recipes() on the finished task is no higher."""
+            fan = []
+            for n in _read_names(pr):
+                # Reader NODES outside the task: never fewer than reader tasks.  Past
+                # FOGROUP readers a value goes through buffers, if it can.
+                k = len(consumers.get(n, set()) - nl)
+                if k > FOGROUP and not _direct(F, n): k = FOGROUP
+                fan.append((n, k))
+            prods, own, nin = set(), 0, 0
+            for n in ins:
+                q = n[:-len(QS)] + DS if n.endswith(QS) else n
+                if q in pr: own += regcost(F, n); continue         # reads its own state
+                if q == n and n not in prod: continue              # undriven port / constant
+                nin += regcost(F, n)
+                # A value that may be buffered comes from a buffer task of its own, and
+                # a flop's writer may not be placed yet.
+                if n == q and len(consumers.get(n, ())) <= FOGROUP: prods.add(binof.get(n, n))
+                else: prods.add(n)
+            wait = _lp_start(ins)
+            return _recipe_sum(F, fan, own, len(prods) + (wait > 0), nin + wait)
+        # Pointer arguments of a unit, exactly the ones lotus_exec marks is_mem and
+        # co-locates.  Ordinary memory port nets are plain wires: no weld.
+        def _lp_ptrs(u):
+            return {_lp_ptr(d) for nd in u for d in (*depsof(nd), outname(nd))} - {None}
+        def _lp_module(n):
+            """RTL instance path of value `n` ('' = the top module), or None if it
+            cannot be told: the name without its last `__` segment, so the lanes of a
+            sliced value (x__w0, x__w1) count as a module of their own.  A _splitN
+            temporary of split_wide_exprs() has no path; it belongs to the one value
+            that reads it."""
+            while re.fullmatch(r'_split\d+', n):
+                rd = {outname(nd) for nd in consumers.get(n, ())}
+                if len(rd) != 1: return None
+                n, = rd
+            return n.rsplit('__', 1)[0] if '__' in n else ''
+        fwd = _level_pack(units, cost, max_stmts, outname, _lp_module, memset=_lp_ptrs,
+                          regs=_lp_regs, recipes=_lp_recipes)
+        done = [e for e in itertools.starmap(finalize, fwd) if e[2]]       # else dead logic
+        idle = [e for e in done if _lp_start(e[1])]
+        if idle:
+            fo, room = Fanout(F, done), {}
+            flops = sorted((r + QS for r in F.regs if r + QS in fo.owner), key=_lp_price)
+            for e in idle:
+                for n in flops:
+                    w = fo.owner[n]
+                    if w not in room: room[w] = TASK_RECIPES - fo.recipes(w, *done[w][1:3])
+                    if room[w] >= regcost(F, n): break
+                else: raise AssertionError(f"no flop has recipes left to start the task writing {e[2]}")
+                room[w] -= regcost(F, n)
+                e[1] = sorted({*e[1], n})
+        return done
 
     def nedges(ins, outs):
         # a flop's _Qq input and _Dd output are ONE Lotus edge, so a task with
@@ -734,14 +673,6 @@ def partition(F, max_args, max_stmts, cost_model='args'):
                 if len(memsof(pn + nl)) > 1:
                     prev_ok = False
                     _fold_reject[0] += 1
-            # LEVELPACK: folding tasks of different levels makes the earlier one
-            # wait for the later one's inputs -- the false dependence this mode
-            # exists to avoid.  Same-level folds are free.
-            if prev_ok and LEVELPACK and _lev(pn) != _lev(nl):
-                prev_ok = False
-            # ...and never re-weld memory groups that _level_pack kept apart
-            if prev_ok and LEVELPACK and _lp_weld(pn, nl):
-                prev_ok = False
         if prev_ok:
             pn, ps = out_items[-1]
             ps.update(sub); out_items[-1] = (pn + nl, ps)
@@ -754,8 +685,6 @@ def partition(F, max_args, max_stmts, cost_model='args'):
             cand = finalize(pend[0] + nl, s2)
             # same ONEMEM guard as the backward pass above
             _mok = not ONEMEM or len(memsof(pend[0] + nl)) <= 1
-            if LEVELPACK and _lev(pend[0]) != _lev(nl): _mok = False
-            if LEVELPACK and _lp_weld(pend[0], nl): _mok = False
             if ((pend[0][0][0] == 'net') == (nl[0][0] == 'net')
                     and _mok
                     and weight(set(cand[1]), set(cand[2])) <= max_args):
@@ -813,20 +742,14 @@ def partition(F, max_args, max_stmts, cost_model='args'):
         k = best[1]
         return _enforce(nl[:k], {}) + _enforce(nl[k:], {})
 
-    # LP_PACKREGS tasks were sized against the hardware's own register model
-    # (inputs only, Lotus packing); re-checking them with weight(ins, outs) here
-    # would cut them back apart with same-level edges.  lotus_exec still checks.
-    if os.environ.get('NOENFORCE') != '1' and not (LEVELPACK and os.environ.get('LP_PACKREGS') == '1'):
+    if os.environ.get('NOENFORCE') != '1':
         fwd = [t for nl, sub in fwd for t in _enforce(nl, sub)]
 
     # Anything still undersized could not merge (both neighbours are of the
     # other kind).  Give it a filler input -- any value an earlier task already
-    # produced.  It costs one register and makes the task legal; Lotus requires
-    # more than one register per task.
+    # produced.  It costs one register.  Lotus does not need it (LEVELPACK adds
+    # none), but the paper's emits have it.
     out, seen_out = [], []
-    _lp_fill = ([r + QS for r in sorted(F.regs) if _cheap_fill(r + QS)]
-                if LEVELPACK else [])
-    _lp_ix = [0]
     for nl, sub in fwd:
         e = finalize(nl, sub)
         if not (e[1] or e[2]):
@@ -837,18 +760,7 @@ def partition(F, max_args, max_stmts, cost_model='args'):
             if nedges(e[1], e[2]) >= 2 and has_live_in(e[1]): break
             # NOTE(claude): prefer a filler that costs exactly one register and
             # really is an edge; _tcost above budgets one register per filler.
-            fill = None
-            if LEVELPACK and _lp_fill:
-                # a flop's current value is ready before any task runs (level 0):
-                # a filler drawn from it can never delay this task, whereas the
-                # most recently produced value below usually sits deep in the graph.
-                # Rotate through the flops so no single one gains a fan-out large
-                # enough to need a buffer tree (which would add depth back).
-                for _k in range(len(_lp_fill)):
-                    c = _lp_fill[_lp_ix[0] % len(_lp_fill)]; _lp_ix[0] += 1
-                    if c not in e[1] and c not in e[2]: fill = c; break
-            if fill is None:
-                fill = next((p for p in reversed(seen_out)
+            fill = next((p for p in reversed(seen_out)
                          if p not in e[1] and p not in e[2] and p in driven
                          and p not in constnet and _cheap_fill(p)), None)
             if fill is None:
@@ -891,7 +803,119 @@ def _buf_width(F, n):
     return 32
 
 
-def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
+def _direct(F, n):
+    """is `n` a _Qq value that its readers always read straight from the writer?
+
+    A register/memory is WRITTEN as X_Dd and READ as X_Qq, so X_Qq's readers cost
+    X_Dd's writer recipes.  XCYCLE=1 lets those reads be buffered; it is opt-in
+    because it once shifted results ~3 cycles late (299 mismatches from cycle 10480).
+    Without it they are counted but read directly.  Registers only: a MEMORY's _Qq is
+    an array, and a buffer for it would be declared at a scalar width -- the generated
+    code then subscripts a uint32_t and does not compile.
+    """
+    return n.endswith(QS) and (not XCYCLE or n[:-len(QS)] in F.mems)
+
+
+def _read_names(outs):
+    """names under which other tasks read `outs`: X_Dd is also read as X_Qq"""
+    for p in outs:
+        yield p
+        if p.endswith(DS): yield p[:-len(DS)] + QS
+
+
+def _recipe_sum(F, fan, own, nprod, nin):
+    """Upper bound on lotus_exec's recipes for one task.
+
+    `fan`: (value, reader tasks) of what it drives; `own`: registers of its own state
+    it reads; `nprod`: tasks it reads from.  lotus_exec makes one recipe per consumer
+    task and even/odd pair of its argument registers.  Which registers pair up is only
+    known there, so count one per register: a 64-bit value that starts on an odd one
+    needs two.  add_order_edges() adds one recipe back to each task it reads from and
+    one to itself, unless the task reads its own state: that is a data edge.
+
+    The edges coming in have the same limit (TaskUnit counts them in 6 bits), so the
+    larger count is returned: a recipe for each of the `nin` registers that other tasks
+    write, an order edge back from each reader, and the task's own.
+    """
+    fan = list(fan)
+    return max(sum(k * regcost(F, n) for n, k in fan) + nprod,
+               sum(k for _n, k in fan) + nin) + max(1, own)
+
+
+def _ptr_base(F, n):
+    """base name of `n` if lotus_exec passes it by pointer, else None: memory arrays
+    (_Qq read / _Dd write) and, under PARTIAL_WIDE, values over 64 bits"""
+    b = n[:-len(QS)] if n.endswith((QS, DS)) else n
+    wide = PARTIAL_WIDE and _buf_width(F, n) > 64
+    return b if b in F.mems or wide else None
+
+
+def task_regs(F, ins, outs, ptr=None, rc=None):
+    """Argument registers as lotus_exec allocates them: only inputs and pointer
+    arguments get them; full outputs are delivered by recipes.  lotus_exec may pack
+    narrow inputs of one producer together, which only lowers this."""
+    ptr = ptr or functools.partial(_ptr_base, F)            # the packer passes cached ones
+    rc = rc or functools.partial(regcost, F)
+    ptrs = {*map(ptr, ins), *map(ptr, outs)} - {None}
+    return len(ptrs) + sum(rc(n) for n in ins if ptr(n) is None)
+
+
+class Fanout:
+    """Which tasks read each value, and how add_fanout_buffers() routes it.
+
+    `owner` maps a value to the task that drives it (a _Qq value to the one writing
+    its _Dd).  A value for which _direct() holds is never buffered.
+    """
+    def __init__(self, F, tasks, group=FOGROUP):
+        self.F = F
+        self.group = group
+        self.owner = {}
+        for i, t in enumerate(tasks):
+            for p in t[2]:
+                self.owner[p] = i
+                if p.endswith(DS): self.owner.setdefault(p[:-len(DS)] + QS, i)
+        self.readers = collections.defaultdict(set)
+        for j, t in enumerate(tasks):
+            for n in t[1]:
+                if self.owner.get(n, j) != j: self.readers[n].add(j)
+        # Buffered nets per source task.  Lotus counts recipes per TASK, so the
+        # first level of each tree is sized by how many trees share the source.
+        self.nbuf = collections.Counter(
+            self.source(n) for n in self.readers if self.buffered(n))
+
+    def buffered(self, n):
+        return len(self.readers.get(n, ())) > self.group and not _direct(self.F, n)
+
+    def source(self, n):
+        """task whose buffers `n` goes through; -1 = before every task"""
+        return -1 if n.endswith(QS) else self.owner[n]
+
+    def first(self, n):
+        """how many consumers the driver of a buffered net feeds directly"""
+        k = FOLIMIT // max(1, self.nbuf[self.source(n)])
+        # LEVELPACK: a value never costs its writer more than `group` readers, which
+        # is what the packer charges for it
+        return max(2, min(k, self.group) if LEVELPACK else k)
+
+    def recipes(self, i, ins, outs):
+        """_recipe_sum() of task `i` with these arguments"""
+        fan = []
+        for n in _read_names(outs):
+            k = len(self.readers.get(n, ()))
+            if self.buffered(n) and k > self.first(n):
+                k = -(-k // -(-k // self.first(n)))       # buffers attach() makes
+            fan.append((n, k))
+        prods, own, nin = set(), 0, 0
+        for n in ins:
+            w = self.owner.get(n)
+            if w is None: continue                        # constant / undriven
+            if w == i: own += regcost(self.F, n); continue
+            nin += regcost(self.F, n)
+            prods.add(n if self.buffered(n) else (w, n.endswith(QS)))
+        return _recipe_sum(self.F, fan, own, len(prods), nin)
+
+
+def add_fanout_buffers(F, tasks, max_args=14):
     """Bound how many consumers one task feeds, by copying widely-read nets
     through a tree of buffer tasks.
 
@@ -902,36 +926,9 @@ def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
     node feeds at most `group` children, so fanout is bounded at every level
     and depth is log_group(readers).
     """
-    limit = limit or int(os.environ.get('FOLIMIT', '58'))
-    group = max(2, group or int(os.environ.get('FOGROUP', '6')))
+    fo = Fanout(F, tasks)
+    owner, readers, group = fo.owner, fo.readers, fo.group
     added = [0]
-
-    owner = {}
-    for i, t in enumerate(tasks):
-        for p in t[2]:
-            owner[p] = i
-            # A register/memory is WRITTEN as X_Dd and READ as X_Qq, so the
-            # cross-cycle edge was invisible here and never buffered -- which is
-            # why a widely-read flop gave its writer 1032 recipes against a
-            # limit of 63.  Point the _Qq name at the task that drives _Dd.
-            # NOT the cross-cycle edge.  Mapping X_Qq to the task that drives
-            # X_Dd does bound the recipe count, but it shifts results ~3 cycles
-            # late (299 mismatches from cycle 10480) -- the buffer chain depth
-            # shows up as delay somewhere the reference executor and the RTL
-            # disagree about.  Left out until that is understood; the
-            # consequence is that a widely-read flop still gives its writer far
-            # more than RECIPES_PER_TASK recipes, which is what blocks BOOM.
-            # Registers only: a MEMORY's _Qq is an array, and a buffer for it
-            # would be declared at a scalar width -- the generated code then
-            # subscripts a uint32_t and does not compile.
-            if (os.environ.get('XCYCLE', '0') == '1' and p.endswith(DS)
-                    and p[:-len(DS)] not in F.mems):
-                owner.setdefault(p[:-len(DS)] + QS, i)
-    readers = collections.defaultdict(set)
-    for j, t in enumerate(tasks):
-        for n in t[1]:
-            i = owner.get(n)
-            if i is not None and i != j: readers[n].add(j)
 
     # NOTE(claude): FODEBUG=<substring> explains why one net was or was not
     # buffered.  radiance has a Reg read by 720 tasks that emerged unbuffered
@@ -945,7 +942,7 @@ def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
             print(f"[FODEBUG] net={_n}", file=_s.stderr)
             print(f"[FODEBUG]   owner={owner.get(_n)}  readers={len(readers.get(_n,()))}"
                   f"  endswithQS={_n.endswith(QS)}  endswithDS={_n.endswith(DS)}"
-                  f"  inMems={_n in F.mems}  group={group}  limit={limit}", file=_s.stderr)
+                  f"  inMems={_n in F.mems}  group={group}  limit={FOLIMIT}", file=_s.stderr)
         # also: is the base name present as any task output at all?
         _base = _fdbg
         _outs = [i for i,t in enumerate(tasks) for q in t[2] if _base in q]
@@ -956,6 +953,7 @@ def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
     insert = collections.defaultdict(list)       # producer index -> buffer tasks
 
     nfan = {}                                  # buffer -> direct consumer count
+    bdepth = {}                                # buffer -> depth in its tree (1 = reads the net)
 
     def attach(src, targets, prod, g):
         """Point `targets` (consumer task indices) at `src`, inserting buffer
@@ -978,19 +976,10 @@ def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
             b = f"{orig}__fo{added[0]}"; added[0] += 1
             F.width[b] = _buf_width(F, orig)
             insert[prod].append([[('buf', src, b)], [src], [b], set(), {}])
+            bdepth[b] = bdepth.get(src, 0) + 1
             nfan[b] = attach(b, part, prod, group)
             n += 1
         return n
-
-    # Count EVERY net a task drives that has readers, not just the ones over
-    # the group threshold.  Sizing by the buffered nets alone left the common
-    # case untouched: a task with 30 outputs read by 3 tasks each feeds 90
-    # consumers, no single net is large, and nothing was buffered -- which is
-    # why halving the limit moved the worst case only 122 -> 96.
-    nbuf = collections.Counter()
-    for n in readers:
-        if len(readers[n]) > group and n in owner:
-            nbuf[-1 if n.endswith(QS) else owner[n]] += 1
 
     for orig in sorted(readers):
         R = sorted(readers[orig])
@@ -998,15 +987,13 @@ def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
         # bounds the per-task count better in theory but breaks results the
         # same way deep trees do (334 mismatches from cycle 10271), so the
         # threshold stays until that is understood.
-        if len(R) <= group: continue
+        if not fo.buffered(orig): continue
         # A _Qq value is the PREVIOUS cycle's, available before any task runs,
         # and its consumers may sit anywhere in the task order.  Buffering it
         # after the _Dd producer put the copy behind some of its readers, which
         # then read an undriven net (582 mismatches from cycle 206).  These
         # buffers go at the very front instead.
-        prod = -1 if orig.endswith(QS) else owner[orig]
-        first = max(2, limit // max(1, nbuf[prod]))
-        attach(orig, R, prod, first)
+        attach(orig, R, fo.source(orig), fo.first(orig))
 
     if not insert: return tasks
 
@@ -1017,33 +1004,25 @@ def add_fanout_buffers(F, tasks, limit=None, group=None, max_args=14):
     rlim = int(os.environ.get('FOPACKREG', str(max_args)))
     clim = int(os.environ.get('FOPACKREC', '62'))
 
-    # depth of each buffer in its tree (1 = reads the original net)
-    bdepth = {}
-    for lst in insert.values():
-        for t in lst:
-            _k, src, b = t[0][0]
-            bdepth[b] = bdepth.get(src, 0) + 1
-
     def pack(bufs):
+        # LEVELPACK: one task only ever holds buffers of the SAME tree depth.
+        # The greedy pack lets a depth-k buffer of one net share a task with a
+        # depth-(k+1) buffer of another, chaining unrelated trees: on
+        # rocket-16c/32c that built a 365-hop path out of reset copies.
+        if LEVELPACK: bufs = sorted(bufs, key=lambda t: bdepth[t[0][0][2]])
         outl, cur, ins, outs, rec, made = [], [], set(), set(), 0, set()
-        if LEVELPACK:
-            # LEVELPACK: one task only ever holds buffers of the SAME tree depth.
-            # The greedy pack let a depth-k buffer of one net share a task with a
-            # depth-(k+1) buffer of another, chaining unrelated trees: on
-            # rocket-16c/32c that built a 365-hop path out of reset copies.
-            bufs = sorted(bufs, key=lambda t: bdepth[t[0][0][2]])
-        curd = None
         for t in bufs:
             _k, src, b = t[0][0]
             # never pack a buffer with the buffer that feeds it
             split = src in made
-            if LEVELPACK:
-                split = split or (curd is not None and bdepth[b] != curd)
-                curd = bdepth[b]
             ni, no = ins | {src}, outs | {b}
             nr = rec + nfan.get(b, 1)
             cost = sum(regcost(F, x) for x in ni) + sum(regcost(F, x) for x in no)
-            if cur and (split or cost > rlim or nr > clim):
+            full = LEVELPACK and cur and (
+                bdepth[b] != bdepth[cur[-1][2]]
+                or _recipe_sum(F, ((x, nfan[x]) for x in no), 0, len(ni),
+                               sum(regcost(F, x) for x in ni)) > TASK_RECIPES)
+            if cur and (split or cost > rlim or nr > clim or full):
                 outl.append((cur, ins, outs))
                 cur, ins, outs, rec, made = [], set(), set(), 0, set()
                 ni, no, nr = {src}, {b}, nfan.get(b, 1)
@@ -1092,208 +1071,6 @@ def _top_split(e):
             # operands are WIDER than their result.
             return inner[:i - 1], inner[i:i + 2], inner[i + 3:]
     return None
-
-
-def _top_ternary(e):
-    """split a fully-parenthesised `(C ? V : Z)` -> (C, V, Z), else None"""
-    inner = _strip_outer(e)
-    if inner is None: return None
-    d, q, c = 0, None, None
-    for i, ch in enumerate(inner):
-        if ch in '([': d += 1
-        elif ch in ')]': d -= 1
-        elif d == 0 and inner[i:i + 3] == ' ? ':
-            if q is not None: return None
-            q = i
-        elif d == 0 and inner[i:i + 3] == ' : ':
-            if c is not None: return None
-            c = i
-    if q is None or c is None or c < q: return None
-    return inner[:q], inner[q + 3:c], inner[c + 3:]
-
-
-def _is_operand(s):
-    """one operand: no space outside parentheses (the emitter parenthesises every
-    binary operator, so `(uint8_t)(x)`, `vshr(a, 3)`, `0x1u` and `(a & b)` pass)"""
-    d = 0
-    for ch in s:
-        if ch in '([': d += 1
-        elif ch in ')]': d -= 1
-        elif ch == ' ' and d == 0: return False
-    return d == 0 and bool(s)
-
-
-def gen_tree(F, mode='1', min_len=4):
-    """GENTREE: rebuild linear chains as balanced trees.
-
-    Chisel lowers a dynamic Vec read `v(idx)` and every `when` inside a loop to a
-    priority-mux chain, one net per entry:
-        _GEN_k = (C_k ? V_k : _GEN_(k-1))
-    and the emitter turns many of them into OR / AND chains (`c_k | _GEN_(k-1)`).
-    Bit-slicing builds the same chain inside ONE expression (a variable shift
-    word = nested ternaries).  Each link is a dependence, so a chain of m entries
-    is m deep.  This pass rewrites it to depth O(log m):
-
-      mux    first-true-wins over [(C1,V1) .. (Cm,Vm)] else B
-             = any(C1..Cj) ? first-true(C1..Cj) : first-true(Cj+1..Cm else B)
-      assoc  a | b | c | ...  (also & and ^) of same-width links -> a balanced tree
-
-    A link P is absorbed only if it has ONE reader (the next link), a single full
-    assignment and the head's width, so nothing else can observe the removed nets.
-    mode: '1'/'all' both, 'mux' only priority muxes, 'assoc' only | & ^ chains.
-    """
-    do_mux = mode in ('1', 'all', 'mux')
-    do_assoc = mode in ('1', 'all', 'assoc')
-    known = set(F.width) | {r + QS for r in F.regs} | {m + QS for m in F.mems}
-    readers = collections.Counter()
-    for k, ds in F.deps.items():
-        for d in ds: readers[d] += 1
-    for k, ds in F.regdeps.items():
-        for d in ds: readers[d] += 1
-    topout = {n for n, _ in F.top_out}
-
-    def single(n):
-        al = F.assigns.get(n)
-        if not al or len(al) != 1 or al[0][0] is not None or al[0][1] is not None:
-            return None
-        return al[0][3]
-
-    def absorbable(p, w, absorbed):
-        return (p in F.assigns and p not in absorbed and p not in topout
-                and p not in F.regs and p not in F.mems and readers[p] == 1
-                and F.width.get(p) == w and single(p) is not None)
-
-    def refs(e):
-        return {t for t in _IDENT.findall(e) if t in known}
-
-    def same_op(e, op):
-        s = _top_split(e) if e and e.startswith('(') else None
-        return bool(s) and s[1] == op
-
-    # A net that is itself a link of a longer chain is rebuilt as part of that
-    # chain's head, never as a head of its own (that would only nest trees).
-    linked = set()
-    for n in F.assigns:
-        r, w = single(n), F.width.get(n)
-        if r is None or w is None: continue
-        if do_mux and _top_ternary(r):
-            t = _top_ternary(r)
-            while t:
-                z = t[2].strip()
-                if _IDENT_ONLY.match(z):
-                    if absorbable(z, w, ()) and _top_ternary(single(z)): linked.add(z)
-                    break
-                t = _top_ternary(z) if z.startswith('(') else None
-        if do_assoc:
-            sp = _top_split(r) if r.startswith('(') else None
-            if sp and sp[1] in ('|', '&', '^'):
-                op, stack = sp[1], [r]
-                while stack:
-                    e = stack.pop().strip()
-                    s = _top_split(e) if e.startswith('(') else None
-                    if s and s[1] == op: stack += [s[0], s[2]]; continue
-                    if _IDENT_ONLY.match(e) and absorbable(e, w, ()) and same_op(single(e), op):
-                        linked.add(e)
-
-    stats = collections.Counter()
-    heads = sorted(F.assigns)
-    absorbed_all = set()
-
-    for head in heads:
-        if head in absorbed_all or head in linked or head in F.regs or head in F.mems: continue
-        rhs = single(head)
-        if rhs is None: continue
-        w = F.width.get(head)
-        if w is None or w > 64: continue
-        absorbed = set()
-        made = []                                   # (name, width, expr)
-        cnt = [0]
-
-        def mat(expr, tw):
-            if _IDENT_ONLY.match(expr) or not ('(' in expr or ' ' in expr): return expr
-            t = f"{head}__gt{cnt[0]}"; cnt[0] += 1
-            made.append((t, tw, expr)); return t
-
-        new = None
-        # ---- priority-mux chain ------------------------------------------
-        if do_mux and _top_ternary(rhs):
-            items, cur, base = [], rhs, None
-            while True:
-                t = _top_ternary(cur)
-                if t is None: base = cur; break
-                c, v, z = t
-                items.append((c, v))
-                z = z.strip()
-                if _IDENT_ONLY.match(z) and absorbable(z, w, absorbed) and _top_ternary(single(z)):
-                    absorbed.add(z); cur = single(z); continue
-                if z.startswith('(') and _top_ternary(z):
-                    cur = z; continue
-                base = z; break
-            if len(items) >= min_len and base is not None:
-                def anyc(cs):
-                    cs = [f"(({c}) ? 1u : 0u)" for c in cs]
-                    while len(cs) > 1:
-                        cs = [mat(f"({cs[i]} | {cs[i + 1]})", 1) if i + 1 < len(cs) else cs[i]
-                              for i in range(0, len(cs), 2)]
-                    return cs[0]
-                def build(its, b):
-                    if len(its) <= 2:
-                        e = b
-                        for c, v in reversed(its): e = f"({c} ? {v} : {e})"
-                        return e
-                    j = len(its) // 2
-                    hi, lo = its[:j], its[j:]
-                    sel = anyc([c for c, _ in hi])
-                    eh = mat(build(hi[:-1], hi[-1][1]), w)
-                    el = mat(build(lo, b), w)
-                    return f"({sel} ? {eh} : {el})"
-                new = build(items, base)
-                stats['mux chains'] += 1; stats['mux links'] += len(items)
-            else:
-                # nothing rebuilt: the links collected above stay in place
-                absorbed = set(); made.clear(); cnt[0] = 0
-        # ---- associative chain (| & ^) ------------------------------------
-        if new is None and do_assoc:
-            sp = _top_split(rhs)
-            if sp and sp[1] in ('|', '&', '^'):
-                op = sp[1]; leaves = []; ok = True
-                stack = [rhs]
-                while stack:
-                    e = stack.pop().strip()
-                    s = _top_split(e) if e.startswith('(') else None
-                    if s and s[1] == op:
-                        stack.append(s[2]); stack.append(s[0]); continue
-                    if (_IDENT_ONLY.match(e) and absorbable(e, w, absorbed)
-                            and same_op(single(e), op)):
-                        absorbed.add(e); stack.append(single(e)); continue
-                    if not _is_operand(e): ok = False; break
-                    leaves.append(e)
-                if ok and len(leaves) >= min_len and absorbed:
-                    while len(leaves) > 2:
-                        leaves = [mat(f"({leaves[i]} {op} {leaves[i + 1]})", w) if i + 1 < len(leaves) else leaves[i]
-                                  for i in range(0, len(leaves), 2)]
-                    new = f"({leaves[0]} {op} {leaves[1]})"
-                    stats['assoc chains'] += 1; stats['assoc links'] += len(leaves)
-                elif not ok:
-                    absorbed = set()
-        if new is None:
-            continue
-        # nothing in the rebuilt logic may read a net this rewrite removes
-        allrefs = refs(new)
-        for _t, _tw, _e in made: allrefs |= refs(_e)
-        if allrefs & absorbed:
-            stats['skipped (self-reference)'] += 1; continue
-        for t, tw, e in made:
-            known.add(t); F.width[t] = tw
-            F.assigns[t] = [(None, None, tw, e)]
-            F.deps[t] = refs(e)
-        F.assigns[head] = [(None, None, w, new)]
-        F.deps[head] = refs(new) - {head}
-        for p in absorbed:
-            del F.assigns[p]; F.deps.pop(p, None); F.width.pop(p, None)
-        absorbed_all |= absorbed
-        stats['nets added'] += len(made); stats['nets removed'] += len(absorbed)
-    return dict(stats)
 
 
 def _shift_split(e):
@@ -2159,7 +1936,9 @@ def slice_wide_mems(F, pattern, budget=None):
                 # give each 64-bit data value its own pair of 32-bit nets, so a lane
                 # task reads one register instead of two
                 half_lo, half_hi = f'{rhs}__mlo', f'{rhs}__mhi'
-                if half_lo not in F.assigns:
+                if not rhs.isidentifier():     # e.g. a folded constant: no name to derive nets from
+                    half_lo, half_hi = (_mem_word_expr(rhs, ew, i) for i in (0, 1))
+                elif half_lo not in F.assigns:
                     F.width[half_lo] = 32; F.width[half_hi] = 32
                     F.assigns[half_lo] = [(None, None, 32, f'(uint32_t)({rhs})')]
                     F.assigns[half_hi] = [(None, None, 32,
@@ -2650,68 +2429,6 @@ def prune_dead(F):
     return removed
 
 
-def fold_constants(F):
-    """Inline a net whose only driver is a literal.
-
-    NOTE(claude): radiance's last over-limit task is a 16x1-bit table with 18
-    write ports, and 36 of its 39 arguments are nets driven by nothing but a
-    constant (`W3_addr = 0x6u`, `W3_data = 0x0u` -- a reset initialisation).
-    Nothing could split it: it is not one wide expression but 18 statements,
-    and the operands are already single names.  Passing a constant as a task
-    ARGUMENT is simply waste, so substitute the literal at every use instead.
-
-    The literal is wrapped in a cast to the NET's own C type.  `(a | n)` with a
-    4-bit `n` promotes a uint8_t to int, whereas a bare `0x6u` is unsigned int:
-    the same value but a different type, and that difference is observable
-    (`<` against a negative int).  With the cast the substitution is a pure
-    renaming.  Only scalars are folded; a wide constant is already one register.
-    """
-    _LIT = re.compile(r'0[xX][0-9a-fA-F]+(?:u|ull)')
-    topnames = {n for n, _ in F.top_out}
-    const = {}
-    for n, al in list(F.assigns.items()):
-        if n in F.regs or n in F.mems or n in topnames: continue
-        if len(al) != 1: continue
-        idx, lsb, w, rhs = al[0]
-        if idx is not None or lsb is not None or w > 64: continue
-        if not isinstance(rhs, str) or not _LIT.fullmatch(rhs.strip()): continue
-        const[n] = f"(({ctype(w)}){rhs.strip()})"
-    if not const: return 0
-
-    def sub(e):
-        if not isinstance(e, str): return e
-        return _IDENT.sub(lambda m: const.get(m.group(0), m.group(0)), e)
-
-    known = (set(F.width) | {r + QS for r in F.regs} | {m + QS for m in F.mems}
-             | {m + DS for m in F.mems})
-
-    def refs(txt):
-        return {t for t in _IDENT.findall(txt) if t in known}
-
-    for k, al in list(F.assigns.items()):
-        if k in const: continue
-        new, ch = [], False
-        for idx, lsb, w, rhs in al:
-            i2, l2, r2 = sub(idx), sub(lsb), sub(rhs)
-            if (i2, l2, r2) != (idx, lsb, rhs): ch = True
-            new.append((i2, l2, w, r2))
-        if ch:
-            F.assigns[k] = new
-            F.deps[k] = refs(' '.join(str(x) for a in new for x in a
-                                      if isinstance(x, str))) - {k}
-    for k, sq in list(F.regseq.items()):
-        new, ch = [], False
-        for idx, lsb, w, rhs, g in sq:
-            i2, l2, r2, g2 = sub(idx), sub(lsb), sub(rhs), sub(g)
-            if (i2, l2, r2, g2) != (idx, lsb, rhs, g): ch = True
-            new.append((i2, l2, w, r2, g2))
-        if ch:
-            F.regseq[k] = new
-            d = refs(' '.join(str(x) for a in new for x in a if isinstance(x, str)))
-            F.regdeps[k] = d | ({k + QS} if (k in F.regs or k in F.mems) else set())
-    return len(const)
-
-
 def copy_propagate(F):
     """Remove pure aliases (`a = b` with equal widths).
 
@@ -2758,57 +2475,7 @@ def copy_propagate(F):
     return n_removed
 
 
-def part_groups(F, tasks, max_group, ngroups=0):
-    """Choose where to cut the task list into part groups.
-
-    The list is already in topological order, so every edge points forward and
-    a group is a contiguous run -- the only question is WHERE to cut.  Cutting
-    every N tasks (what I did first) slices straight through dense clusters and
-    leaves each task reading values produced on another tile, which is exactly
-    what Lotus's allocator cannot spill.  So instead: count how many edges span
-    each possible cut position and cut where that count is lowest.
-    """
-    N = len(tasks)
-    owner = {}
-    for i, t in enumerate(tasks):
-        for p in t[2]: owner[p] = i
-    inc = [0] * (N + 2)
-    for j, t in enumerate(tasks):
-        for n in t[1]:
-            i = owner.get(n)
-            if i is not None and i < j:
-                inc[i + 1] += 1; inc[j] -= 1        # edge spans (i, j]
-    cross, c = [0] * (N + 1), 0
-    for p in range(N + 1):
-        c += inc[p]; cross[p] = c
-
-    if ngroups:
-        # Aim for a fixed NUMBER of evenly sized groups (one per tile), not a
-        # maximum size.  Lotus contracts each part group into a supernode and
-        # hands them to PaToH; giving it ~one balanced supernode per tile is
-        # what stops it piling thousands of tasks onto a single tile.
-        step = N / float(ngroups)
-        cuts, prev = [], 0
-        for g in range(1, ngroups):
-            centre = int(round(g * step))
-            lo = max(prev + 1, centre - int(step * 0.35))
-            hi = min(N - 1, centre + int(step * 0.35))
-            if lo > hi: continue
-            best = min(range(lo, hi + 1), key=lambda p: cross[p])
-            if best > prev:
-                cuts.append(best); prev = best
-        return set(cuts), cross
-
-    cuts, start = [], 0
-    while N - start > max_group:
-        lo = start + max(1, int(max_group * 0.55))
-        hi = min(N - 1, start + max_group)
-        best = min(range(lo, hi + 1), key=lambda p: cross[p])
-        cuts.append(best); start = best
-    return set(cuts), cross
-
-
-def emit(F, tasks, top, prefix, cuts=frozenset(), meminit=None, reginit=None):
+def emit(F, tasks, top, prefix, meminit=None, reginit=None):
     base = os.path.basename(prefix)
     W = lambda n: F.width.get(n, F.width.get(n[:-len(QS)], 32) if (n.endswith(QS) or n.endswith(DS)) else 32)
     def ty(n):
@@ -2837,7 +2504,8 @@ def emit(F, tasks, top, prefix, cuts=frozenset(), meminit=None, reginit=None):
         return f"{t} {n} = {reginit.get(n, 0)};"
 
     H = ['// Generated by vl2lotus_part.py -- do not edit.', '#include <cstdint>',
-         '#include <array>', '#include "wide.h"', '#include "lotus_task_api.h"', '']
+         '#include <array>', *(['#define WIDE_INLINE'] if LEVELPACK else []),
+         '#include "wide.h"', '#include "lotus_task_api.h"', '']
     for m, (ew, cnt) in sorted(F.mems.items()):
         H.append(f"using {base}_{m}_t = std::array<{ctype(ew)}, {cnt}>;")
     H.append('')
@@ -3000,14 +2668,14 @@ def emit(F, tasks, top, prefix, cuts=frozenset(), meminit=None, reginit=None):
     def edge(n):
         b = n[:-len(QS)] if (n.endswith(QS) or n.endswith(DS)) else None
         return b if (b in F.regs or b in F.mems) else n
-    grp = int(os.environ.get('PARTGROUP', '0'))
+    # Every task is its own part group.  lotus_exec merges a group into one node
+    # before PaToH assigns tiles, so a larger group would pin its tasks together.
     _parts, _n = [], 0
     for i, (_nl, ins, outs, _l, _s) in enumerate(tasks):
         if i % _chunk == 0:
             if _parts: G.append('}')
             G.append(f'static void part{_n}() {{'); _parts.append(_n); _n += 1
-        if (i in cuts) or (grp and i and i % grp == 0):
-            G.append('    new_part_group();')
+        if i: G.append('    new_part_group();')
         G.append(f"    task({fn_of[i]},\n         " +
                  ',\n         '.join([edge(n) for n in ins] + [edge(n) for n in outs]) + ');')
     if _parts: G.append('}')
@@ -3067,10 +2735,12 @@ def main():
         nstim = add_reset(F, int(opt.get('--reset', '8')))
     else:
         nstim = 0
-    ncopy = copy_propagate(F)
-    # NOTE(claude): inline literal-driven nets before the dead-net sweep, so the
-    # nets themselves disappear instead of becoming task arguments.
-    nconst = fold_constants(F) if opt.get('--fold-const', '1') != '0' else 0
+    # Bake constants in before the dead-net sweep, so the nets themselves disappear
+    # instead of becoming task arguments.  The paper's emits did not fold.
+    nconst = 0
+    if opt.get('--fold-const', '1' if LEVELPACK else '0') != '0':
+        nconst = constfold.fold(F, QS, DS)
+    ncopy = copy_propagate(F)               # a mux with a constant select is an alias by now
     ndead = prune_dead(F)
     # NOTE(claude): the slicer now needs the per-task register budget so it can
     # tell a lane that is still over the cap (a six-port register file) from one
@@ -3079,11 +2749,8 @@ def main():
     nagg = fold_word_aggregates(F) if opt.get('--fold-agg', '1') != '0' else 0
     _budget = int(opt.get('--split', max(2, max_args // 2)))
     ntern = ternary_regs(F, _budget) if opt.get('--tern', '1') != '0' else 0
-    if GENTREE or os.environ.get('GENTREE', '0') not in ('', '0'):
-        gst = gen_tree(F, os.environ.get('GENTREE', '1'))
-        print(f"[gentree] mode={os.environ.get('GENTREE')} {gst}", file=sys.stderr)
     if LEVELPACK:
-        print("[levelpack] level-aware packing ON", file=sys.stderr)
+        print("[levelpack] level-aware packing ON (LEVELPACK=0: greedy baseline)", file=sys.stderr)
     nsplit = split_wide_exprs(F, _budget)
     tasks = partition(F, max_args, max_stmts, cost)
     if os.environ.get('DEPTH_DIAG') == '1':
@@ -3176,11 +2843,20 @@ def main():
         print(f"[depth] nodes/task on critical path    : {nmax/max(1,tdep):.2f}", file=sys.stderr)
         print(f"[depth] projected cyc/design-cycle @119/hop : {tdep*119:,}", file=sys.stderr)
     if os.environ.get('NOFO') != '1': tasks = add_fanout_buffers(F, tasks, max_args=max_args)
-    gsz = int(opt.get('--group', os.environ.get('GROUP', '0')))
-    ngrp = int(opt.get('--groups', os.environ.get('NGROUPS', '0')))
-    cuts, cross = (part_groups(F, tasks, gsz, ngrp) if (gsz or ngrp)
-                   else (frozenset(), None))
-    emit(F, tasks, top, prefix, cuts,
+    fo = Fanout(F, tasks, group=len(tasks))           # as emitted: nothing left to buffer
+    nrec = [fo.recipes(i, t[1], t[2]) for i, t in enumerate(tasks)]
+    if LEVELPACK:
+        # _level_pack keeps every task within the hardware limits; check the final ones.
+        # One node over 15 registers cannot be split, but lotus_exec may still pack its
+        # narrow inputs.
+        for nl, ins, outs, _l, _s in tasks:
+            assert len(nl) == 1 or task_regs(F, ins, outs) <= TASK_REGS, \
+                f"task over {TASK_REGS} registers: outputs {outs}"
+        worst = max(range(len(tasks)), key=nrec.__getitem__)
+        assert nrec[worst] <= TASK_RECIPES, \
+            (f"task over {TASK_RECIPES} recipes or incoming edges ({nrec[worst]}): outputs {tasks[worst][2]}; "
+             "a widely read register needs XCYCLE=1, a very wide value a lower FOGROUP")
+    emit(F, tasks, top, prefix,
          load_mem_init(opt.get('--mem-init', '')),
          load_reg_init(opt.get('--reg-init', '')))
     na = [(len(i) + len(o)) if cost == 'args' else
@@ -3192,12 +2868,7 @@ def main():
     print(f"{cost:>4}/task   : max {max(na)}  mean {sum(na)/len(na):.1f}   (limit {max_args})")
     print(f"nodes/task  : max {max(ns)}  mean {sum(ns)/len(ns):.1f}")
     print(f"over limit  : {sum(1 for x in na if x > max_args)}")
-    if cuts:
-        cut_cost = sum(cross[p] for p in sorted(cuts))
-        step = len(tasks) // (len(cuts) + 1)
-        even = [min(len(cross) - 1, (k + 1) * step) for k in range(len(cuts))]
-        print(f"part groups : {len(cuts)+1}   edges cut {cut_cost}"
-              f"   (evenly spaced would cut {sum(cross[p] for p in even)})")
+    print(f"recipes/task: max {max(nrec)}   over {TASK_RECIPES}: {sum(1 for x in nrec if x > TASK_RECIPES)}   (upper bound, or incoming edges if more)")
     if F.skipped: print("notes:", dict(F.skipped))
 
 main()

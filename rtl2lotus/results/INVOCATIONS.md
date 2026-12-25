@@ -1,6 +1,9 @@
 # Exact invocations behind each measured number
 
-Common env for the emitter: `XCYCLE=1 PARTIAL_WIDE=1` (boom only for the latter).
+Common env for the emitter: `LEVELPACK=0` (the greedy packer; no longer the default) and
+`XCYCLE=1 PARTIAL_WIDE=1` (boom only for the latter).
+`--groups` is gone from the emitter: every task is now its own part group, which is
+what `--groups=<task count>` or more gave.  The smaller values below are history.
 Common scons env: `PYTHONHASHSEED=0 PATOH_SEED=1`, objcopy shim on PATH.
 
 ## rocket21-1c + towers  (6,411 / 4,927 cyc/design-cycle)
@@ -37,10 +40,11 @@ largeboom-1c    200,000 cycles in 15.9 s -> 12.6 kHz   (boom_mem_top + towers)
 ## Real prototype config (`fast`) -- the numbers that correspond to the paper's FPGA
 
 Front end is unchanged (README steps 1-4).  Emit now needs SINGLETON part groups
-and dedup:
+and dedup.  `LEVELPACK=0` selects the greedy packer these results were measured
+with; it is no longer the default:
 
 ```bash
-PYTHONHASHSEED=0 DEDUP=1 XCYCLE=1 FOLIMIT=24 FOGROUP=14 FOPACKREC=32 PARTIAL_WIDE=1 \
+LEVELPACK=0 PYTHONHASHSEED=0 DEDUP=1 XCYCLE=1 FOLIMIT=24 FOGROUP=14 FOPACKREC=32 PARTIAL_WIDE=1 \
 python3 $D/flow/vl2lotus_part.py $W/xml/Vboom_mem_top.xml boom_mem_top \
         /home/ubuntu/lotus/benchmarks/boom/boom \
         --cost=regs --max-args=14 --groups=29720 --reset=8 --slice-mem=regfile --mem-init="$MI"

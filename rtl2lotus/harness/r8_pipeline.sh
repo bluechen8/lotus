@@ -19,9 +19,9 @@ python3 $D/harness/mklanes.py $W/towers.bin $W/lanes 15
 echo "== emit =="
 mkdir -p /home/ubuntu/lotus/benchmarks/ers8
 MI=$(for i in 0 1 2 3 4 5 6 7; do printf "dram__mem%d=$W/lanes/lane%d.hex," $i $i; done | sed 's/,$//')
-PYTHONHASHSEED=0 DEDUP=1 XCYCLE=1 FOLIMIT=24 FOGROUP=14 FOPACKREC=32 PARTIAL_WIDE=1 DEPTH_DIAG=1 \
+LEVELPACK=0 PYTHONHASHSEED=0 DEDUP=1 XCYCLE=1 FOLIMIT=24 FOGROUP=14 FOPACKREC=32 PARTIAL_WIDE=1 DEPTH_DIAG=1 \
 python3 $D/flow/vl2lotus_part.py $W/xml/Vers_mem_top.xml ers_mem_top \
         /home/ubuntu/lotus/benchmarks/ers8/ers8 \
-        --cost=regs --max-args=14 --groups=200000 --reset=8 --mem-init="$MI"
+        --cost=regs --max-args=14 --reset=8 --mem-init="$MI"
 cp $D/flow/wide.h /home/ubuntu/lotus/benchmarks/ers8/
 echo "== DONE =="
