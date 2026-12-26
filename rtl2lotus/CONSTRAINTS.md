@@ -70,7 +70,7 @@ constraint comes from one of those three steps.
 
 Arguments are **not** passed on a stack -- the task unit writes them into the
 core's registers at dispatch, so there is nowhere to spill.  This is why stock
-gcc cannot be used at all; from `benchmarks/SConscript:367`:
+gcc cannot be used at all; from `benchmarks/SConscript:400`:
 
 > gcc ... will not work with tasks of > 7 args due to calling convention; use LOTUS_LLVM!
 
@@ -164,7 +164,7 @@ core could have shared.
 
 A memory array lives in one tile's local memory, so every task touching it must
 run on that tile's cores.  `lotus_exec` encodes this as a union-find over the
-task graph *before* any tile is chosen (lotus_exec.py:4732):
+task graph *before* any tile is chosen (lotus_exec.py:4743):
 
 ```python
 # 2. Based memory communication must be mapped in the same tile
@@ -182,7 +182,7 @@ for pv in physical_vars:
 The partitioner receives a graph in which these blobs are already fused.  It
 chooses *which* tile a blob goes to; splitting it is not representable.
 
-A post-mapping assertion confirms it held (lotus_exec.py:5131):
+A post-mapping assertion confirms it held (lotus_exec.py:5158):
 
 ```python
 assert w.mappedTo == r.mappedTo, "Mem communication has to be same tile"

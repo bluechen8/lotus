@@ -197,11 +197,6 @@ Notable:
   reproducible run to run).
 - `init_val` padding for trailing struct alignment; divide-by-zero guard in
   `print_stats`.
-- tasks are weighed for placement with the compile command of the final program
-  (`--taskCxx`, passed by `benchmarks/SConscript`), not with g++.  This changes
-  the placement of every benchmark, the `LEVELPACK=0` baseline included.  A weight
-  is still an estimate: tasks are weighed on their own, reading inputs from memory,
-  while the program inlines each into a wrapper that has them in registers.
 - diagnostics for the allocator and recipe limits (safe to drop).
 
 `SConstruct` — `--avgArgsPerTask` override, reflected in the build dir name so

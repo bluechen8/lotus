@@ -758,33 +758,24 @@ def get_task_instrs(name, taskNames, config):
         f.write("// Auto-generated file to count task instructions.\n\n")
         for h in header_filenames:
             f.write(f'#include "{h}"\n')
-        if config["TASK_CXX"]:
-            # clang drops inline functions nobody uses (it has no -fkeep-inline-functions)
-            f.write("__attribute__((used)) void* const taskAddrs[] = {\n")
-            f.writelines(f"    (void*)&{t},\n" for t in sorted(taskNames))
-            f.write("};\n")
 
     riscv_base = os.path.join(os.environ["RISCV_TOOLCHAIN"], "bin")
 
     # Compile
     if True:
-        if config["TASK_CXX"]:
-            # The weights must describe the code that runs: use the final program's compile command
-            compile_cmd = shlex.split(config["TASK_CXX"])
-        else:
-            # Toolchain + simulator
-            riscv_path = f"{riscv_base}/riscv32-unknown-elf-g++"
+        # Toolchain + simulator
+        riscv_path = f"{riscv_base}/riscv32-unknown-elf-g++"
 
-            compile_cmd = []
-            compile_cmd.append(riscv_path)
-            compile_cmd.append("-std=c++20")
-            if config["DEFINES"]:
-                compile_cmd.append(config["DEFINES"])
+        compile_cmd = []
+        compile_cmd.append(riscv_path)
+        compile_cmd.append("-std=c++20")
+        if config["DEFINES"]:
+            compile_cmd.append(config["DEFINES"])
 
-            compile_cmd.append("-static")
-            compile_cmd.append("-O3")
-            compile_cmd.append("-fkeep-inline-functions")
-            compile_cmd.append("-fkeep-static-functions")
+        compile_cmd.append("-static")
+        compile_cmd.append("-O3")
+        compile_cmd.append("-fkeep-inline-functions")
+        compile_cmd.append("-fkeep-static-functions")
 
         compile_cmd.append(f"-I{out_path}")
         #compile_cmd.append("-x")
@@ -6079,8 +6070,6 @@ def get_config():
     parser.add_argument("--unrollFactor", default=1, type=int)
     parser.add_argument("--backend", default="lotus", type=str)
     parser.add_argument("--defines", default="", type=str)
-    parser.add_argument("--taskCxx", default="", type=str,
-                        help="compile command of the final program, used to weigh tasks (default: RISC-V g++ -O3)")
     parser.add_argument("--enableCoarsening", default=False, action="store_true")
     parser.add_argument("--application", default=None, type=str)
     args = parser.parse_args()
@@ -6099,7 +6088,6 @@ def get_config():
         "TASKS_PER_TILE": args.tasksPerTile,
         "BACKEND" : args.backend,
         "DEFINES": args.defines,
-        "TASK_CXX": args.taskCxx,
         "UNROLL_FACTOR": args.unrollFactor,
         "ENABLE_COARSENING": "TRUE" if args.enableCoarsening else "FALSE",
         "APPLICATION": args.application,

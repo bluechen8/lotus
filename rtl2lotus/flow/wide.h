@@ -13,10 +13,9 @@
 // A header that defines WIDE_INLINE first (every LEVELPACK emit does) gets these
 // helpers inlined into its tasks.  Plain `inline` is only a hint: clang, which
 // builds the program, keeps many of them as calls, so reading one bit of a wide
-// value costs ~60 instructions instead of ~3.  lotus_exec compiles tasks on their
-// own to weigh them, and there the helpers do get inlined, so tasks with calls run
-// far longer than the weight they were placed by.  The LEVELPACK=0 baseline leaves
-// it off, as the paper did.
+// value costs ~60 instructions instead of ~3.  lotus_exec weighs tasks with g++,
+// which does inline them, so tasks with calls run far longer than the weight they
+// were placed by.  The LEVELPACK=0 baseline leaves it off, as the paper did.
 #ifdef WIDE_INLINE
 #define WIDE_FN [[gnu::always_inline]] inline
 #else
